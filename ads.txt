@@ -870,6 +870,7 @@ lijit.com, 57729, RESELLER, fafdf38b16bf6b2b
 lijit.com, 580331, RESELLER, fafdf38b16bf6b2b
 lijit.com, 585632, RESELLER, fafdf38b16bf6b2
 lijit.com, 585632, RESELLER, fafdf38b16bf6b2b
+lijit.com, 595324-eb, RESELLER, fafdf38b16bf6b2b
 lijit.com, 613988, DIRECT, fafdf38b16bf6b2b
 lijit.com,236010,DIRECT,fafdf38b16bf6b2b
 lijit.com,245697,RESELLER,fafdf38b16bf6b2b
@@ -1397,6 +1398,7 @@ rtbhouse.com, eqt3MD0DmNFukxfZqFm0, RESELLER, 4f3b94578e85950c
 rtbhouse.com, f2PMUrbTLheS4d67McTq, RESELLER, 4f3b94578e85950c
 rtbhouse.com, f2PMUrbTLheS4d67McTq, RESELLER, a670c6e1d7e3d3c1
 rtbhouse.com, nhNozXzCHnuOsbOf0aYC, RESELLER, a670c6e1d7e3d3c1
+rtbhouse.com, olWuc51JgL1erBRr2TCq, RESELLER, 4f3b94578e85950c
 rtbhouse.com, qYjwzKx0LtW8zyxLj0Qn, RESELLER, 4f3b94578e85950c
 rtbhouse.com, qYjwzKx0LtW8zyxLj0Qn, RESELLER, a670c6e1d7e3d3c1
 rtbhouse.com, qbax0oJZ14CFN7BQIJcp, RESELLER, 4f3b94578e85950c
