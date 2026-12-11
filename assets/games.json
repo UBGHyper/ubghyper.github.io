@@ -652,6 +652,7 @@
     "name": "Endoparasitic",
     "image": "Endoparasitic.png",
     "url": "Endoparasitic",
+    "credits": "Developed by Miziziziz",
     "new": true,
     "tags": [
       "horror",
@@ -3546,7 +3547,7 @@
     "image": "slitherio.png",
     "url": "slitherio",
     "new": false,
-    "credits": "Developed by original creators",
+    "credits": "Developed by Steve Howse",
     "tags": [
       "multiplayer",
       "arcade"
@@ -3618,7 +3619,7 @@
     "image": "Moto-X3M-Pool-Party.png",
     "url": "Moto-X3M-Pool-Party",
     "new": false,
-    "credits": "Developed by original creators",
+    "credits": "Developed by Madpuffers",
     "tags": [
       "racing",
       "platformer"

@@ -3590,4 +3590,162 @@ Play This Is The Only Level unblocked at UBGHyper, free in your browser with no 
       { q: 'Is This Is The Only Level free on UBGHyper?', a: 'Yes. It plays free in your browser with no download.' },
     ],
   },
+
+  'slitherio': {
+    longdesc: `Slither.io is the snake game that turned into one of the biggest browser hits of all time. Created by Steve Howse and released in 2016, it takes the old phone-game idea of a snake that grows as it eats and drops you into a huge arena full of other players doing the same thing.
+
+You start as a tiny snake. Glowing pellets are scattered across the map, and every one you eat makes you a little longer. The rule that makes it a real game is simple: if your head touches another snake's body, you die, and your whole length bursts into a trail of big, bright orbs that anyone nearby can eat.
+
+That rule means size is not safety. A small, quick snake can cut across the path of a giant one, the giant runs into it, and the small snake feasts on the remains. Big snakes have their own trick: wrap your body in a circle around a smaller player and close the gap until they have nowhere to go.
+
+Boosting is the other key decision. Holding the mouse button speeds you up but sheds length as you go, so every sprint costs you something. Good players boost only to cut someone off or escape a trap, never just to get somewhere faster.
+
+The leaderboard in the corner shows the ten longest snakes on the server, which gives every round a goal beyond survival. This copy on UBGHyper runs the real game client, so you play live against other people.
+
+If you like quick-restart arena games, try Paper.io 2 on UBGHyper next.`,
+    controls: `<strong>Mouse</strong>: move it and your snake follows the pointer. <strong>Hold left click</strong> (or <strong>Space</strong>): boost, at the cost of some length. On a touchscreen, drag to steer.`,
+    tips: [
+      'Boost only with a purpose: to cut in front of a snake or to escape. Random boosting just shrinks you.',
+      'When a big snake dies, its orbs are the fastest way to grow. Head for the explosion, but watch for others doing the same.',
+      'Stay away from the crowded middle while you are small. The edges are quieter and safer for growing.',
+      'Once you are long, circle a smaller snake and slowly close the loop.',
+    ],
+    faqs: [
+      { q: 'Who made Slither.io?', a: 'Steve Howse created Slither.io and released it in 2016.' },
+      { q: 'How do you die in Slither.io?', a: 'Your snake dies when its head touches another snake\'s body. Touching the edge of the map also ends your run.' },
+      { q: 'How do you go faster in Slither.io?', a: 'Hold the left mouse button or Space to boost. Boosting uses up some of your length, so use it sparingly.' },
+      { q: 'Is Slither.io on UBGHyper multiplayer?', a: 'Yes. It runs the real Slither.io client, so you play live against other players on the servers.' },
+      { q: 'Is Slither.io free to play at school?', a: 'Yes. It runs in your browser with nothing to download and no account.' },
+    ],
+  },
+
+  'Moto-X3M-Pool-Party': {
+    longdesc: `Moto X3M: Pool Party is the summer edition of the Moto X3M dirt-bike series from Madpuffers. The formula is the same one that made the series a school-browser favourite: short, trap-filled stunt courses, a clock that never stops, and a bike that flips if you lean too far. This time the courses are built around a pool party, with water slides, inflatables and splashy obstacles in place of the usual desert and city tracks.
+
+Each level is a sprint from start to finish line. The course is full of ramps, loops, swinging objects and traps that go off as you approach, and many of them can only be cleared at the right speed. Go too fast and you overshoot a landing; go too slow and you drop short of the next platform.
+
+Flips are the series' signature. Every full flip you land knocks time off your run, so the fastest routes involve throwing the bike into rotations on every big jump. Land on your head, though, and you crash and restart from the last checkpoint.
+
+Your finishing time earns up to three stars per level, and stars unlock new bikes. Checkpoints along each course mean a crash costs you seconds rather than the whole run, which keeps the restart loop quick.
+
+If you have played any other Moto X3M game, the controls carry over exactly. The original Moto X3M and Moto X3M 6: Spooky Land are also on UBGHyper.`,
+    controls: `<strong>Up arrow</strong>: accelerate. <strong>Down arrow</strong>: brake and reverse. <strong>Left / Right arrows</strong>: lean back and forward, which is how you flip in the air.`,
+    tips: [
+      'Flip on every long jump. Each landed flip cuts time, and that is the difference between two stars and three.',
+      'Ease off before traps. Many of them trigger as you approach, and a short pause lets them pass.',
+      'Land on both wheels. Lean so the bike is level with the slope just before you touch down.',
+      'Do a slow, safe run first to learn a level, then go back for the three-star time.',
+    ],
+    faqs: [
+      { q: 'Who made Moto X3M: Pool Party?', a: 'Madpuffers, the studio behind the whole Moto X3M series.' },
+      { q: 'How do you get three stars in Moto X3M Pool Party?', a: 'Finish under the level\'s target time. Landing flips on big jumps knocks time off, so flip whenever you safely can.' },
+      { q: 'What do stars unlock?', a: 'Stars unlock new bikes.' },
+      { q: 'Is it different from the other Moto X3M games?', a: 'The controls and rules are the same. The levels are new and built around a summer pool-party theme.' },
+      { q: 'Can I play Moto X3M Pool Party at school?', a: 'Yes. It runs in the browser on UBGHyper with no download and works on Chromebooks.' },
+    ],
+  },
+
+  'Flappy-Dunk': {
+    longdesc: `Flappy Dunk is a one-tap arcade game from Voodoo, the studio behind a long list of hyper-casual hits. It mixes the flap-to-stay-airborne idea of Flappy Bird with basketball: your ball has wings, and the goal is to steer it through an endless line of hoops.
+
+Every tap gives the ball a small lift, and gravity pulls it back down between taps. The hoops come at different heights, so you are constantly judging whether the next one needs a burst of quick taps to climb or a pause to let the ball drop. Miss a hoop and the run is over.
+
+The scoring rewards clean play. Going through a hoop is worth a point, but a swish, where the ball goes through without touching the rim, scores extra, and swishes in a row build a bonus. That turns every hoop into a small risk decision: aim for the centre and the big score, or play it safe and just get through.
+
+Runs last from a few seconds to a few minutes, and the restart is instant, which is exactly why it suits a short break. There are also new balls and wing designs to unlock as you play.
+
+If you like one-button games that are easy to learn and hard to put down, try Drift Boss, Geometry Dash Lite and Stickman Hook on UBGHyper too.`,
+    controls: `<strong>Click</strong>, <strong>tap</strong> or press <strong>Space</strong> to flap. Each flap lifts the ball a little; stop tapping to let it fall.`,
+    tips: [
+      'Tap in a steady rhythm instead of mashing. Even taps keep the ball at a predictable height.',
+      'Look at the next hoop, not the ball. Line up early and small corrections are enough.',
+      'Go for swishes only when the ball is already lined up. A rim touch is better than a miss.',
+      'When a hoop is much lower, stop tapping early and let gravity do the work.',
+    ],
+    faqs: [
+      { q: 'Who made Flappy Dunk?', a: 'Voodoo, a publisher of hyper-casual mobile and browser games.' },
+      { q: 'What is a swish in Flappy Dunk?', a: 'Passing through a hoop without touching the rim. Swishes score more than a normal basket, and consecutive swishes build a bonus.' },
+      { q: 'What ends a run in Flappy Dunk?', a: 'Missing a hoop ends the run.' },
+      { q: 'Is Flappy Dunk like Flappy Bird?', a: 'It uses the same tap-to-flap control, but you fly a winged basketball through hoops instead of between pipes.' },
+      { q: 'Can I play Flappy Dunk unblocked?', a: 'Yes. It runs free in your browser on UBGHyper with nothing to install.' },
+    ],
+  },
+
+  'WebGL-Fluid-Simulation': {
+    longdesc: `WebGL Fluid Simulation is not a game with a score. It is a real-time fluid physics toy, and one of the most satisfying things you can run in a browser tab. Move your mouse or finger across the screen and you push glowing, colourful fluid around, watching it swirl, curl and fade like ink dropped into water.
+
+It was made by Pavel Dobryakov and released as open source. Everything is calculated on your graphics card with WebGL, which is why it runs smoothly even at high detail on an ordinary laptop or Chromebook.
+
+The settings panel in the corner is where it gets interesting. Quality and sim resolution trade detail for speed. Density diffusion controls how quickly the colour fades, and velocity diffusion how quickly the motion dies away. Vorticity adds tight curls and spirals to the flow, and splat radius sets how big each push of fluid is. Bloom and sunrays add glow and light shafts, and the colourful switch cycles the colours as you draw.
+
+There is also a screenshot option, so you can save a frame you like as an image, with the background colour you choose or a transparent background.
+
+People use it to unwind, to make wallpapers, or just to see what fluid physics looks like up close. If you like sandbox toys, try Sandboxels and Sand Game on UBGHyper.`,
+    controls: `<strong>Click and drag</strong> (or drag a finger) to push fluid. <strong>Space</strong>: random splats. <strong>P</strong>: pause. The <strong>settings panel</strong> in the corner changes quality, fade, swirl, splat size, bloom and sunrays, and takes screenshots.`,
+    tips: [
+      'Turn vorticity up for tight spirals and curls; turn it down for smooth, silky flow.',
+      'Lower density diffusion and the colours linger much longer on screen.',
+      'If it stutters on an older Chromebook, set quality to low or very low.',
+      'Pause with P, then take a screenshot to save a frame as a wallpaper.',
+    ],
+    faqs: [
+      { q: 'Who made WebGL Fluid Simulation?', a: 'Pavel Dobryakov. It is open source and runs on your graphics card through WebGL.' },
+      { q: 'Is WebGL Fluid Simulation a game?', a: 'It is a fluid physics toy rather than a game. There is no score or goal: you just play with the fluid.' },
+      { q: 'How do I make random splashes?', a: 'Press Space, or use the Random splats button in the settings panel.' },
+      { q: 'Why is it slow on my computer?', a: 'Lower the quality and sim resolution in the settings panel. Both reduce the work your graphics card has to do.' },
+      { q: 'Can I save a picture of the fluid?', a: 'Yes. The settings panel has a screenshot option, with a choice of background colour or a transparent background.' },
+    ],
+  },
+
+  'Kindergarten': {
+    longdesc: `Kindergarten is a puzzle adventure about the strangest school day you will ever live through, over and over again. It was developed by SmashGames and published by Con Man Games, and its cute pixel-art look hides a very dark sense of humour.
+
+You play the new kid at a kindergarten where nothing is quite right. The teacher is on edge, the staff have secrets, and the other children each want something from you. The day is short, measured in actions, and almost anything you do uses one up.
+
+Each run is built around one of your classmates. Help them with a favour, trade the right item at the right moment, or be in the right place when something happens, and you complete their mission. Get it wrong, and things can go very badly for you, which sends you back to the start of the day to try again.
+
+That loop is the whole game: replay the same day, learn what everyone does and when, and use that knowledge to steer events differently. Many solutions depend on details you can only learn by living through the day several times.
+
+It is tagged horror for a reason. There is cartoon violence and some grim outcomes, played for dark comedy rather than scares. Kindergarten 2 and Kindergarten 3 continue the story, and both are on UBGHyper. The Riddle School series scratches a similar puzzle itch.`,
+    controls: `<strong>Mouse</strong>: click a spot to walk there, click a person or object to interact, and pick dialogue options with a click. Your inventory and the action count are shown on screen.`,
+    tips: [
+      'Count your actions. The day is short, and wasting a few early can make a mission impossible.',
+      'Talk to everyone on your first runs. The point is to learn the schedule, not to win.',
+      'Most missions depend on having the right item before a certain moment. Plan backwards from there.',
+      'A failed run is still useful: note what each character did and when.',
+    ],
+    faqs: [
+      { q: 'Who made Kindergarten?', a: 'It was developed by SmashGames and published by Con Man Games.' },
+      { q: 'Is Kindergarten scary?', a: 'It is dark comedy more than horror. There is cartoon violence and some grim endings, but it is played for laughs.' },
+      { q: 'Why does the day keep restarting?', a: 'Kindergarten is built around replaying the same day. Each run you learn more and can complete a different classmate\'s mission.' },
+      { q: 'Is there a Kindergarten 2?', a: 'Yes. Kindergarten 2 and Kindergarten 3 continue the story with new characters and missions, and both are on UBGHyper.' },
+      { q: 'Can I play Kindergarten unblocked?', a: 'Yes. It runs free in your browser on UBGHyper with no download.' },
+    ],
+  },
+
+  'Endoparasitic': {
+    longdesc: `Endoparasitic is a short, brutal action-horror game by Miziziziz. You wake up in a research lab overrun by parasites, missing three of your four limbs. You have one arm, a gun, and a lot of crawling to do.
+
+Everything in the game comes from that one idea. You drag yourself across the floor with your remaining arm, so every move is slow and deliberate. Your gun has no automatic reload: you work each step yourself, one hand doing all of it, while parasites close in. Running out of ammo at the wrong moment is the main source of panic, and it is supposed to be.
+
+The lab is a connected set of rooms and corridors to explore, with supplies to find along the way. The parasites are grotesque and fast compared with you, which turns even a short corridor into a careful plan: where to stop, when to reload, and when to keep crawling.
+
+Its clumsiness is the point. The controls make you feel how helpless your character is, and getting good at them is the real progression. Expect to die a lot early, and to feel very competent by the end.
+
+There is body horror and gore throughout, so it suits older players. If you like it, try other tense horror games on UBGHyper such as That's Not My Neighbor and the FNAF series.`,
+    controls: `The game introduces its controls on screen as you go: crawling with your one arm, aiming, and the step-by-step manual reload. Read each prompt, because the reload sequence is the skill the whole game is built around.`,
+    tips: [
+      'Reload before you open a door, not after. Mid-fight reloads are where most deaths happen.',
+      'Crawl in short stages and stop where you have room to aim.',
+      'Practise the reload sequence in cleared rooms until it is automatic.',
+      'Pick up every supply you pass. Spare ammo is never wasted.',
+    ],
+    faqs: [
+      { q: 'Who made Endoparasitic?', a: 'Miziziziz, an independent developer.' },
+      { q: 'Why can you only use one arm in Endoparasitic?', a: 'Your character has lost three limbs. Crawling and reloading with one hand is the core idea of the game.' },
+      { q: 'How do you reload in Endoparasitic?', a: 'Reloading is manual and done in steps. The game shows the prompts; practise them until you can do them quickly under pressure.' },
+      { q: 'Is Endoparasitic scary?', a: 'Yes. It is a body-horror game with gore, best for older players.' },
+      { q: 'Can I play Endoparasitic in the browser?', a: 'Yes. It runs free in your browser on UBGHyper with no download.' },
+    ],
+  },
 };
