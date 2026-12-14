@@ -93,6 +93,15 @@ QA: `qa-links.js` (internal links, sitemap, legacy slugs, count consistency), `q
 - `assets/img/icon/main.png` — site logo/favicon only
 - Per-game thumbnails are served from the game's shard, not stored locally
 
+## Design aesthetic: read DESIGN.md before any UI work
+The owner chose the **"Library"** look for the redesign (2026-12-12; reviewed and polished 2026-12-14). **`DESIGN.md`** holds the full spec: tokens, type, layout, components and the don'ts. The mockup lives at `d:\UBGHyper\design-lab\library\` (outside the repo), and what the real build still needs is in `d:\UBGHyper\design-lab\LIBRARY-READINESS.md`. The live pages don't use it yet. In short:
+- **Clean and minimal, like an app, not a games portal.** Neutral greys and Geist type; the game art supplies the colour. The owner rejected a loud "Pop" direction, so: no colour per category, no gradients, no chunky display type.
+- **One shell, identical on every page:** a 244px left sidebar (main nav, every category with its count, then Discord, isotunnel and the backup link) plus a 60px top bar (search, Disguise, theme). Never shrink or swap it on one page type.
+- **Orange (`#e8661c`, `#c2410c` for text) only marks "you are here"**: the current page, the focus ring, favourites and chart bars. The only other colours are the partner marks: Discord blue `#5865f2`, and isotunnel green `#0f7c8c` (`#1fa0b0` in dark mode).
+- **Label important actions** (Disguise, Focus, Fullscreen…). Hide controls that can't work (Install appears only when the browser offers it).
+- **Keep live SEO copy word for word:** h1s, About text and FAQs. Only their layout changes.
+- **Accessibility floor:** 4.5:1 contrast, 24px tap targets on phones, a visible orange focus ring, one h1 per page.
+
 ## Conventions
 - Game data lives ONLY in `games.json` — never hardcode game info in HTML
 - No npm, no package.json, no imports — vanilla ES6 only
