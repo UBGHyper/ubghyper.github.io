@@ -180,7 +180,10 @@ const SHARD_DEFAULT = 'GameList.github.io';
 const IMG_BASE = `${SHARD_ORIGIN}/${SHARD_DEFAULT}`;
 const gameBase   = g => { const s = (g && g.shard) || SHARD_DEFAULT; return s.includes('://') ? s.replace(/\/$/, '') : `${SHARD_ORIGIN}/${s}`; };
 const gameFolder = g => `${gameBase(g)}/${g.url}/`;
-const gameThumb  = g => (g && g.image ? `${gameFolder(g)}${g.image}` : '');
+// The small same-site copy from scripts/gen-thumbs.js. This page doesn't load utils.js, so it has no
+// SMALL_THUMBS hashes; if a game has no small copy the <img> falls back to the shard original.
+const gameThumb  = g => (g && g.image ? `/assets/thumbs/${encodeURIComponent(g.url)}.webp` : '');
+const gameThumbFull = g => (g && g.image ? `${gameFolder(g)}${g.image}` : '');
 
 function fmtTime(s) {
   const m = Math.round(s / 60);
@@ -436,7 +439,7 @@ async function init() {
       const rankCls = i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '';
       return `<a href="play.html?game=${encodeURIComponent(url)}" class="stats-row">
         <span class="stats-rank ${rankCls}">${i + 1}</span>
-        <img class="stats-thumb" src="${img}" alt="${name}" loading="lazy" width="40" height="40" onerror="this.style.display='none'">
+        <img class="stats-thumb" src="${img}" data-full="${gameThumbFull(g)}" alt="${name}" loading="lazy" width="40" height="40" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}else this.style.display='none'">
         <div class="stats-info"><p class="stats-game-name">${name}</p></div>
         <div class="stats-bar-wrap"><div class="stats-bar-fill" data-w="${barPct}"></div></div>
         <span class="stats-pct">${timePct}%</span>

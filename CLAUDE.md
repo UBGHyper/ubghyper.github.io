@@ -81,7 +81,7 @@ Why the entry HTML must be ours: jsDelivr deliberately serves `.html` as `text/p
 - **Changing a game's files in a shard is not enough.** The shell points at a pinned SHA, so the sequence is: push the shard → `gen-cdn-manifest.js` → `gen-play-shell.js` → then the page generators. Skipping the re-pin leaves the site serving the old assets.
 
 ### Script inventory
-Generators: `gen-game-pages.js` (also the sole sitemap writer), `gen-landing-pages.js`, `gen-cat-pages.js`, `gen-redirects.js`, `gen-cdn-manifest.js`, `gen-play-shell.js`, `gen-ratings.js`, `gen-og.js`.
+Generators: `gen-game-pages.js` (also the sole sitemap writer), `gen-landing-pages.js`, `gen-cat-pages.js`, `gen-redirects.js`, `gen-cdn-manifest.js`, `gen-play-shell.js`, `gen-thumbs.js`, `gen-ratings.js`, `gen-og.js`.
 Maintenance: `set-ad-units.js` (fill/clear ad placements), `sync-game-count.js` (the count label), `recover-game.js` (re-host a game whose third-party host died).
 Tools: `add-game.js` (local app: turns GitHub web-port repos into GameList folders — see "Adding games from GitHub").
 Local tooling added 2026-10-03/04 (untracked, run from this folder): `find-new-games.js` + `curate-candidates.js` (diff the big unblocked-asset repos against games.json), `scan-staged-games.js` / `check-gameready.js` / `check-layout-hosting.js` / `build-newgames-layout.js` / `repack-newgames.js` (inventory + SHARD/LINK layout for `NewGames/`), `push-shard.js <gamelistN.github.io>` (chunked ~700 MB pushes with the shard token), `split-eaglercraft.js` (a 224 MB single-file Eaglercraft page → files under GitHub's 100 MB cap), `build-replacements.js` (cloned + de-ad'd Eggy Car / Magic Tiles 3 / Run 3 on gamelist14), `strip-injected-ads.js` + `ad-clean-repos.js`, `add-newgames-entries.js` + `promote-new-games.js` (games.json entries and the top-of-grid ordering), `ratings-chart.js` (PNG charts of `assets/ratings.json` into `data/`), `probe-page.js <url> [secs]` (headless Chrome: failed requests, console errors, `HOSTS=1` lists every host contacted, `CLICKS="t:x,y;…"` clicks through menus). Added 2026-10-10: `create-shard.js <name>` (new shard repo + Pages via the shard token), `mirror-gh.js <owner/repo> <ref> <dir|.> <dest>` (COMPLETE download of a public repo folder, LFS-aware, size-checked), `make-parts-page.js` (index.html for Unity ports whose data/wasm are split into parts). probe-page.js also takes `PROBE_TMP=<dir>` (put Chrome's profile on a roomy drive — C: has ~8 GB free and big blobs failed there) and `ALLCONSOLE=1`. **Gotcha:** a 590 MB Blob assembled from thousands of small `reader.read()` chunks came out broken in Chrome (fetch(blobUrl) failed immediately); take each part with `response.blob()` instead (Among Us, gamelist16).
@@ -91,7 +91,8 @@ QA: `qa-links.js` (internal links, sitemap, legacy slugs, count consistency), `q
 
 ### Icons
 - `assets/img/icon/main.png` — site logo/favicon only
-- Per-game thumbnails are served from the game's shard, not stored locally
+- Per-game thumbnails: the **originals** live in the game's shard (named by `image` in games.json). **Pages show small copies** from `assets/thumbs/{slug}.webp` (256px short side, ~8 KB each), made by `node scripts/gen-thumbs.js` (Python + Pillow does the resizing, via `scripts/lib/thumbs.py`). The originals add up to ~144 MB for 726 games (one is 5 MB), for tiles ~150px wide: a category page used to download 18 MB of images, now under 1 MB. `gameThumb()` in utils.js reads the generated `SMALL_THUMBS` block, and the page generators read `scripts/thumbs-manifest.json`; both fall back to the shard's jsDelivr copy for a game with no small copy. Every URL carries `?v={hash}` because `sw.js` serves same-site images cache-first and never revalidates: without it, a changed picture would never reach returning visitors. SEO metadata (og:image, schema `image`) keeps the full-size original. `stats.html` has its own copy of the helper (no hash; it falls back to the original on error).
+- **Run `gen-thumbs.js` whenever a game is added or its `image` changes**, before the page generators. `node scripts/gen-thumbs.js --check` exits 1 if any listed game lacks an up-to-date copy.
 
 ## Design aesthetic: read DESIGN.md before any UI work
 The owner chose the **"Library"** look for the redesign (2026-12-12; reviewed and polished 2026-12-14). **`DESIGN.md`** holds the full spec: tokens, type, layout, components and the don'ts. The mockup lives at `d:\UBGHyper\design-lab\library\` (outside the repo), and what the real build still needs is in `d:\UBGHyper\design-lab\LIBRARY-READINESS.md`. The live pages don't use it yet. In short:
@@ -171,6 +172,7 @@ GameMonetize's `JumpGame` wrapper is one to watch: games call `JumpGame.showInte
    - `node scripts/gen-cdn-manifest.js` (re-pins the shard's jsDelivr SHA)
    - `node scripts/gen-play-shell.js` (rebuilds `/g/` shells + the generated block in utils.js)
 4. Run the generators (in order):
+   - `node scripts/gen-thumbs.js` (small thumbnails + the SMALL_THUMBS block in utils.js; reads the local shard clones)
    - `node scripts/gen-landing-pages.js` (regens keyword landing pages)
    - `node scripts/gen-cat-pages.js` (regens category pages)
    - `node scripts/gen-game-pages.js` (regens game pages **AND rewrites sitemap.xml** — sole sitemap source of truth, do not hand-edit)
@@ -208,7 +210,7 @@ When the owner says this, promote every record in `scripts/pending-games.json`:
    **Any record with `legacySlug: true`**: remove that slug from `scripts/legacy-urls.txt`. The regenerated game page then replaces the redirect stub, and the old indexed URL works again.
    For **`hosting: "self"`**: the build is staged at `record.staged`, because jsDelivr can't serve it (a file over 20 MB, LFS, or a banned user). Once the owner has pushed that folder to a shard and it answers 200, write `GameList/{slug}/index.html` as the usual wrapper iframing `https://freeonlinewebtools.github.io/{shard}/{slug}/`, then copy `record.thumb` into the folder. Ask which shard if it isn't known.
    `patches` lists hand edits already made to the entry HTML; they are there to explain the diff, not to redo.
-4. Delete the promoted records (delete the file once it's empty), then run the "When Adding a Game" pipeline from step 3: `gen-cdn-manifest` → `gen-play-shell` → the three page generators → `sync-game-count` if needed → `qa-links` → `qa-playable`.
+4. Delete the promoted records (delete the file once it's empty), then run the "When Adding a Game" pipeline from step 3: `gen-cdn-manifest` → `gen-play-shell` → `gen-thumbs` → the three page generators → `sync-game-count` if needed → `qa-links` → `qa-playable`.
 
 ## Auto game-page content (non-curated games)
 - `gen-game-pages.js` generates varied, semi-unique About + FAQ per game from real data only (genre/tags, related games, dev, mode) using a stable per-URL hash — no fabricated facts (no fake level counts/records on auto pages). This avoids the near-duplicate "thin content" footprint across the ~400 non-curated pages.
@@ -229,7 +231,7 @@ When the owner says this, promote every record in `scripts/pending-games.json`:
 ## Performance notes
 - Google Fonts load asynchronously via the `media="print" onload="this.media='all'"` trick — non-render-blocking
 - `chart.js` is lazy-loaded via `window.waitForChart()` (defined in `play.js`): only fetched when the current game has playtime data, so first-time visitors never download it (saves ~80KB initial)
-- Game thumbnails use `loading="lazy"` + `decoding="async"`; sidebar hero thumb uses `fetchpriority="high"` for LCP
+- Game thumbnails are small same-site WebP copies (see Icons) and use `loading="lazy"` + `decoding="async"`; sidebar hero thumb uses `fetchpriority="high"` for LCP
 
 ## Key Files to Read First for Any Task
 - For UI changes: `style.css` + the relevant HTML file

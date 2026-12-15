@@ -19,10 +19,12 @@ const IMG_BASE   = `${SITE_URL}/${SHARD_DEFAULT}`;
 const gameBase   = g => { const s = (g && g.shard) || SHARD_DEFAULT; return s.includes('://') ? s.replace(/\/$/, '') : `${SITE_URL}/${s}`; };
 const gameFolder = g => `${gameBase(g)}/${g.url}/`;
 const gameThumb  = g => (g && g.image ? `${gameFolder(g)}${g.image}` : '');
-// Visible thumbnails: the shard's pinned jsDelivr copy, as utils.js gameThumb() does (github.io is blocked
-// by most school filters). SEO metadata keeps gameThumb()'s github.io URL.
+// Visible thumbnails: the small same-site copy from gen-thumbs.js (assets/thumbs; ?v= is its hash, because
+// sw.js serves same-site images cache-first), else the shard's pinned jsDelivr copy, as utils.js gameThumb()
+// does (github.io is blocked by most school filters). SEO metadata keeps gameThumb()'s full-size github.io URL.
 const CDN_REPOS = (() => { try { return require('./cdn-repos.json'); } catch { return {}; } })();
-const gameThumbView = g => { if (!g || !g.image) return ''; const s = g.shard || SHARD_DEFAULT; const b = CDN_REPOS[s.includes('://') ? s.replace(/\/$/, '').split('/').pop() : s]; return b ? `${b}/${g.url}/${g.image}` : gameThumb(g); };
+const SMALL_THUMBS = (() => { try { return require('./thumbs-manifest.json'); } catch { return {}; } })();
+const gameThumbView = g => { if (!g || !g.image) return ''; const t = SMALL_THUMBS[g.url]; if (t) return `/assets/thumbs/${encodeURIComponent(g.url)}.webp?v=${t.v}`; const s = g.shard || SHARD_DEFAULT; const b = CDN_REPOS[s.includes('://') ? s.replace(/\/$/, '').split('/').pop() : s]; return b ? `${b}/${g.url}/${g.image}` : gameThumb(g); };
 
 // Direct gtag is the SINGLE GA4 configuration owner (GROW-001) — the empty
 // GTM-KBPRR2NP container was removed site-wide. Do not reintroduce a GTM loader.
