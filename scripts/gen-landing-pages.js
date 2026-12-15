@@ -55,10 +55,10 @@ const topUrls = [
   'Block-Blast', 'Drift-Boss', 'AmongUs-Online', 'Blackjack', 'Line-Rider-2',
   'Basketball-Legends-2020', 'Bartender-The-Right-Mix', 'Fruit-Ninja', 'Tiny-Fishing', 'Minecraft',
   'Moto3XM', 'Tunnel-Rush-2', 'Burrito-Bison-3', 'Eggy-Car', 'Snow-Rider-3D',
-  'Cuphead', 'Buckshot-Roulette', 'Plants-VS-Zombies-2', 'CrazyCattle3d', 'Run-3',
-  'Jelly-Drift', 'Bendy', 'Minecraft', 'Soccer-Random', 'Paper-IO-2',
+  'Cuphead', 'Buckshot-Roulete', 'CrazyCattle3d', 'Run-3',
+  'Jelly-Drift', 'Bendy', 'Soccer-Random', 'Paper-IO-2',
   'People-Playground', 'Basketball-Stars', 'Idle-Breakout', 'Effing-Worms', 'Stick-Merge-2',
-  'Minecraft-Case-Simulator', 'Hollow-Knight', 'Sandboxels', 'Rooftop-Snipers', 'Vex-8',
+  'Minecraft-Case-Simulator', 'hollowknight', 'Sandboxels', 'Rooftop-Snipers', 'Vex-8',
   'Polytrack-Modded', 'Polytrack-Old', 'Fireboy-and-Watergirl', 'Mini-Metro', 'Doodle-Jump',
   'Mutilate-A-Doll-Two', 'Tetris', 'Bloxorz', 'Sift-Heads-1', 'Riddle-School-1',
 ];
@@ -102,7 +102,7 @@ const pages = [
   {
     // Minecraft is the highest-volume non-brand term the catalogue can honestly
     // claim, and the only one with a real differentiator behind it: Eaglercraft
-    // servers with no account, and online-mode Java servers over HyperTunnel.
+    // servers with no account, and online-mode Java servers through a tunnel.
     slug: 'minecraft-unblocked',
     h1: 'Minecraft Unblocked',
     title: 'Minecraft Unblocked — Play Minecraft Free in Your Browser at School',
@@ -123,7 +123,7 @@ const pages = [
 <p>Joining a normal online-mode Minecraft server (the kind you'd join from the desktop launcher) is harder, because browsers cannot open raw TCP connections and online-mode servers require a genuine Mojang/Microsoft login. Two things are needed:</p>
 <ul>
   <li><strong>A Microsoft account that owns Minecraft Java Edition.</strong> Online-mode servers verify ownership — there is no way around this, and anyone claiming otherwise is selling something.</li>
-  <li><strong>A tunnel to carry the connection.</strong> The browser talks WebSocket; the server speaks raw TCP. Something has to translate between them, which is what HyperTunnel does — it's built by us and designed for locked-down school networks. From <strong>$4/month</strong> with a 3-day money-back guarantee.</li>
+  <li><strong>A tunnel to carry the connection.</strong> The browser talks WebSocket; the server speaks raw TCP. Something has to translate between them: a WebSocket-to-TCP proxy, usually called a tunnel.</li>
 </ul>
 <p>If you just want to play Minecraft with friends and don't own the game, stick with the Eaglercraft servers above — they're free and they work.</p>
 
@@ -141,7 +141,7 @@ const pages = [
     faqs: [
       { q: 'Is Minecraft unblocked free to play here?', a: 'Yes. Eaglercraft 1.12.2, 1.8.8, Minecraft Classic and Pocket Edition all run free in your browser with no account and no download. Only joining regular online-mode Java servers costs anything, because that needs a Microsoft account that owns Minecraft plus a tunnel.' },
       { q: 'Do I need a Minecraft account?', a: 'Not for singleplayer or for Eaglercraft servers — those work with no account at all. You only need a Microsoft account that owns Minecraft Java Edition to join regular online-mode servers.' },
-      { q: 'Can I join multiplayer servers?', a: 'Yes. Eaglercraft servers such as xena.mc are free and need no account — open Multiplayer, add the address, and join. Regular Java Edition servers additionally need a Microsoft account and a tunnel like HyperTunnel, because browsers cannot open the raw TCP connections those servers use.' },
+      { q: 'Can I join multiplayer servers?', a: 'Yes. Eaglercraft servers such as xena.mc are free and need no account — open Multiplayer, add the address, and join. Regular Java Edition servers additionally need a Microsoft account and a tunnel (a WebSocket-to-TCP proxy), because browsers cannot open the raw TCP connections those servers use.' },
       { q: 'What is the difference between 1.12.2 and 1.8.8?', a: '1.12.2 is newer: more blocks, more mobs, and updated world generation and combat. 1.8.8 is the classic PvP version — lighter on older Chromebooks and still the standard for most minigame servers.' },
       { q: 'Will it run on a school Chromebook?', a: 'Yes. It runs entirely in the browser with nothing to install, so it works on managed Chromebooks that block downloads. On older hardware use 1.8.8, lower the render distance, and close other tabs.' },
       { q: 'Are my worlds saved?', a: 'Yes, in your browser\'s local storage on that device. They survive closing the tab but do not sync between devices, and clearing browsing data removes them. Export a world in-game if you want a backup.' },
@@ -155,7 +155,7 @@ const pages = [
     desc: 'Unblocked Games 66 — play __GAME_COUNT__ free unblocked games at school on UBGHyper. Slope, Drive Mad, Level Devil, Retro Bowl, Bloons TD, and more. No downloads, works on Chromebooks.',
     intro: `<p><strong>Unblocked Games 66</strong> is one of the most popular search terms for free school-friendly browser games — and UBGHyper is the cleaner, faster replacement. With <strong>__GAME_COUNT__ unblocked games</strong> spanning every genre, every game runs instantly in your browser with zero downloads, sign-ups, or installations.</p>
 <p>The classic Unblocked Games 66 sites are mostly dead, broken, or buried in pop-up ads. UBGHyper picks up where they left off: clean interface, fast load times, working games, no annoying redirects. Plus a built-in <strong>tab disguise</strong> that camouflages the page as Google Classroom or Khan Academy if a teacher walks by.</p>
-<p>Below are the top 30 most-played games on UBGHyper right now. Or browse the <a href="/">full library of __GAME_COUNT__ games</a>, or jump straight to a category like <a href="games/cat-shooter.html">shooters</a>, <a href="games/cat-strategy.html">strategy</a>, or <a href="games/cat-puzzle.html">puzzle</a>.</p>`,
+<p>Below are some of the most-played games on UBGHyper right now. Or browse the <a href="/">full library of __GAME_COUNT__ games</a>, or jump straight to a category like <a href="games/cat-shooter.html">shooters</a>, <a href="games/cat-strategy.html">strategy</a>, or <a href="games/cat-puzzle.html">puzzle</a>.</p>`,
     h2: 'Most popular games on UBGHyper',
     angle: `<h2>Why UBGHyper beats the original Unblocked Games 66 sites</h2>
 <ul>
@@ -373,7 +373,6 @@ const pages = [
   <li><strong><a href="games/Buckshot-Roulete.html">Buckshot Roulette</a></strong> — the recent viral horror gambling game. Tense, short, and surprisingly strategic once you learn the item interactions.</li>
   <li><strong><a href="games/Polytrack-New.html">Polytrack</a></strong> — a real racing game with a track editor, leaderboards, and competitive runs. Three versions on UBGHyper (Original, Modded, New).</li>
   <li><strong><a href="games/Retro-Bowl.html">Retro Bowl</a></strong> — the mobile-app football management classic, browser-playable here.</li>
-  <li><strong><a href="games/Plants-VS-Zombies-2.html">Plants vs Zombies 2</a></strong> — the full tower-defence sequel.</li>
 </ul>
 
 <h2>Why is UBGHyper free when other sites charge?</h2>
@@ -454,7 +453,7 @@ const pages = [
     desc: 'Unblocked Games 67 alternative — UBGHyper has __GAME_COUNT__ free unblocked games for school. Drive Mad, Slope, Retro Bowl, Cookie Clicker, and more. No downloads, works on Chromebook.',
     intro: `<p><strong>Unblocked Games 67</strong> is one of the dozens of forked sites in the "Unblocked Games 6X" family — but most of the originals are now broken, ad-heavy, or abandoned. UBGHyper is the modern equivalent: <strong>__GAME_COUNT__ unblocked games</strong>, instant load, zero pop-ups, hand-tested every push.</p>
 <p>If you came here looking for the 67 catalogue specifically, the bad news is that most of the original 67-branded sites went dark when Flash retired in December 2020. The good news is we kept the catalogue alive via Ruffle (the open-source Flash emulator) — every classic from the 67/66/76/77 era plays here, plus modern HTML5 hits like Drive Mad, Polytrack, Cuphead, and Block Blast.</p>
-<p>The top 30 most-played games on UBGHyper are below. Or browse <a href="all-games.html">the full A–Z list of __GAME_COUNT__ games</a>.</p>`,
+<p>Some of the most-played games on UBGHyper are below. Or browse <a href="all-games.html">the full A–Z list of __GAME_COUNT__ games</a>.</p>`,
     h2: 'Top games on UBGHyper',
     angle: `<h2>What "Unblocked Games 67" actually is</h2>
 <p>Like UG66 and UG76, the "67" branding doesn't mean anything specific — it's just the sequence number of yet another Google Sites clone that students set up in the early-to-mid 2010s. The catalogues were nearly identical (same Flash games, same iframes, sometimes literally copy-pasted) but each site picked a slightly different number so it took school filters longer to find them. UG 6, 66, 67, 76, 77, 88, 99, 911, and dozens of others all came from the same playbook.</p>
@@ -548,7 +547,7 @@ const pages = [
     desc: 'Unblocked games for Chromebook — UBGHyper has __GAME_COUNT__ free browser games tested on ChromeOS. Drive Mad, Slope, Retro Bowl, Cuphead. No downloads, no extensions needed.',
     intro: `<p><strong>UBGHyper is built for Chromebooks first.</strong> Over half of our active users are on school Chromebooks — so every game in the __GAME_COUNT__-title library is tested in Chrome on ChromeOS, every layout is optimised for the 1366×768 screens most school Chromebooks ship with, and the whole site loads in under a second on the constrained network speeds you typically get at school.</p>
 <p>You don't need to install anything. No extensions, no admin permissions, no Linux container, no Android sideload. Open <a href="/">the homepage</a>, pick a game, play. Closing the tab ends the session cleanly — Chromebook profiles don't accumulate any cache or settings.</p>
-<p>The top 30 Chromebook-tested games are below.</p>`,
+<p>The most popular games for Chromebook are below.</p>`,
     h2: 'Top Chromebook-tested games',
     angle: `<h2>Why most "unblocked games" sites are bad on Chromebooks</h2>
 <p>Three Chromebook-specific reasons the legacy unblocked-games sites struggle:</p>
@@ -574,7 +573,6 @@ const pages = [
   <li><a href="games/hollowknight.html">Hollow Knight</a> — Metroidvania, large textures</li>
   <li><a href="games/Polytrack-New.html">Polytrack</a> — 3D racing with track editor</li>
   <li><a href="games/Minecraft.html">Minecraft 1.12</a> — full Minecraft 1.12 in browser</li>
-  <li><a href="games/Plants-VS-Zombies-2.html">Plants vs Zombies 2</a> — heavy assets</li>
 </ul>
 
 <h2>Chromebook-specific keyboard shortcuts on UBGHyper</h2>

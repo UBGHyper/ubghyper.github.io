@@ -87,7 +87,7 @@ The two partner links are the only exception to "neutral first". The owner asked
 
   The isotunnel announcement bar sits directly below it on every page until it's closed.
 - **Content area:** 28px side padding (16px on phones). The grid fills the width up to 2400px. Things that shouldn't stretch cap their own width: reading text (66ch), the stats charts and the saves editor (about 1500–1600px).
-- **Game grid:** square thumbnails, columns at least 158px wide (118px in the small-tile view), gaps of 22px between rows and 16px between columns. Tiles grow to at least 178px from 1800px wide and 196px from 2300px.
+- **Game grid:** square thumbnails, columns at least 132px wide (104px in the small-tile view), gaps of 18px between rows and 12px between columns. Tiles grow to at least 148px from 1800px wide and 164px from 2300px. Phones show 3 columns (4 in the small-tile view). Made smaller on 2026-12-14 so more games fit on a screen; it was 158px with 22px gaps.
 - **Game page:**
   - Breadcrumbs, then the player, then the control bar directly under it.
   - The player is 16:9 (4:3 on phones) and as large as fits the window with its controls still on screen: `max(720px, min(1760px, (100vh − 190px) × 16/9))`.
