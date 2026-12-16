@@ -13,3 +13,6 @@ Thumbs.db
 
 # Private analytics exports — never deploy
 data/
+
+# SEO parity record (scripts/qa-seo-parity.js): taken from main, never committed
+scripts/seo-baseline.json
