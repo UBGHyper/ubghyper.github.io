@@ -1,9 +1,8 @@
 'use strict';
 // The sidebar's lists: New, Recently fixed and the 20 categories, with their counts.
-const { isRecentlyFixed } = require('../../assets/js/cards');
+const { isRecentlyFixed, tagLabel } = require('../../assets/js/cards');
 
 const listed = games => games.filter(g => g.status !== 'broken');
-const tagLabel = t => (t === 'rpg' ? 'RPG' : t.charAt(0).toUpperCase() + t.slice(1));
 
 function listCounts(games, now = new Date()) {
   const l = listed(games);
