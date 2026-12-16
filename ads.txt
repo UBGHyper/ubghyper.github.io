@@ -573,6 +573,8 @@ gannett.com,23033711203,DIRECT
 getmediamx.com, 1221159, DIRECT
 getmediamx.com, 1221159, RESELLER
 gliacloud.com,5340,DIRECT
+gliacloud.com,5362,DIRECT
+gliacloud.com,6030,DIRECT
 google.com, pub-1035324174525457, DIRECT, f08c47fec0942fa0
 google.com, pub-1274805340277052, RESELLER, f08c47fec0942fa0
 google.com, pub-1290995901905588, RESELLER, f08c47fec0942fa0
@@ -687,6 +689,7 @@ gumgum.com,15670,RESELLER,ffdef49475d318a9
 harrenmedia.com, har-1043, DIRECT
 hcodemedia.com, 793, RESELLER
 headerbiddr.com,127,DIRECT
+headerbiddr.com,278,DIRECT
 ignitemediatech.com, pub_61112, RESELLER
 iion.io, 10154, RESELLER, 013a29748465dc57
 iion.io, 12561, RESELLER, 013a29748465dc57
@@ -797,6 +800,7 @@ justbaat.com, 202605250059, RESELLER
 kargo.com,8748,RESELLER
 kargo.com,8800,DIRECT
 kargo.com,8955,DIRECT
+kickads.mobi,49,DIRECT
 kickads.mobi,62,DIRECT
 kodigital.io, KO100037, RESELLER
 krushmedia.com, AJxF6R192a9M6CaTvK, RESELLER
@@ -903,6 +907,7 @@ luponmedia.com, 19956462, RESELLER
 luponmedia.com,p-19959454,DIRECT
 magicbid.ai,03092010,DIRECT
 magicbid.ai,03092011, RESELLER
+managerdomain=gliacloud.com
 mcgads.com, B94Y24, RESELLER
 mcgads.com, WEW7M4, RESELLER
 meazy.tech, 76555, DIRECT
@@ -1356,6 +1361,7 @@ risecodes.com,680e07c0fc57d10001c044c2,RESELLER
 rtbdemand.com, 23061724475, RESELLER
 rtbdemand.com,22872606502,DIRECT
 rtbdemand.com,23041948471,DIRECT
+rtbdemand.com,23325730296,DIRECT
 rtbhouse.com, 0JBassv1FjnNsC26dGmc, RESELLER, 4f3b94578e85950c
 rtbhouse.com, 2X8aZUQOEMuV84LPhhz3, RESELLER, 4f3b94578e85950c
 rtbhouse.com, 36401e736811e8034581, RESELLER
@@ -1759,7 +1765,9 @@ supply.colossusssp.com, 933, RESELLER, 6c5b49d96ec1b458
 supply.colossusssp.com,610,RESELLER,6c5b49d96ec1b458
 synacor.com, 82171, RESELLER, e108f11b2cdf7d5b
 tagoras.io,2854d381166afa935bbf249821f0ce4c,DIRECT
+tapmind.com,TMP10183,DIRECT
 tapmind.com,TMP10227,DIRECT
+tapmind.com,TMP10291,DIRECT
 taurusx.com, 80635, RESELLER
 taurusx.com, 80648, RESELLER
 taurusx.com,80648,RESELLER
