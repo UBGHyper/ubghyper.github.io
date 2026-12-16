@@ -1,37 +1,42 @@
-// camo.js — Tab disguise mode
-// Keyboard shortcut: backtick ` toggles the dropdown
+// camo.js — tab disguise, the phone menu and the announcement bar, for the Library shell (scripts/lib/shell.js).
+// Loaded in <head>, straight after the shell's boot block, so a saved disguise is applied before the page paints.
+// Keyboard shortcut: backtick ` opens the disguise menu.
 
 const CAMO_KEY = 'ubg_camo';
-const ORIG_FAVICON = 'assets/img/icon/main.png';
+const ICON_LINK = document.querySelector('link[rel="icon"]');
+// What to put back when the disguise is turned off: this page's own title and icon, read before anything changes them.
+const ORIG_FAVICON = ICON_LINK ? ICON_LINK.getAttribute('href') : '/assets/img/icon/main.png';
+let ORIG_TITLE = document.title;
 
 const PRESETS = [
-  { id: 'classroom', label: 'Google Classroom', title: 'Classroom',                     favicon: 'https://ssl.gstatic.com/classroom/favicon.png' },
-  { id: 'khan',      label: 'Khan Academy',     title: 'Khan Academy',                  favicon: 'https://cdn.kastatic.org/images/favicon.ico' },
-  { id: 'docs',      label: 'Google Docs',      title: 'Document - Google Docs',        favicon: 'https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico' },
-  { id: 'desmos',    label: 'Desmos',           title: 'Desmos | Graphing Calculator',  favicon: 'https://www.desmos.com/favicon.ico' },
-  { id: 'slides',    label: 'Google Slides',    title: 'Presentation - Google Slides',  favicon: 'https://ssl.gstatic.com/docs/presentations/images/favicon5.ico' },
+  { id: 'classroom', group: 'School', label: 'Google Classroom', title: 'Classroom',                     favicon: 'https://ssl.gstatic.com/classroom/favicon.png' },
+  { id: 'khan',      group: 'School', label: 'Khan Academy',     title: 'Khan Academy',                  favicon: 'https://cdn.kastatic.org/images/favicon.ico' },
+  { id: 'docs',      group: 'School', label: 'Google Docs',      title: 'Document - Google Docs',        favicon: 'https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico' },
+  { id: 'desmos',    group: 'School', label: 'Desmos',           title: 'Desmos | Graphing Calculator',  favicon: 'https://www.desmos.com/favicon.ico' },
+  { id: 'slides',    group: 'School', label: 'Google Slides',    title: 'Presentation - Google Slides',  favicon: 'https://ssl.gstatic.com/docs/presentations/images/favicon5.ico' },
   // Microsoft (requested by players, 2026-10-24). Microsoft's own icons (Word/PowerPoint/Outlook from its
   // Fluent brand-icon CDN; Microsoft 365's tab icon is now the Copilot logo), copied into /assets/img/camo/
   // so they come from our own origin and still show where a filter blocks office.net.
-  { id: 'm365',       label: 'Microsoft 365', title: 'Home | Microsoft 365',  favicon: '/assets/img/camo/m365.ico' },
-  { id: 'outlook',    label: 'Outlook',       title: 'Mail - Outlook',        favicon: '/assets/img/camo/outlook.svg' },
-  { id: 'word',       label: 'Word',          title: 'Document1.docx',        favicon: '/assets/img/camo/word.svg' },
-  { id: 'powerpoint', label: 'PowerPoint',    title: 'Presentation1.pptx',    favicon: '/assets/img/camo/powerpoint.svg' },
+  { id: 'm365',       group: 'Microsoft', label: 'Microsoft 365', title: 'Home | Microsoft 365',  favicon: '/assets/img/camo/m365.ico' },
+  { id: 'outlook',    group: 'Microsoft', label: 'Outlook',       title: 'Mail - Outlook',        favicon: '/assets/img/camo/outlook.svg' },
+  { id: 'word',       group: 'Microsoft', label: 'Word',          title: 'Document1.docx',        favicon: '/assets/img/camo/word.svg' },
+  { id: 'powerpoint', group: 'Microsoft', label: 'PowerPoint',    title: 'Presentation1.pptx',    favicon: '/assets/img/camo/powerpoint.svg' },
 ];
+
+const ICON = name => `<svg class="i" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const typing = t => t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
 
 // ── Apply / remove ───────────────────────────────────────────
 function applyCamo(preset) {
   document.title = preset.title;
-  const link = document.querySelector('link[rel="icon"]');
-  if (link) link.href = preset.favicon;
+  if (ICON_LINK) ICON_LINK.href = preset.favicon;
   localStorage.setItem(CAMO_KEY, JSON.stringify(preset));
   syncBtn(true, preset.id);
 }
 
 function removeCamo(origTitle) {
-  document.title = origTitle;
-  const link = document.querySelector('link[rel="icon"]');
-  if (link) link.href = ORIG_FAVICON;
+  document.title = origTitle || ORIG_TITLE;
+  if (ICON_LINK) ICON_LINK.setAttribute('href', ORIG_FAVICON);
   localStorage.removeItem(CAMO_KEY);
   syncBtn(false, null);
 }
@@ -43,109 +48,106 @@ const KEY_HINT = window.matchMedia && window.matchMedia('(hover: none) and (poin
 
 function syncBtn(active, activeId) {
   const btn = document.getElementById('camoBtn');
-  if (!btn) return;
-  btn.classList.toggle('camo-on', active);
-  btn.title = (active ? 'Camo on, tap to change' : 'Tab disguise') + KEY_HINT;
-  document.querySelectorAll('.camo-item').forEach(el => {
-    el.classList.toggle('active', el.dataset.id === activeId);
+  if (btn) {
+    btn.classList.toggle('is-on', active);
+    btn.title = (active ? 'Disguise on: change or turn off' : 'Disguise this tab') + KEY_HINT;
+  }
+  const menu = document.getElementById('camoMenu');
+  if (!menu) return;
+  menu.querySelectorAll('[data-camo]').forEach(el => {
+    if (el.dataset.camo === 'off') el.hidden = !active;
+    else if (el.dataset.camo === activeId) el.setAttribute('aria-current', 'true');
+    else el.removeAttribute('aria-current');
   });
 }
 
-// ── Init (called after DOM ready) ───────────────────────────
+// ── Disguise menu (the shell's #camoBtn + #camoMenu) ─────────
+// Labels only: no favicons in the menu, so opening it never contacts Google, Khan Academy or Desmos.
 function initCamo(origTitle) {
-  const btn      = document.getElementById('camoBtn');
-  const dropdown = document.getElementById('camoDropdown');
-  if (!btn || !dropdown) return;
+  if (origTitle) ORIG_TITLE = origTitle;
+  const btn = document.getElementById('camoBtn');
+  const menu = document.getElementById('camoMenu');
+  if (!btn || !menu || btn.dataset.bound) return;
+  btn.dataset.bound = '1';
 
-  // Build items
-  dropdown.innerHTML =
-    PRESETS.map(p => `<button class="camo-item" data-id="${p.id}">${p.label}</button>`).join('') +
-    `<div class="camo-sep"></div>` +
-    `<button class="camo-item camo-item-off" data-id="off">Turn off</button>`;
+  const groups = [...new Set(PRESETS.map(p => p.group))];
+  menu.innerHTML = '<p class="lb-pop-h">Disguise this tab</p>' +
+    groups.map(g => `<p class="lb-pop-g">${g}</p>` + PRESETS.filter(p => p.group === g).map(p =>
+      `<button class="lb-pop-item" type="button" data-camo="${p.id}"><span>${p.label}</span>${ICON('check')}</button>`).join('')).join('') +
+    '<button class="lb-pop-item lb-pop-off" type="button" data-camo="off" hidden><span>Turn off</span></button>' +
+    (KEY_HINT ? '<p class="lb-pop-note">Press <kbd>`</kbd> to open this menu.</p>' : '');
 
-  // Sync initial state
-  const saved = localStorage.getItem(CAMO_KEY);
-  if (saved) {
-    const p = JSON.parse(saved);
-    syncBtn(true, p.id);
-  }
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(CAMO_KEY) || 'null'); } catch (e) { /* ignore */ }
+  syncBtn(!!saved, saved && saved.id);
 
-  // Toggle dropdown
-  btn.addEventListener('click', e => {
-    e.stopPropagation();
-    dropdown.classList.toggle('open');
+  const items = () => [...menu.querySelectorAll('[data-camo]')].filter(b => !b.hidden);
+  const setOpen = (open, focusBtn) => {
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) (menu.querySelector('[data-camo][aria-current]') || items()[0]).focus();
+    else if (focusBtn) btn.focus();
+  };
+
+  btn.addEventListener('click', e => { e.stopPropagation(); setOpen(menu.hidden); });
+  menu.addEventListener('click', e => {
+    const item = e.target.closest('[data-camo]');
+    if (!item) return;
+    if (item.dataset.camo === 'off') removeCamo();
+    else { const p = PRESETS.find(x => x.id === item.dataset.camo); if (p) applyCamo(p); }
+    setOpen(false, true);
   });
-
-  // Item clicks
-  dropdown.querySelectorAll('.camo-item').forEach(item => {
-    item.addEventListener('click', () => {
-      dropdown.classList.remove('open');
-      if (item.dataset.id === 'off') {
-        removeCamo(origTitle);
-      } else {
-        const preset = PRESETS.find(p => p.id === item.dataset.id);
-        if (preset) applyCamo(preset);
-      }
-    });
-  });
-
-  // Close on outside click
-  document.addEventListener('click', () => dropdown.classList.remove('open'));
-
-  // Backtick shortcut
+  document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('.lb-camo')) setOpen(false); });
   document.addEventListener('keydown', e => {
-    if (e.key === '`' && !e.ctrlKey && !e.altKey && !e.metaKey &&
-        e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+    if (e.key === '`' && !e.ctrlKey && !e.altKey && !e.metaKey && !typing(e.target)) {
       e.preventDefault();
-      dropdown.classList.toggle('open');
+      setOpen(menu.hidden);
+    } else if (!menu.hidden && e.key === 'Escape') {
+      e.preventDefault();
+      setOpen(false, true);
+    } else if (!menu.hidden && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      e.preventDefault();
+      const list = items();
+      const i = list.indexOf(document.activeElement);
+      list[(i + (e.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length].focus();
     }
   });
-
-  // First-use tooltip
-  if (!localStorage.getItem('ubg_camo_seen')) {
-    const tip = document.createElement('div');
-    tip.className = 'camo-tooltip';
-    // The key as a key cap: a bare ` glyph mid-sentence read as a rendering glitch.
-    tip.innerHTML = KEY_HINT ? 'Press <kbd>`</kbd> to disguise this tab' : 'Tap to disguise this tab';
-    btn.parentElement.appendChild(tip);
-    const dismiss = () => {
-      tip.classList.remove('visible');
-      localStorage.setItem('ubg_camo_seen', '1');
-      setTimeout(() => tip.remove(), 300);
-    };
-    setTimeout(() => tip.classList.add('visible'), 900);
-    setTimeout(dismiss, 5500);
-    btn.addEventListener('click', dismiss, { once: true });
-  }
-
-  bindNavHamburger();
 }
 
-// ── Hamburger nav (phones) ──────────────────────────────────
-// The single owner of the menu button. It used to be bound here AND in app.js / favorites.js /
-// play-new.js, so each tap toggled twice and the menu never opened; landing pages load camo.js
-// without calling initCamo, so theirs was never bound at all (2026-10-24). Bound once, guarded.
+// ── Phone menu (the shell's #navHamburger opens .lb-side as a drawer below 960px) ──
+// The single owner of the menu button: it was once bound here AND in app.js / favorites.js / play-new.js, so
+// each tap toggled twice and the menu never opened (2026-10-24). Bound once, guarded.
 function bindNavHamburger() {
   const ham = document.getElementById('navHamburger');
-  const navLinks = document.querySelector('.nav-links');
-  if (!ham || !navLinks || ham.dataset.bound) return;
+  const side = document.querySelector('.lb-side');
+  if (!ham || !side || ham.dataset.bound) return;
   ham.dataset.bound = '1';
-  // Pages with the icon sprite (icons.js) get the svg icons; the rest a plain glyph.
-  const icon = name => document.getElementById('icon-' + name)
-    ? `<svg class="icon" aria-hidden="true"><use href="#icon-${name}"/></svg>`
-    : (name === 'x' ? '✕' : '☰');
-  const set = open => {
-    navLinks.classList.toggle('open', open);
+  const root = document.documentElement;
+  const isOpen = () => root.classList.contains('lb-drawer');
+  const focusables = () => [...side.querySelectorAll('a[href], button:not([disabled])')].filter(e => e.getBoundingClientRect().width > 0);
+  const set = (open, restoreFocus) => {
+    root.classList.toggle('lb-drawer', open);
     ham.setAttribute('aria-expanded', String(open));
-    ham.innerHTML = icon(open ? 'x' : 'menu');
+    ham.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    ham.innerHTML = ICON(open ? 'x' : 'menu');
+    if (open) { const f = side.querySelector('[aria-current]') || focusables()[0]; if (f) f.focus(); }
+    else if (restoreFocus) ham.focus();
   };
-  ham.addEventListener('click', e => { e.stopPropagation(); set(!navLinks.classList.contains('open')); });
-  document.addEventListener('click', e => {
-    if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && !ham.contains(e.target)) set(false);
+  ham.addEventListener('click', e => { e.stopPropagation(); set(!isOpen(), true); });
+  document.addEventListener('click', e => { if (isOpen() && !e.target.closest('.lb-side, #navHamburger')) set(false, false); });
+  document.addEventListener('keydown', e => {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') { e.preventDefault(); set(false, true); return; }
+    if (e.key !== 'Tab') return;
+    const f = focusables();
+    if (!f.length) return;
+    const first = f[0];
+    const last = f[f.length - 1];
+    if (!side.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindNavHamburger);
-else bindNavHamburger();
 
 // ── Auto-apply on page load (re-applies after navigation) ───
 (function () {
@@ -161,45 +163,33 @@ else bindNavHamburger();
     if (!p) { localStorage.removeItem(CAMO_KEY); return; }
     if (s.title !== p.title || s.favicon !== p.favicon) localStorage.setItem(CAMO_KEY, JSON.stringify(p));
     document.title = p.title;
-    const link = document.querySelector('link[rel="icon"]');
-    if (link) link.href = p.favicon;
+    if (ICON_LINK) ICON_LINK.href = p.favicon;
   } catch { localStorage.removeItem(CAMO_KEY); }
 })();
 
-// ── isotunnel launch alert (owner's request, 2026-11-07) ─────
-// A slim bar under the nav on every page that loads camo.js. Closing it is remembered, so a visitor sees it
-// until they dismiss it once. No animation, no modal, nothing over the game. Turn off by setting ISO_ALERT_ON
-// to false; bump ISO_ALERT_KEY to show a new message to people who closed the old one.
-const ISO_ALERT_ON = true;
+// ── isotunnel launch announcement (owner's request, 2026-11-07) ─────
+// The shell renders the bar as static HTML under the top bar; the boot script hides it before first paint once
+// closed (html.iso-closed), so it never shifts the page. Closing it is remembered. To take it off, set
+// ISO_ALERT_ON = false in scripts/lib/shell.js; to show a new message to people who closed the old one, bump
+// the key here and in the shell's boot script.
 const ISO_ALERT_KEY = 'ubg_iso_alert_1';
-function showIsoAlert() {
-  if (!ISO_ALERT_ON || document.getElementById('isoAlert')) return;
-  try { if (localStorage.getItem(ISO_ALERT_KEY)) return; } catch (e) { return; }
-  const links = document.querySelector('.nav-links');
-  const nav = links && links.closest('nav');
-  if (!nav) return;
-  const style = document.createElement('style');
-  style.textContent =
-    '.iso-alert{display:flex;align-items:center;gap:.75rem;padding:.55rem 1.25rem;background:var(--surface-2,var(--surface));' +
-    'border-bottom:1px solid var(--border);color:var(--text);font-size:.9rem;line-height:1.4}' +
-    '.iso-alert p{margin:0;flex:1}.iso-alert a{color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}' +
-    '.iso-alert a:hover{text-decoration:underline}' +
-    '.iso-alert button{flex-shrink:0;background:none;border:0;color:var(--muted);font-size:1.15rem;line-height:1;padding:.25rem .4rem;cursor:pointer;border-radius:6px}' +
-    '.iso-alert button:hover{color:var(--text)}.iso-alert button:focus-visible{outline:2px solid var(--accent)}';
-  document.head.appendChild(style);
-  const bar = document.createElement('div');
-  bar.className = 'iso-alert';
-  bar.id = 'isoAlert';
-  bar.setAttribute('role', 'region');
-  bar.setAttribute('aria-label', 'Announcement');
-  bar.innerHTML = '<p><strong>isotunnel is out now.</strong> A VPN for Windows and Mac that gets you online from networks that block VPNs. ' +
-    'Test your network free before you buy. <a href="https://isotunnel.com/" target="_blank" rel="noopener">Get isotunnel</a></p>' +
-    '<button type="button" aria-label="Close announcement">✕</button>';
-  bar.querySelector('button').addEventListener('click', () => {
-    bar.remove();
-    try { localStorage.setItem(ISO_ALERT_KEY, '1'); } catch (e) {}
+function bindIsoAlert() {
+  const bar = document.getElementById('isoAlert');
+  if (!bar || bar.dataset.bound) return;
+  bar.dataset.bound = '1';
+  const btn = bar.querySelector('button');
+  if (btn) btn.addEventListener('click', () => {
+    document.documentElement.classList.add('iso-closed');
+    try { localStorage.setItem(ISO_ALERT_KEY, '1'); } catch (e) { /* private mode: closes for this page only */ }
+    const main = document.getElementById('main');
+    if (main) main.focus({ preventScroll: true });
   });
-  nav.insertAdjacentElement('afterend', bar);
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showIsoAlert);
-else showIsoAlert();
+
+function startShell() {
+  initCamo();
+  bindNavHamburger();
+  bindIsoAlert();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startShell);
+else startShell();

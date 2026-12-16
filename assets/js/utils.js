@@ -1,7 +1,7 @@
 // ── Theme Utilities ──────────────────────────────────────────
 const html = document.documentElement;
-const SUN  = '<svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg>';
-const MOON = '<svg class="icon" aria-hidden="true"><use href="#icon-moon"/></svg>';
+const SUN  = '<svg class="i" aria-hidden="true"><use href="#i-sun"/></svg>';
+const MOON = '<svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>';
 
 function initTheme() {
   const themeBtn = document.getElementById('themeToggle');
