@@ -36,6 +36,7 @@ const gameThumbView = g => { if (!g || !g.image) return ''; const t = SMALL_THUM
 const GA_ID      = 'G-VE9J0CCHWZ';
 
 const games = JSON.parse(fs.readFileSync(GAMES_JSON, 'utf8'));
+const { renderShell, MARKERS: SHELL_MARKERS } = require('./lib/shell');
 const topContent = require('./top-game-content');
 const NOINDEX_LANDING = require('./noindex-landing'); // rival-named landing pages kept out of the index and the sitemap
 
@@ -596,12 +597,26 @@ const STABLE_COUNT = Math.floor(activeGames.length / 10) * 10;
 // page (the JS-rendered homepage grid is not crawl-reliable).
 {
   const sorted = [...activeGames].sort((a, b) => a.name.localeCompare(b.name));
-  const catLinks = allTags.map(t =>
-    `<a href="games/cat-${encodeURIComponent(t)}.html">${esc(t[0].toUpperCase() + t.slice(1))}</a>`
-  ).join('\n      ');
-  const gameLinks = sorted.map(g =>
-    `<li><a href="games/${encodeURIComponent(g.url)}.html">${esc(g.name)}</a></li>`
-  ).join('\n      ');
+  // Library layout: the shared shell, then one list per letter under a sticky letter bar. The list keeps its
+  // .all-games-list class (analytics.js reports its links as surface "all_games_index").
+  const azShell = renderShell({ current: '', games });
+  const azMarked = (k, html) => SHELL_MARKERS[k][0] + html + SHELL_MARKERS[k][1];
+  const groups = new Map();
+  for (const g of sorted) {
+    const c = g.name.trim().charAt(0).toUpperCase();
+    const k = /[A-Z]/.test(c) ? c : '#';
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(g);
+  }
+  const letters = ['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+  const azId = l => `az-${l === '#' ? 'num' : l}`;
+  const azBar = letters.map(l => groups.has(l) ? `<a href="#${azId(l)}">${l}</a>` : `<span aria-hidden="true">${l}</span>`).join('');
+  const azSections = letters.filter(l => groups.has(l)).map(l => `  <section class="az-sec" id="${azId(l)}">
+    <h2>${l === '#' ? '0–9' : l}<span>${groups.get(l).length}</span></h2>
+    <ul class="all-games-list">
+      ${groups.get(l).map(g => `<li><a href="/games/${encodeURIComponent(g.url)}.html">${esc(g.name)}</a></li>`).join('\n      ')}
+    </ul>
+  </section>`).join('\n');
   const allGamesHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -615,56 +630,39 @@ const STABLE_COUNT = Math.floor(activeGames.length / 10) * 10;
 <meta name="description" content="Full A–Z index of every unblocked game on UBGHyper — ${STABLE_COUNT}+ free browser games for school and Chromebook. Browse the complete list and jump straight to any game.">
 <link rel="canonical" href="${SITE_URL}/all-games.html">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<link rel="icon" href="assets/img/icon/main.svg">
-<link rel="apple-touch-icon" href="assets/img/icon/main.png">
+<link rel="icon" href="/assets/img/icon/main.svg">
+<link rel="apple-touch-icon" href="/assets/img/icon/main.png">
 <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
 <script src="/assets/js/analytics.js"></script>
-<link rel="stylesheet" href="assets/css/style.css">
+${azMarked('boot', azShell.boot)}
+<script src="/assets/js/camo.js"></script>
 </head>
 <body>
-
-<nav>
-  <a href="/" class="logo">UBGHyper</a>
-  <div class="nav-links">
-    <a href="/">Games</a>
-    <a href="all-games.html" class="active">All Games</a>
-    <a href="favorites.html">Favorites</a>
-    <a href="stats.html">Stats</a>
-    <a href="about.html">About</a>
-    <a href="https://discord.gg/HAzcYC52Vt" target="_blank" rel="noopener" style="color:#5865F2;font-weight:600;text-decoration:none">Discord (Fixed)</a><a href="https://isotunnel.com/" target="_blank" rel="noopener" data-nav="isotunnel" style="color:var(--text);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px">isotunnel<span style="font-size:.74em;font-weight:500;color:var(--text);background:var(--surface-2,var(--border));border-radius:999px;padding:.15em .6em;line-height:1.3;white-space:nowrap">Out now</span></a>
+${azMarked('skip', azShell.skip)}
+<div class="lb">
+${azMarked('side', azShell.side)}
+<div class="lb-main">
+${azMarked('top', azShell.top)}
+${azMarked('notice', azShell.notice)}
+<main class="lb-content" id="main" tabindex="-1">
+  <nav class="lb-crumbs lb-page-crumbs" aria-label="Breadcrumb"><a href="/">Games</a><span aria-hidden="true">/</span><b>All games A–Z</b></nav>
+  <section class="lb-head lb-head-tight">
+    <h1><span class="lb-h1-big">All Games — Full A–Z Index</span></h1>
+    <p class="lb-h1-rest">Every one of UBGHyper's <strong>${STABLE_COUNT}+ unblocked games</strong>, listed alphabetically. Click any title to play instantly — no downloads, no sign-up. New here? Start from the <a href="/">homepage</a>.</p>
+  </section>
+  <nav class="az-bar" aria-label="Jump to letter">${azBar}</nav>
+  <div class="az">
+${azSections}
   </div>
-  <button class="nav-hamburger" id="navHamburger" aria-label="Toggle navigation" aria-expanded="false" style="margin-left:auto">☰</button>
-</nav>
-
-<main style="max-width:1000px;margin:0 auto;padding:1.5rem">
-  <h1>All Games — Full A–Z Index</h1>
-  <p style="opacity:0.85;line-height:1.6">Every one of UBGHyper's <strong>${STABLE_COUNT}+ unblocked games</strong>, listed alphabetically. Click any title to play instantly — no downloads, no sign-up. New here? Start from the <a href="/">homepage</a>.</p>
-  <p style="line-height:2"><strong>Browse by category:</strong>
-      ${catLinks}
-  </p>
-  <ul class="all-games-list" style="columns:3;column-gap:2rem;list-style:none;padding:0;line-height:1.9">
-      ${gameLinks}
-  </ul>
+  <div class="lp-links"><div class="lp-linkrow"><h2>Browse by category</h2><div class="lb-tags lb-tags-wrap">${allTags.map(t => `<a href="/games/cat-${encodeURIComponent(t)}.html">${esc(t[0].toUpperCase() + t.slice(1))}</a>`).join('')}</div></div></div>
+${azMarked('foot', azShell.foot)}
 </main>
-
-<footer>
-  <div class="footer-inner">
-    <p class="footer-copy">&copy; 2026 UBGHyper</p>
-    <div class="footer-links">
-      <a href="/">Games</a>
-      <a href="all-games.html">All Games</a>
-      <a href="favorites.html">Favorites</a>
-      <a href="stats.html">Stats</a>
-      <a href="saves.html">Saves</a>
-      <a href="about.html">About</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="contact.html">Contact</a>
-      <a href="https://github.com/UBGHyper" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
-</footer>
-<!-- binds the phone menu button (and re-applies a saved tab disguise) -->
-<script src="/assets/js/camo.js"></script>
+</div>
+</div>
+<script src="/assets/js/search-core.js" defer></script>
+<script src="/assets/js/cards.js" defer></script>
+<script src="/assets/js/utils.js" defer></script>
+<script src="/assets/js/shell.js" defer></script>
 </body>
 </html>
 `;

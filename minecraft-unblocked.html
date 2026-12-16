@@ -21,61 +21,124 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"UBGHyper","item":"https://ubghyper.github.io/"},{"@type":"ListItem","position":2,"name":"Minecraft Unblocked","item":"https://ubghyper.github.io/minecraft-unblocked.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Minecraft Unblocked - Top Games","itemListElement":[{"@type":"ListItem","position":1,"name":"Minecraft 1.12.2 Unblocked","url":"https://ubghyper.github.io/games/Minecraft.html"},{"@type":"ListItem","position":2,"name":"Eaglercraft 1.8.8 Unblocked","url":"https://ubghyper.github.io/games/Eaglercraft.html"},{"@type":"ListItem","position":3,"name":"Minecraft Pocket Edition Unblocked","url":"https://ubghyper.github.io/games/Minecraft-Pocket-Edition.html"},{"@type":"ListItem","position":4,"name":"Minecraft Classic Online Unblocked","url":"https://ubghyper.github.io/games/Minecraft-Online.html"},{"@type":"ListItem","position":5,"name":"Minecraft Case Simulator Unblocked","url":"https://ubghyper.github.io/games/Minecraft-Case-Simulator.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Minecraft unblocked free to play here?","acceptedAnswer":{"@type":"Answer","text":"Yes. Eaglercraft 1.12.2, 1.8.8, Minecraft Classic and Pocket Edition all run free in your browser with no account and no download. Only joining regular online-mode Java servers costs anything, because that needs a Microsoft account that owns Minecraft plus a tunnel."}},{"@type":"Question","name":"Do I need a Minecraft account?","acceptedAnswer":{"@type":"Answer","text":"Not for singleplayer or for Eaglercraft servers — those work with no account at all. You only need a Microsoft account that owns Minecraft Java Edition to join regular online-mode servers."}},{"@type":"Question","name":"Can I join multiplayer servers?","acceptedAnswer":{"@type":"Answer","text":"Yes. Eaglercraft servers such as xena.mc are free and need no account — open Multiplayer, add the address, and join. Regular Java Edition servers additionally need a Microsoft account and a tunnel (a WebSocket-to-TCP proxy), because browsers cannot open the raw TCP connections those servers use."}},{"@type":"Question","name":"What is the difference between 1.12.2 and 1.8.8?","acceptedAnswer":{"@type":"Answer","text":"1.12.2 is newer: more blocks, more mobs, and updated world generation and combat. 1.8.8 is the classic PvP version — lighter on older Chromebooks and still the standard for most minigame servers."}},{"@type":"Question","name":"Will it run on a school Chromebook?","acceptedAnswer":{"@type":"Answer","text":"Yes. It runs entirely in the browser with nothing to install, so it works on managed Chromebooks that block downloads. On older hardware use 1.8.8, lower the render distance, and close other tabs."}},{"@type":"Question","name":"Are my worlds saved?","acceptedAnswer":{"@type":"Answer","text":"Yes, in your browser's local storage on that device. They survive closing the tab but do not sync between devices, and clearing browsing data removes them. Export a world in-game if you want a backup."}},{"@type":"Question","name":"Is this the real Minecraft?","acceptedAnswer":{"@type":"Answer","text":"It is Eaglercraft, an open-source browser port of Minecraft Java Edition built by lax1dude. The gameplay, blocks and worlds are the real thing running in JavaScript, not a clone or an imitation."}}]}</script>
-<link rel="icon" href="assets/img/icon/main.svg">
-<link rel="apple-touch-icon" href="assets/img/icon/main.png">
+<link rel="icon" href="/assets/img/icon/main.svg">
+<link rel="apple-touch-icon" href="/assets/img/icon/main.png">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VE9J0CCHWZ"></script>
 <script src="/assets/js/analytics.js"></script>
-<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
-<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css">
+<!-- UBG-SHELL:boot --><link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/library.css">
+<script>(function(){var d=document.documentElement,t='light';try{if(localStorage.getItem('theme')==='dark')t='dark';if(localStorage.getItem('ubg_iso_alert_1'))d.classList.add('iso-closed');if(localStorage.getItem('ubg_focus')==='1')d.classList.add('lb-focus');}catch(e){}d.setAttribute('data-theme',t);})();</script>
+<script src="/assets/js/icons.js" defer></script><!-- /UBG-SHELL:boot -->
+<script src="/assets/js/camo.js"></script>
 </head>
 <body>
-
-<nav>
-  <a href="/" class="logo">UBGHyper</a>
-  <div class="nav-links">
-    <a href="/">Games</a>
-    <a href="favorites.html">Favorites</a>
-    <a href="stats.html">Stats</a>
-    <a href="saves.html">Saves</a>
-    <a href="about.html">About</a>
-    <a href="https://discord.gg/HAzcYC52Vt" target="_blank" rel="noopener" style="color:#5865F2;font-weight:600;text-decoration:none">Discord (Fixed)</a><a href="https://isotunnel.com/" target="_blank" rel="noopener" data-nav="isotunnel" style="color:var(--text);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px">isotunnel<span style="font-size:.74em;font-weight:500;color:var(--text);background:var(--surface-2,var(--border));border-radius:999px;padding:.15em .6em;line-height:1.3;white-space:nowrap">Out now</span></a>
-  </div>
-  <div class="camo-wrap">
-    <button class="camo-btn" id="camoBtn" title="Tab disguise (`)">
-      <svg class="icon" aria-hidden="true"><use href="#icon-mask"/></svg>
-    </button>
-    <div class="camo-dropdown" id="camoDropdown"></div>
-  </div>
-  <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
-    <svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg>
-  </button>
-  <button class="nav-hamburger" id="navHamburger" aria-label="Toggle navigation" aria-expanded="false">
-    <svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg>
-  </button>
-</nav>
-
-<main>
-  <div class="container">
-    <nav class="game-breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a>
-      <span aria-hidden="true">&rsaquo;</span>
-      <span>Minecraft Unblocked</span>
-    </nav>
-
-    <div class="page-header">
-      <h1>Minecraft Unblocked - Play 720+ Free Games</h1>
-      <p class="subtitle">No downloads. No sign-up. Works at school.</p>
+<!-- UBG-SHELL:skip --><a class="lb-skip" href="#main" data-shell="skip">Skip to content</a><!-- /UBG-SHELL:skip -->
+<div class="lb">
+<!-- UBG-SHELL:side --><aside class="lb-side" id="lbSide" data-shell="side" aria-label="Sidebar">
+  <a class="lb-logo" href="/"><img src="/assets/img/icon/main.svg" width="22" height="22" alt=""><span>UBGHyper</span></a>
+  <nav class="lb-group" aria-label="Main">
+    <a class="lb-item" href="/"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg><span>Games</span><span class="lb-n">726</span></a>
+    <a class="lb-item" href="/favorites.html"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg><span>Favorites</span><span class="lb-n" data-fav-count></span></a>
+    <a class="lb-item" href="/stats.html"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><span>Stats</span></a>
+    <a class="lb-item" href="/saves.html"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span>Saves</span></a>
+    <a class="lb-item" href="/about.html"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>About</span></a>
+  </nav>
+  <nav class="lb-group lb-cats" aria-label="Categories">
+    <h2>Categories</h2>
+    <div class="lb-cat-list">
+    <a class="lb-item" href="/games/cat-new.html"><span>New</span><span class="lb-n">163</span></a>
+    <a class="lb-item" href="/games/cat-fixed.html"><span>Recently fixed</span><span class="lb-n">3</span></a>
+    <a class="lb-item" href="/games/cat-action.html"><span>Action</span><span class="lb-n">228</span></a>
+    <a class="lb-item" href="/games/cat-adventure.html"><span>Adventure</span><span class="lb-n">97</span></a>
+    <a class="lb-item" href="/games/cat-arcade.html"><span>Arcade</span><span class="lb-n">224</span></a>
+    <a class="lb-item" href="/games/cat-comedy.html"><span>Comedy</span><span class="lb-n">24</span></a>
+    <a class="lb-item" href="/games/cat-fighting.html"><span>Fighting</span><span class="lb-n">18</span></a>
+    <a class="lb-item" href="/games/cat-horror.html"><span>Horror</span><span class="lb-n">57</span></a>
+    <a class="lb-item" href="/games/cat-idle.html"><span>Idle</span><span class="lb-n">20</span></a>
+    <a class="lb-item" href="/games/cat-multiplayer.html"><span>Multiplayer</span><span class="lb-n">51</span></a>
+    <a class="lb-item" href="/games/cat-physics.html"><span>Physics</span><span class="lb-n">37</span></a>
+    <a class="lb-item" href="/games/cat-platformer.html"><span>Platformer</span><span class="lb-n">90</span></a>
+    <a class="lb-item" href="/games/cat-puzzle.html"><span>Puzzle</span><span class="lb-n">114</span></a>
+    <a class="lb-item" href="/games/cat-racing.html"><span>Racing</span><span class="lb-n">53</span></a>
+    <a class="lb-item" href="/games/cat-retro.html"><span>Retro</span><span class="lb-n">19</span></a>
+    <a class="lb-item" href="/games/cat-rhythm.html"><span>Rhythm</span><span class="lb-n">23</span></a>
+    <a class="lb-item" href="/games/cat-rpg.html"><span>RPG</span><span class="lb-n">11</span></a>
+    <a class="lb-item" href="/games/cat-sandbox.html"><span>Sandbox</span><span class="lb-n">31</span></a>
+    <a class="lb-item" href="/games/cat-shooter.html"><span>Shooter</span><span class="lb-n">70</span></a>
+    <a class="lb-item" href="/games/cat-simulation.html"><span>Simulation</span><span class="lb-n">66</span></a>
+    <a class="lb-item" href="/games/cat-sports.html"><span>Sports</span><span class="lb-n">42</span></a>
+    <a class="lb-item" href="/games/cat-strategy.html"><span>Strategy</span><span class="lb-n">90</span></a>
     </div>
+  </nav>
+  <div class="lb-side-foot">
+    <a class="lb-item" href="https://discord.gg/HAzcYC52Vt" target="_blank" rel="noopener"><svg class="lb-brand lb-discord" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Discord</span></a>
+    <a class="lb-item" href="https://isotunnel.com/" target="_blank" rel="noopener" data-nav="isotunnel"><svg class="lb-brand lb-iso" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3.3" fill="none" stroke="currentColor" stroke-width="2.8"/><rect x="8.8" y="10.2" width="7.6" height="3.6" rx="1.8"/><circle cx="19.6" cy="12" r="4.1"/></svg><span>isotunnel</span><span class="lb-n lb-new">Out now</span></a>
+    <p class="ubg-backup lb-backup" hidden>Blocked at school? Try our backup site: <a href="https://ubghyper.onrender.com/">ubghyper.onrender.com</a></p><script>(function(){var e=document.currentScript.previousElementSibling;if(/(^|\.)onrender\.com$/.test(location.hostname))return;var a=e.querySelector("a");if(a&&/^\/games\//.test(location.pathname))a.href="https://ubghyper.onrender.com"+location.pathname;e.hidden=false})();</script>
+  </div>
+</aside><!-- /UBG-SHELL:side -->
+<div class="lb-main">
+<!-- UBG-SHELL:top --><header class="lb-top" data-shell="top">
+  <button class="lb-ibtn lb-menu" id="navHamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lbSide"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <form class="lb-search" action="/" role="search">
+    <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+    <label class="sr-only" for="q">Search games</label>
+    <input id="q" name="q" type="search" placeholder="Search 720+ games" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lbAc">
+    <kbd class="lb-kbd">/</kbd>
+    <div class="lb-ac" id="lbAc" role="listbox" aria-label="Suggestions" hidden></div>
+  </form>
+  <div class="lb-top-end">
+    <div class="lb-camo">
+      <button class="lb-ibtn" type="button" id="camoBtn" aria-haspopup="true" aria-expanded="false" aria-controls="camoMenu" title="Disguise this tab (`)" aria-label="Disguise this tab"><svg class="i" aria-hidden="true"><use href="#i-mask"/></svg><span class="lb-camo-l">Disguise</span></button>
+      <div class="lb-pop" id="camoMenu" hidden></div>
+    </div>
+    <button class="lb-ibtn" type="button" id="themeToggle" aria-label="Switch light or dark"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <button class="lb-btn" type="button" id="installBtn" hidden><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span>Install app</span></button>
+  </div>
+</header><!-- /UBG-SHELL:top -->
+<!-- UBG-SHELL:notice --><div class="lb-notice" id="isoAlert" data-shell="notice" role="region" aria-label="Announcement"><svg class="lb-brand lb-iso" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3.3" fill="none" stroke="currentColor" stroke-width="2.8"/><rect x="8.8" y="10.2" width="7.6" height="3.6" rx="1.8"/><circle cx="19.6" cy="12" r="4.1"/></svg><p><b>isotunnel is out now.</b> A VPN for Windows and Mac that gets you online from networks that block VPNs. Test your network free before you buy. <a href="https://isotunnel.com/" target="_blank" rel="noopener">Get isotunnel</a></p><button class="lb-ibtn" type="button" aria-label="Close announcement"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><!-- /UBG-SHELL:notice -->
+<main class="lb-content" id="main" tabindex="-1">
+  <nav class="lb-crumbs lb-page-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><b>Minecraft Unblocked</b></nav>
+  <section class="lb-head lb-head-tight">
+    <h1><span class="lb-h1-big">Minecraft Unblocked</span><span class="lb-h1-rest"><span class="sr-only">- </span>Play 720+ Free Games</span></h1>
+    <p class="lb-sub">No downloads. No sign-up. Works at school.</p>
+  </section>
 
-    <section class="landing-intro">
-      <p><strong>Minecraft unblocked</strong> means playing real Minecraft in a browser tab — no launcher, no download, no install, and nothing for a school filter to block. UBGHyper runs <strong>Eaglercraft</strong>, a full browser port of Minecraft Java Edition, so you get actual survival and creative mode with your worlds saved in the browser.</p>
+  <div class="lb-prose lp-intro">
+    <p><strong>Minecraft unblocked</strong> means playing real Minecraft in a browser tab — no launcher, no download, no install, and nothing for a school filter to block. UBGHyper runs <strong>Eaglercraft</strong>, a full browser port of Minecraft Java Edition, so you get actual survival and creative mode with your worlds saved in the browser.</p>
 <p>Two versions are worth knowing about. <strong>1.12.2</strong> is the newer build — more blocks, more mobs, and the combat and world generation most people remember. <strong>1.8.8</strong> is the classic PvP version, lighter on older Chromebooks and still what most minigame servers run.</p>
 <p>Everything below runs instantly in the browser. Pick a version and start playing, or read on for how to <a href="#servers">join multiplayer servers</a>.</p>
-    </section>
+  </div>
 
-    <section class="landing-angle" style="margin-top:2rem">
-      <h2 id="servers">Playing multiplayer — servers, accounts, and what actually works</h2>
+  <div class="lb-sec"><h2>Every Minecraft game on UBGHyper</h2><span class="lb-count">5</span></div>
+  <div class="lb-grid games-grid" id="gamesGrid">
+<div class="lb-card"><a href="/games/Minecraft.html"><span class="lb-thumb"><img src="/assets/thumbs/Minecraft.webp?v=6f0ff9f2" alt="" width="200" height="200" loading="eager" decoding="async" onerror="this.remove()"></span><span class="lb-name">Minecraft 1.12.2</span><span class="lb-meta">Sandbox<span class="lb-flag">New</span></span></a><button class="lb-fav" type="button" data-fav="Minecraft" aria-pressed="false" aria-label="Add Minecraft 1.12.2 to favorites"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+<div class="lb-card"><a href="/games/Eaglercraft.html"><span class="lb-thumb"><img src="/assets/thumbs/Eaglercraft.webp?v=8745eeea" alt="" width="200" height="200" loading="eager" decoding="async" onerror="this.remove()"></span><span class="lb-name">Eaglercraft 1.8.8</span><span class="lb-meta">Sandbox</span></a><button class="lb-fav" type="button" data-fav="Eaglercraft" aria-pressed="false" aria-label="Add Eaglercraft 1.8.8 to favorites"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+<div class="lb-card"><a href="/games/Minecraft-Pocket-Edition.html"><span class="lb-thumb"><img src="/assets/thumbs/Minecraft-Pocket-Edition.webp?v=dbcaa931" alt="" width="200" height="200" loading="eager" decoding="async" onerror="this.remove()"></span><span class="lb-name">Minecraft Pocket Edition</span><span class="lb-meta">Sandbox</span></a><button class="lb-fav" type="button" data-fav="Minecraft-Pocket-Edition" aria-pressed="false" aria-label="Add Minecraft Pocket Edition to favorites"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+<div class="lb-card"><a href="/games/Minecraft-Online.html"><span class="lb-thumb"><img src="/assets/thumbs/Minecraft-Online.webp?v=3351b1c0" alt="" width="200" height="200" loading="eager" decoding="async" onerror="this.remove()"></span><span class="lb-name">Minecraft Classic Online</span><span class="lb-meta">Sandbox</span></a><button class="lb-fav" type="button" data-fav="Minecraft-Online" aria-pressed="false" aria-label="Add Minecraft Classic Online to favorites"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+<div class="lb-card"><a href="/games/Minecraft-Case-Simulator.html"><span class="lb-thumb"><img src="/assets/thumbs/Minecraft-Case-Simulator.webp?v=a6601cac" alt="" width="200" height="200" loading="eager" decoding="async" onerror="this.remove()"></span><span class="lb-name">Minecraft Case Simulator</span><span class="lb-meta">Simulation</span></a><button class="lb-fav" type="button" data-fav="Minecraft-Case-Simulator" aria-pressed="false" aria-label="Add Minecraft Case Simulator to favorites"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+  </div>
+  <div class="lb-more"><a class="lb-btn" href="/">Browse all 720+ games</a></div>
+
+  <div class="lb-sec"><h2>Recently added</h2><span class="lp-note">New games added to UBGHyper this month.</span></div>
+  <div class="lb-grid games-grid">
+<div class="lb-card"><a href="/games/Steal-A-Brainrot.html"><span class="lb-thumb"><img src="/assets/thumbs/Steal-A-Brainrot.webp?v=d3c2eb5b" alt="" width="200" height="200" loading="eager" decoding="async" onerror="this.remove()"></span><span class="lb-name">Steal a Brainrot</span><span class="lb-meta">Idle<span class="lb-flag">New</span></span></a><button class="lb-fav" type="button" data-fav="Steal-A-Brainrot" aria-pressed="false" aria-label="Add Steal a Brainrot to favorites"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+<div class="lb-card"><a href="/games/Minecraft.html"><span class="lb-thumb"><img src="/assets/thumbs/Minecraft.webp?v=6f0ff9f2" alt="" width="200" height="200" loading="eager" decoding="async" onerror="this.remove()"></span><span class="lb-name">Minecraft 1.12.2</span><span class="lb-meta">Sandbox<span class="lb-flag">New</span></span></a><button class="lb-fav" type="button" data-fav="Minecraft" aria-pressed="false" aria-label="Add Minecraft 1.12.2 to favorites"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+<div class="lb-card"><a href="/games/Angry-Birds-2.html"><span class="lb-thumb"><img src="/assets/thumbs/Angry-Birds-2.webp?v=f09fbab8" alt="" width="200" height="200" loading="eager" decoding="async" onerror="this.remove()"></span><span class="lb-name">Angry Birds 2</span><span class="lb-meta">Physics<span class="lb-flag">New</span></span></a><button class="lb-fav" type="button" data-fav="Angry-Birds-2" aria-pressed="false" aria-label="Add Angry Birds 2 to favorites"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+<div class="lb-card"><a href="/games/PVZ-Fusion.html"><span class="lb-thumb"><img src="/assets/thumbs/PVZ-Fusion.webp?v=39b1d57e" alt="" width="200" height="200" loading="eager" decoding="async" onerror="this.remove()"></span><span class="lb-name">Plants vs. Zombies Fusion</span><span class="lb-meta">Strategy<span class="lb-flag">New</span></span></a><button class="lb-fav" type="button" data-fav="PVZ-Fusion" aria-pressed="false" aria-label="Add Plants vs. Zombies Fusion to favorites"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+<div class="lb-card"><a href="/games/Minecraft-1.21.html"><span class="lb-thumb"><img src="/assets/thumbs/Minecraft-1.21.webp?v=8745eeea" alt="" width="200" height="200" loading="eager" decoding="async" onerror="this.remove()"></span><span class="lb-name">Minecraft 1.21</span><span class="lb-meta">Sandbox<span class="lb-flag">New</span></span></a><button class="lb-fav" type="button" data-fav="Minecraft-1.21" aria-pressed="false" aria-label="Add Minecraft 1.21 to favorites"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+<div class="lb-card"><a href="/games/Apotheon.html"><span class="lb-thumb"><img src="/assets/thumbs/Apotheon.webp?v=6c7e8986" alt="" width="200" height="200" loading="eager" decoding="async" onerror="this.remove()"></span><span class="lb-name">Apotheon</span><span class="lb-meta">Action<span class="lb-flag">New</span></span></a><button class="lb-fav" type="button" data-fav="Apotheon" aria-pressed="false" aria-label="Add Apotheon to favorites"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+<div class="lb-card"><a href="/games/Melon-Playground.html"><span class="lb-thumb"><img src="/assets/thumbs/Melon-Playground.webp?v=2f8c4b0b" alt="" width="200" height="200" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="lb-name">Melon Playground</span><span class="lb-meta">Sandbox<span class="lb-flag">New</span></span></a><button class="lb-fav" type="button" data-fav="Melon-Playground" aria-pressed="false" aria-label="Add Melon Playground to favorites"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+<div class="lb-card"><a href="/games/Angry-Birds-Epic.html"><span class="lb-thumb"><img src="/assets/thumbs/Angry-Birds-Epic.webp?v=681210f9" alt="" width="200" height="200" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="lb-name">Angry Birds Epic</span><span class="lb-meta">RPG<span class="lb-flag">New</span></span></a><button class="lb-fav" type="button" data-fav="Angry-Birds-Epic" aria-pressed="false" aria-label="Add Angry Birds Epic to favorites"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+<div class="lb-card"><a href="/games/Fallout.html"><span class="lb-thumb"><img src="/assets/thumbs/Fallout.webp?v=2f9ab08e" alt="" width="200" height="200" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="lb-name">Fallout</span><span class="lb-meta">RPG<span class="lb-flag">New</span></span></a><button class="lb-fav" type="button" data-fav="Fallout" aria-pressed="false" aria-label="Add Fallout to favorites"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+<div class="lb-card"><a href="/games/How-To-Fish.html"><span class="lb-thumb"><img src="/assets/thumbs/How-To-Fish.webp?v=d2ddf3c4" alt="" width="200" height="200" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="lb-name">How to Fish</span><span class="lb-meta">Multiplayer<span class="lb-flag">New</span></span></a><button class="lb-fav" type="button" data-fav="How-To-Fish" aria-pressed="false" aria-label="Add How to Fish to favorites"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+<div class="lb-card"><a href="/games/Among-Us.html"><span class="lb-thumb"><img src="/assets/thumbs/Among-Us.webp?v=b7db49e1" alt="" width="200" height="200" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="lb-name">Among Us</span><span class="lb-meta">Multiplayer<span class="lb-flag">New</span></span></a><button class="lb-fav" type="button" data-fav="Among-Us" aria-pressed="false" aria-label="Add Among Us to favorites"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+<div class="lb-card"><a href="/games/Among-Us-Legacy.html"><span class="lb-thumb"><img src="/assets/thumbs/Among-Us-Legacy.webp?v=54f29d4b" alt="" width="200" height="200" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="lb-name">Among Us (Legacy)</span><span class="lb-meta">Multiplayer<span class="lb-flag">New</span></span></a><button class="lb-fav" type="button" data-fav="Among-Us-Legacy" aria-pressed="false" aria-label="Add Among Us (Legacy) to favorites"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+  </div>
+
+  <section class="lb-about">
+    <div class="lb-prose">
+    <h2 id="servers">Playing multiplayer — servers, accounts, and what actually works</h2>
 <p>This is where browser Minecraft gets confusing, so here it is plainly. There are two different kinds of server, and they have different requirements.</p>
 <h3>Eaglercraft servers — free, no account needed</h3>
 <p>Eaglercraft has its own server network, and you can join it from the browser with <strong>no Microsoft account and no sign-up</strong>. Open a version above, go to Multiplayer, and add a server address such as <code>xena.mc</code>. That is the whole process. These servers run survival, creative, minigames and PvP, and they are the fastest way to play with other people at school.</p>
@@ -98,222 +161,34 @@
 <h2>Does it work on a school Chromebook?</h2>
 <p>Yes, and that's the point of running it in a browser. There's no installer, no launcher and no Java runtime — it's a web page, so managed Chromebooks that block downloads and app installs can still run it. Eaglercraft is demanding for a browser game, so on older hardware use 1.8.8, turn the render distance down, and close other tabs.</p>
 <p>Your worlds are saved in the browser's local storage on that device. They survive closing the tab, but they don't follow you to another computer, and clearing browsing data will delete them. Use the in-game world export if you want a backup.</p>
-    </section>
-
-    <h2 style="margin-top:2rem">Every Minecraft game on UBGHyper</h2>
-    <div class="games-grid">
-<a href="games/Minecraft.html" class="game-card" aria-label="Play Minecraft 1.12.2 Unblocked">
-    <div class="game-thumb">
-      <img src="/assets/thumbs/Minecraft.webp?v=6f0ff9f2" alt="Minecraft 1.12.2 Unblocked" width="160" height="160" loading="lazy" decoding="async" onerror="this.style.display='none'">
     </div>
-    <div class="game-info">
-      <span class="game-name">Minecraft 1.12.2</span>
-    </div>
-  </a>
-<a href="games/Eaglercraft.html" class="game-card" aria-label="Play Eaglercraft 1.8.8 Unblocked">
-    <div class="game-thumb">
-      <img src="/assets/thumbs/Eaglercraft.webp?v=8745eeea" alt="Eaglercraft 1.8.8 Unblocked" width="160" height="160" loading="lazy" decoding="async" onerror="this.style.display='none'">
-    </div>
-    <div class="game-info">
-      <span class="game-name">Eaglercraft 1.8.8</span>
-    </div>
-  </a>
-<a href="games/Minecraft-Pocket-Edition.html" class="game-card" aria-label="Play Minecraft Pocket Edition Unblocked">
-    <div class="game-thumb">
-      <img src="/assets/thumbs/Minecraft-Pocket-Edition.webp?v=dbcaa931" alt="Minecraft Pocket Edition Unblocked" width="160" height="160" loading="lazy" decoding="async" onerror="this.style.display='none'">
-    </div>
-    <div class="game-info">
-      <span class="game-name">Minecraft Pocket Edition</span>
-    </div>
-  </a>
-<a href="games/Minecraft-Online.html" class="game-card" aria-label="Play Minecraft Classic Online Unblocked">
-    <div class="game-thumb">
-      <img src="/assets/thumbs/Minecraft-Online.webp?v=3351b1c0" alt="Minecraft Classic Online Unblocked" width="160" height="160" loading="lazy" decoding="async" onerror="this.style.display='none'">
-    </div>
-    <div class="game-info">
-      <span class="game-name">Minecraft Classic Online</span>
-    </div>
-  </a>
-<a href="games/Minecraft-Case-Simulator.html" class="game-card" aria-label="Play Minecraft Case Simulator Unblocked">
-    <div class="game-thumb">
-      <img src="/assets/thumbs/Minecraft-Case-Simulator.webp?v=a6601cac" alt="Minecraft Case Simulator Unblocked" width="160" height="160" loading="lazy" decoding="async" onerror="this.style.display='none'">
-    </div>
-    <div class="game-info">
-      <span class="game-name">Minecraft Case Simulator</span>
-    </div>
-  </a>
-    </div>
-
-    <div class="results-row" style="margin-top:1.5rem">
-      <a href="/" style="color:var(--accent);text-decoration:none;font-weight:600">&rarr; Browse all 720+ games</a>
-    </div>
-
-    <section style="margin-top:2.5rem">
-      <h2>Recently added</h2>
-      <p style="opacity:0.85;margin-bottom:1rem">New games added to UBGHyper this month:</p>
-      <div class="games-grid">
-<a href="games/Steal-A-Brainrot.html" class="game-card" aria-label="Play Steal a Brainrot Unblocked">
-    <div class="game-thumb">
-      <img src="/assets/thumbs/Steal-A-Brainrot.webp?v=d3c2eb5b" alt="Steal a Brainrot Unblocked" width="160" height="160" loading="lazy" decoding="async" onerror="this.style.display='none'">
-    </div>
-    <div class="game-info">
-      <span class="game-name">Steal a Brainrot</span>
-    </div>
-  </a>
-<a href="games/Minecraft.html" class="game-card" aria-label="Play Minecraft 1.12.2 Unblocked">
-    <div class="game-thumb">
-      <img src="/assets/thumbs/Minecraft.webp?v=6f0ff9f2" alt="Minecraft 1.12.2 Unblocked" width="160" height="160" loading="lazy" decoding="async" onerror="this.style.display='none'">
-    </div>
-    <div class="game-info">
-      <span class="game-name">Minecraft 1.12.2</span>
-    </div>
-  </a>
-<a href="games/Angry-Birds-2.html" class="game-card" aria-label="Play Angry Birds 2 Unblocked">
-    <div class="game-thumb">
-      <img src="/assets/thumbs/Angry-Birds-2.webp?v=f09fbab8" alt="Angry Birds 2 Unblocked" width="160" height="160" loading="lazy" decoding="async" onerror="this.style.display='none'">
-    </div>
-    <div class="game-info">
-      <span class="game-name">Angry Birds 2</span>
-    </div>
-  </a>
-<a href="games/PVZ-Fusion.html" class="game-card" aria-label="Play Plants vs. Zombies Fusion Unblocked">
-    <div class="game-thumb">
-      <img src="/assets/thumbs/PVZ-Fusion.webp?v=39b1d57e" alt="Plants vs. Zombies Fusion Unblocked" width="160" height="160" loading="lazy" decoding="async" onerror="this.style.display='none'">
-    </div>
-    <div class="game-info">
-      <span class="game-name">Plants vs. Zombies Fusion</span>
-    </div>
-  </a>
-<a href="games/Minecraft-1.21.html" class="game-card" aria-label="Play Minecraft 1.21 Unblocked">
-    <div class="game-thumb">
-      <img src="/assets/thumbs/Minecraft-1.21.webp?v=8745eeea" alt="Minecraft 1.21 Unblocked" width="160" height="160" loading="lazy" decoding="async" onerror="this.style.display='none'">
-    </div>
-    <div class="game-info">
-      <span class="game-name">Minecraft 1.21</span>
-    </div>
-  </a>
-<a href="games/Apotheon.html" class="game-card" aria-label="Play Apotheon Unblocked">
-    <div class="game-thumb">
-      <img src="/assets/thumbs/Apotheon.webp?v=6c7e8986" alt="Apotheon Unblocked" width="160" height="160" loading="lazy" decoding="async" onerror="this.style.display='none'">
-    </div>
-    <div class="game-info">
-      <span class="game-name">Apotheon</span>
-    </div>
-  </a>
-<a href="games/Melon-Playground.html" class="game-card" aria-label="Play Melon Playground Unblocked">
-    <div class="game-thumb">
-      <img src="/assets/thumbs/Melon-Playground.webp?v=2f8c4b0b" alt="Melon Playground Unblocked" width="160" height="160" loading="lazy" decoding="async" onerror="this.style.display='none'">
-    </div>
-    <div class="game-info">
-      <span class="game-name">Melon Playground</span>
-    </div>
-  </a>
-<a href="games/Angry-Birds-Epic.html" class="game-card" aria-label="Play Angry Birds Epic Unblocked">
-    <div class="game-thumb">
-      <img src="/assets/thumbs/Angry-Birds-Epic.webp?v=681210f9" alt="Angry Birds Epic Unblocked" width="160" height="160" loading="lazy" decoding="async" onerror="this.style.display='none'">
-    </div>
-    <div class="game-info">
-      <span class="game-name">Angry Birds Epic</span>
-    </div>
-  </a>
-<a href="games/Fallout.html" class="game-card" aria-label="Play Fallout Unblocked">
-    <div class="game-thumb">
-      <img src="/assets/thumbs/Fallout.webp?v=2f9ab08e" alt="Fallout Unblocked" width="160" height="160" loading="lazy" decoding="async" onerror="this.style.display='none'">
-    </div>
-    <div class="game-info">
-      <span class="game-name">Fallout</span>
-    </div>
-  </a>
-<a href="games/How-To-Fish.html" class="game-card" aria-label="Play How to Fish Unblocked">
-    <div class="game-thumb">
-      <img src="/assets/thumbs/How-To-Fish.webp?v=d2ddf3c4" alt="How to Fish Unblocked" width="160" height="160" loading="lazy" decoding="async" onerror="this.style.display='none'">
-    </div>
-    <div class="game-info">
-      <span class="game-name">How to Fish</span>
-    </div>
-  </a>
-<a href="games/Among-Us.html" class="game-card" aria-label="Play Among Us Unblocked">
-    <div class="game-thumb">
-      <img src="/assets/thumbs/Among-Us.webp?v=b7db49e1" alt="Among Us Unblocked" width="160" height="160" loading="lazy" decoding="async" onerror="this.style.display='none'">
-    </div>
-    <div class="game-info">
-      <span class="game-name">Among Us</span>
-    </div>
-  </a>
-<a href="games/Among-Us-Legacy.html" class="game-card" aria-label="Play Among Us (Legacy) Unblocked">
-    <div class="game-thumb">
-      <img src="/assets/thumbs/Among-Us-Legacy.webp?v=54f29d4b" alt="Among Us (Legacy) Unblocked" width="160" height="160" loading="lazy" decoding="async" onerror="this.style.display='none'">
-    </div>
-    <div class="game-info">
-      <span class="game-name">Among Us (Legacy)</span>
-    </div>
-  </a>
-      </div>
-    </section>
-
-    <section class="game-faq" style="margin-top:2.5rem">
+    <div class="lb-faq">
       <h2>Frequently asked questions</h2>
-      <details class="game-faq-item"><summary>Is Minecraft unblocked free to play here?</summary><p>Yes. Eaglercraft 1.12.2, 1.8.8, Minecraft Classic and Pocket Edition all run free in your browser with no account and no download. Only joining regular online-mode Java servers costs anything, because that needs a Microsoft account that owns Minecraft plus a tunnel.</p></details>
-      <details class="game-faq-item"><summary>Do I need a Minecraft account?</summary><p>Not for singleplayer or for Eaglercraft servers — those work with no account at all. You only need a Microsoft account that owns Minecraft Java Edition to join regular online-mode servers.</p></details>
-      <details class="game-faq-item"><summary>Can I join multiplayer servers?</summary><p>Yes. Eaglercraft servers such as xena.mc are free and need no account — open Multiplayer, add the address, and join. Regular Java Edition servers additionally need a Microsoft account and a tunnel (a WebSocket-to-TCP proxy), because browsers cannot open the raw TCP connections those servers use.</p></details>
-      <details class="game-faq-item"><summary>What is the difference between 1.12.2 and 1.8.8?</summary><p>1.12.2 is newer: more blocks, more mobs, and updated world generation and combat. 1.8.8 is the classic PvP version — lighter on older Chromebooks and still the standard for most minigame servers.</p></details>
-      <details class="game-faq-item"><summary>Will it run on a school Chromebook?</summary><p>Yes. It runs entirely in the browser with nothing to install, so it works on managed Chromebooks that block downloads. On older hardware use 1.8.8, lower the render distance, and close other tabs.</p></details>
-      <details class="game-faq-item"><summary>Are my worlds saved?</summary><p>Yes, in your browser's local storage on that device. They survive closing the tab but do not sync between devices, and clearing browsing data removes them. Export a world in-game if you want a backup.</p></details>
-      <details class="game-faq-item"><summary>Is this the real Minecraft?</summary><p>It is Eaglercraft, an open-source browser port of Minecraft Java Edition built by lax1dude. The gameplay, blocks and worlds are the real thing running in JavaScript, not a clone or an imitation.</p></details>
-    </section>
-
-    <section class="game-about" style="margin-top:2rem">
-      <h2>Browse by category</h2>
-      <p>
-        <a href="games/cat-action.html">Action</a> &middot;
-        <a href="games/cat-adventure.html">Adventure</a> &middot;
-        <a href="games/cat-arcade.html">Arcade</a> &middot;
-        <a href="games/cat-comedy.html">Comedy</a> &middot;
-        <a href="games/cat-fighting.html">Fighting</a> &middot;
-        <a href="games/cat-horror.html">Horror</a> &middot;
-        <a href="games/cat-idle.html">Idle</a> &middot;
-        <a href="games/cat-multiplayer.html">Multiplayer</a> &middot;
-        <a href="games/cat-physics.html">Physics</a> &middot;
-        <a href="games/cat-platformer.html">Platformer</a> &middot;
-        <a href="games/cat-puzzle.html">Puzzle</a> &middot;
-        <a href="games/cat-racing.html">Racing</a> &middot;
-        <a href="games/cat-retro.html">Retro</a> &middot;
-        <a href="games/cat-rpg.html">RPG</a> &middot;
-        <a href="games/cat-sandbox.html">Sandbox</a> &middot;
-        <a href="games/cat-shooter.html">Shooter</a> &middot;
-        <a href="games/cat-simulation.html">Simulation</a> &middot;
-        <a href="games/cat-sports.html">Sports</a> &middot;
-        <a href="games/cat-strategy.html">Strategy</a>
-      </p>
-    </section>
-
-    <section class="game-about" style="margin-top:2rem">
-      <h2>Other unblocked games collections on UBGHyper</h2>
-      <p>
-        <a href="unblocked-games-66.html">Unblocked Games 66</a> &middot; <a href="unblocked-games-76.html">Unblocked Games 76</a> &middot; <a href="unblocked-games-77.html">Unblocked Games 77</a> &middot; <a href="unblocked-games-wtf.html">Unblocked Games WTF</a> &middot; <a href="unblocked-games-premium.html">Unblocked Games Premium</a> &middot; <a href="github-unblocked-games.html">Unblocked Games on GitHub</a> &middot; <a href="unblocked-games-67.html">Unblocked Games 67</a> &middot; <a href="unblocked-games-6x.html">Unblocked Games 6X</a> &middot; <a href="unblocked-games-chromebook.html">Unblocked Games for Chromebook</a> &middot; <a href="game-websites.html">Game Websites</a> &middot; <a href="unblocked-games-911.html">Unblocked Games 911</a> &middot; <a href="unblocked-games-world.html">Unblocked Games World</a> &middot; <a href="unblocked-games-999.html">Unblocked Games 999</a> &middot; <a href="unblocked-games-76-ez.html">Unblocked Games 76 EZ</a> &middot; <a href="tyrones-unblocked-games.html">Tyrone's Unblocked Games</a>
-      </p>
-    </section>
-  </div>
-</main>
-
-<footer>
-  <div class="footer-inner">
-    <p class="footer-copy">&copy; 2026 UBGHyper</p>
-    <div class="footer-links">
-      <a href="/">Games</a>
-      <a href="favorites.html">Favorites</a>
-      <a href="stats.html">Stats</a>
-      <a href="saves.html">Saves</a>
-      <a href="about.html">About</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="contact.html">Contact</a>
-      <a href="https://github.com/UBGHyper" target="_blank" rel="noopener">GitHub</a>
+      <details><summary>Is Minecraft unblocked free to play here?</summary><p>Yes. Eaglercraft 1.12.2, 1.8.8, Minecraft Classic and Pocket Edition all run free in your browser with no account and no download. Only joining regular online-mode Java servers costs anything, because that needs a Microsoft account that owns Minecraft plus a tunnel.</p></details>
+      <details><summary>Do I need a Minecraft account?</summary><p>Not for singleplayer or for Eaglercraft servers — those work with no account at all. You only need a Microsoft account that owns Minecraft Java Edition to join regular online-mode servers.</p></details>
+      <details><summary>Can I join multiplayer servers?</summary><p>Yes. Eaglercraft servers such as xena.mc are free and need no account — open Multiplayer, add the address, and join. Regular Java Edition servers additionally need a Microsoft account and a tunnel (a WebSocket-to-TCP proxy), because browsers cannot open the raw TCP connections those servers use.</p></details>
+      <details><summary>What is the difference between 1.12.2 and 1.8.8?</summary><p>1.12.2 is newer: more blocks, more mobs, and updated world generation and combat. 1.8.8 is the classic PvP version — lighter on older Chromebooks and still the standard for most minigame servers.</p></details>
+      <details><summary>Will it run on a school Chromebook?</summary><p>Yes. It runs entirely in the browser with nothing to install, so it works on managed Chromebooks that block downloads. On older hardware use 1.8.8, lower the render distance, and close other tabs.</p></details>
+      <details><summary>Are my worlds saved?</summary><p>Yes, in your browser's local storage on that device. They survive closing the tab but do not sync between devices, and clearing browsing data removes them. Export a world in-game if you want a backup.</p></details>
+      <details><summary>Is this the real Minecraft?</summary><p>It is Eaglercraft, an open-source browser port of Minecraft Java Edition built by lax1dude. The gameplay, blocks and worlds are the real thing running in JavaScript, not a clone or an imitation.</p></details>
     </div>
-  </div>
-</footer>
+  </section>
 
-<script src="assets/js/icons.js"></script>
-<script src="assets/js/camo.js"></script>
-<script src="assets/js/utils.js" defer></script>
+  <div class="lp-links">
+    <div class="lp-linkrow"><h2>Browse by category</h2><div class="lb-tags lb-tags-wrap"><a href="/games/cat-action.html">Action</a><a href="/games/cat-adventure.html">Adventure</a><a href="/games/cat-arcade.html">Arcade</a><a href="/games/cat-comedy.html">Comedy</a><a href="/games/cat-fighting.html">Fighting</a><a href="/games/cat-horror.html">Horror</a><a href="/games/cat-idle.html">Idle</a><a href="/games/cat-multiplayer.html">Multiplayer</a><a href="/games/cat-physics.html">Physics</a><a href="/games/cat-platformer.html">Platformer</a><a href="/games/cat-puzzle.html">Puzzle</a><a href="/games/cat-racing.html">Racing</a><a href="/games/cat-retro.html">Retro</a><a href="/games/cat-rpg.html">RPG</a><a href="/games/cat-sandbox.html">Sandbox</a><a href="/games/cat-shooter.html">Shooter</a><a href="/games/cat-simulation.html">Simulation</a><a href="/games/cat-sports.html">Sports</a><a href="/games/cat-strategy.html">Strategy</a></div></div>
+    <div class="lp-linkrow"><h2>Other unblocked games collections on UBGHyper</h2><div class="lb-tags lb-tags-wrap"><a href="/unblocked-games-66.html">Unblocked Games 66</a><a href="/unblocked-games-76.html">Unblocked Games 76</a><a href="/unblocked-games-77.html">Unblocked Games 77</a><a href="/unblocked-games-wtf.html">Unblocked Games WTF</a><a href="/unblocked-games-premium.html">Unblocked Games Premium</a><a href="/github-unblocked-games.html">Unblocked Games on GitHub</a><a href="/unblocked-games-67.html">Unblocked Games 67</a><a href="/unblocked-games-6x.html">Unblocked Games 6X</a><a href="/unblocked-games-chromebook.html">Unblocked Games for Chromebook</a><a href="/game-websites.html">Game Websites</a><a href="/unblocked-games-911.html">Unblocked Games 911</a><a href="/unblocked-games-world.html">Unblocked Games World</a><a href="/unblocked-games-999.html">Unblocked Games 999</a><a href="/unblocked-games-76-ez.html">Unblocked Games 76 EZ</a><a href="/tyrones-unblocked-games.html">Tyrone's Unblocked Games</a></div></div>
+  </div>
+<!-- UBG-SHELL:foot --><footer class="lb-foot" data-shell="foot">
+  <span>&copy; 2026 UBGHyper</span>
+  <span class="lb-foot-links"><a href="/">Games</a><a href="/favorites.html">Favorites</a><a href="/stats.html">Stats</a><a href="/saves.html">Saves</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a><a href="https://github.com/UBGHyper" target="_blank" rel="noopener">GitHub</a><a href="/all-games.html">All games A–Z</a></span>
+  <div class="lb-foot-seo"><a href="/unblocked-games-66.html">UG 66</a><a href="/unblocked-games-67.html">UG 67</a><a href="/unblocked-games-76.html">UG 76</a><a href="/unblocked-games-77.html">UG 77</a><a href="/unblocked-games-6x.html">UG 6X</a><a href="/unblocked-games-wtf.html">UG WTF</a><a href="/unblocked-games-premium.html">UG Premium</a><a href="/unblocked-games-chromebook.html">Chromebook Games</a><a href="/github-unblocked-games.html">GitHub Unblocked</a><a href="/game-websites.html">Game Websites</a><a href="/cool-ubg-games.html">Cool UBG</a><a href="/free-online-games.html">Free Online Games</a></div>
+</footer><!-- /UBG-SHELL:foot -->
+</main>
+</div>
+</div>
+<script src="/assets/js/search-core.js" defer></script>
+<script src="/assets/js/cards.js" defer></script>
+<script src="/assets/js/utils.js" defer></script>
+<script src="/assets/js/shell.js" defer></script>
 </body>
 </html>

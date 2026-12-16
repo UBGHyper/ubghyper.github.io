@@ -6,6 +6,8 @@
 const fs   = require('fs');
 const path = require('path');
 const NOINDEX_LANDING = require('./noindex-landing'); // rival-named pages: noindex,follow
+const { renderShell, MARKERS } = require('./lib/shell');
+const { cardHtml } = require('../assets/js/cards');
 
 const ROOT       = path.join(__dirname, '..');
 const GAMES_JSON = path.join(ROOT, 'assets', 'games.json');
@@ -30,7 +32,8 @@ const gameThumbView = g => { if (!g || !g.image) return ''; const t = SMALL_THUM
 // GTM-KBPRR2NP container was removed site-wide. Do not reintroduce a GTM loader.
 const GA_ID      = 'G-VE9J0CCHWZ';
 
-const games = JSON.parse(fs.readFileSync(GAMES_JSON, 'utf8'))
+const allGames = JSON.parse(fs.readFileSync(GAMES_JSON, 'utf8'));
+const games = allGames
   .filter(g => g && g.name && g.url && g.status !== 'broken');
 
 // Game count rounded DOWN to nearest 10 so the title stays stable for SEO
@@ -75,20 +78,7 @@ const recentAdditions = games
   .filter(g => g.new && g.status !== 'broken')
   .slice(0, 12);
 
-function gameCard(g) {
-  const img = `${gameThumbView(g)}`;
-  const url = `games/${encodeURIComponent(g.url)}.html`;
-  return `<a href="${url}" class="game-card" aria-label="Play ${esc(g.name)} Unblocked">
-    <div class="game-thumb">
-      <img src="${esc(img)}" alt="${esc(g.name)} Unblocked" width="160" height="160" loading="lazy" decoding="async" onerror="this.style.display='none'">
-    </div>
-    <div class="game-info">
-      <span class="game-name">${esc(g.name)}</span>
-    </div>
-  </a>`;
-}
 
-const cardGrid = featured.map(gameCard).join('\n');
 
 // A page may show its own game set instead of the global top list — a topic page
 // is only credible if the games on it match the topic.
@@ -854,13 +844,23 @@ const pages = [
 ];
 
 // ── Render template ───────────────────────────────────────────
+// Library layout (DESIGN.md): the shared shell, then intro → the games → the long text beside the FAQ → the link
+// rows. Every word of the search copy is kept (qa-seo-parity.js): the h1 is split into a big name and a smaller
+// rest, with the separator visually hidden so the h1 still reads "X - Play 720+ Free Games".
+const SHELL = renderShell({ current: '', games: allGames });
+const marked = (k, html) => MARKERS[k][0] + html + MARKERS[k][1];
+const card = (g, i) => cardHtml(g, { thumb: gameThumbView(g), eager: i < 6 });
+const CATS = ['action', 'adventure', 'arcade', 'comedy', 'fighting', 'horror', 'idle', 'multiplayer', 'physics', 'platformer',
+  'puzzle', 'racing', 'retro', 'rpg', 'sandbox', 'shooter', 'simulation', 'sports', 'strategy'];
+const CAT_LABEL = { rpg: 'RPG' };
+
 function renderPage(p) {
   const pageUrl = `${SITE_URL}/${p.slug}.html`;
   // Resolve through the shard helper so this keeps working if Drive-Mad moves shard.
   const ogImage = `${gameBase(games.find(g => g.url === 'Drive-Mad'))}/Drive-Mad/logo.png`;
 
   const faqHtml = p.faqs.map(f =>
-    `<details class="game-faq-item"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`
+    `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`
   ).join('\n      ');
 
   const schemas = [
@@ -902,6 +902,8 @@ function renderPage(p) {
     },
   ].map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n');
 
+  const top = featuredFor(p);
+  // Both grids keep the live class .games-grid: analytics.js reports their cards as surface "grid", as before.
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -922,136 +924,65 @@ function renderPage(p) {
 <meta name="twitter:description" content="${esc(p.desc)}">
 <meta name="twitter:image" content="${ogImage}">
 ${schemas}
-<link rel="icon" href="assets/img/icon/main.svg">
-<link rel="apple-touch-icon" href="assets/img/icon/main.png">
+<link rel="icon" href="/assets/img/icon/main.svg">
+<link rel="apple-touch-icon" href="/assets/img/icon/main.png">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
 <script src="/assets/js/analytics.js"></script>
-<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
-<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css">
+${marked('boot', SHELL.boot)}
+<script src="/assets/js/camo.js"></script>
 </head>
 <body>
+${marked('skip', SHELL.skip)}
+<div class="lb">
+${marked('side', SHELL.side)}
+<div class="lb-main">
+${marked('top', SHELL.top)}
+${marked('notice', SHELL.notice)}
+<main class="lb-content" id="main" tabindex="-1">
+  <nav class="lb-crumbs lb-page-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><b>${esc(p.h1)}</b></nav>
+  <section class="lb-head lb-head-tight">
+    <h1><span class="lb-h1-big">${esc(p.h1)}</span><span class="lb-h1-rest"><span class="sr-only">- </span>Play __GAME_COUNT__ Free Games</span></h1>
+    <p class="lb-sub">No downloads. No sign-up. Works at school.</p>
+  </section>
 
-<nav>
-  <a href="/" class="logo">UBGHyper</a>
-  <div class="nav-links">
-    <a href="/">Games</a>
-    <a href="favorites.html">Favorites</a>
-    <a href="stats.html">Stats</a>
-    <a href="saves.html">Saves</a>
-    <a href="about.html">About</a>
-    <a href="https://discord.gg/HAzcYC52Vt" target="_blank" rel="noopener" style="color:#5865F2;font-weight:600;text-decoration:none">Discord (Fixed)</a><a href="https://isotunnel.com/" target="_blank" rel="noopener" data-nav="isotunnel" style="color:var(--text);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px">isotunnel<span style="font-size:.74em;font-weight:500;color:var(--text);background:var(--surface-2,var(--border));border-radius:999px;padding:.15em .6em;line-height:1.3;white-space:nowrap">Out now</span></a>
+  <div class="lb-prose lp-intro">
+    ${p.intro}
   </div>
-  <div class="camo-wrap">
-    <button class="camo-btn" id="camoBtn" title="Tab disguise (\`)">
-      <svg class="icon" aria-hidden="true"><use href="#icon-mask"/></svg>
-    </button>
-    <div class="camo-dropdown" id="camoDropdown"></div>
+
+  <div class="lb-sec"><h2>${esc(p.h2)}</h2><span class="lb-count">${top.length}</span></div>
+  <div class="lb-grid games-grid" id="gamesGrid">
+${top.map(card).join('\n')}
   </div>
-  <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
-    <svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg>
-  </button>
-  <button class="nav-hamburger" id="navHamburger" aria-label="Toggle navigation" aria-expanded="false">
-    <svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg>
-  </button>
-</nav>
-
-<main>
-  <div class="container">
-    <nav class="game-breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a>
-      <span aria-hidden="true">&rsaquo;</span>
-      <span>${esc(p.h1)}</span>
-    </nav>
-
-    <div class="page-header">
-      <h1>${esc(p.h1)} - Play __GAME_COUNT__ Free Games</h1>
-      <p class="subtitle">No downloads. No sign-up. Works at school.</p>
+  <div class="lb-more"><a class="lb-btn" href="/">Browse all __GAME_COUNT__ games</a></div>
+${recentAdditions.length > 0 ? `
+  <div class="lb-sec"><h2>Recently added</h2><span class="lp-note">New games added to UBGHyper this month.</span></div>
+  <div class="lb-grid games-grid">
+${recentAdditions.map(card).join('\n')}
+  </div>
+` : ''}
+  <section class="lb-about${p.angle ? '' : ' lp-faq-only'}">
+    <div class="lb-prose">
+    ${p.angle || ''}
     </div>
-
-    <section class="landing-intro">
-      ${p.intro}
-    </section>
-
-    <section class="landing-angle" style="margin-top:2rem">
-      ${p.angle || ''}
-    </section>
-
-    <h2 style="margin-top:2rem">${esc(p.h2)}</h2>
-    <div class="games-grid">
-${featuredFor(p).map(gameCard).join('\n')}
-    </div>
-
-    <div class="results-row" style="margin-top:1.5rem">
-      <a href="/" style="color:var(--accent);text-decoration:none;font-weight:600">&rarr; Browse all __GAME_COUNT__ games</a>
-    </div>
-
-    ${recentAdditions.length > 0 ? `<section style="margin-top:2.5rem">
-      <h2>Recently added</h2>
-      <p style="opacity:0.85;margin-bottom:1rem">New games added to UBGHyper this month:</p>
-      <div class="games-grid">
-${recentAdditions.map(gameCard).join('\n')}
-      </div>
-    </section>` : ''}
-
-    <section class="game-faq" style="margin-top:2.5rem">
+    <div class="lb-faq">
       <h2>Frequently asked questions</h2>
       ${faqHtml}
-    </section>
-
-    <section class="game-about" style="margin-top:2rem">
-      <h2>Browse by category</h2>
-      <p>
-        <a href="games/cat-action.html">Action</a> &middot;
-        <a href="games/cat-adventure.html">Adventure</a> &middot;
-        <a href="games/cat-arcade.html">Arcade</a> &middot;
-        <a href="games/cat-comedy.html">Comedy</a> &middot;
-        <a href="games/cat-fighting.html">Fighting</a> &middot;
-        <a href="games/cat-horror.html">Horror</a> &middot;
-        <a href="games/cat-idle.html">Idle</a> &middot;
-        <a href="games/cat-multiplayer.html">Multiplayer</a> &middot;
-        <a href="games/cat-physics.html">Physics</a> &middot;
-        <a href="games/cat-platformer.html">Platformer</a> &middot;
-        <a href="games/cat-puzzle.html">Puzzle</a> &middot;
-        <a href="games/cat-racing.html">Racing</a> &middot;
-        <a href="games/cat-retro.html">Retro</a> &middot;
-        <a href="games/cat-rpg.html">RPG</a> &middot;
-        <a href="games/cat-sandbox.html">Sandbox</a> &middot;
-        <a href="games/cat-shooter.html">Shooter</a> &middot;
-        <a href="games/cat-simulation.html">Simulation</a> &middot;
-        <a href="games/cat-sports.html">Sports</a> &middot;
-        <a href="games/cat-strategy.html">Strategy</a>
-      </p>
-    </section>
-
-    <section class="game-about" style="margin-top:2rem">
-      <h2>Other unblocked games collections on UBGHyper</h2>
-      <p>
-        ${pages.filter(o => o.slug !== p.slug).map(o => `<a href="${o.slug}.html">${o.h1}</a>`).join(' &middot; ')}
-      </p>
-    </section>
-  </div>
-</main>
-
-<footer>
-  <div class="footer-inner">
-    <p class="footer-copy">&copy; 2026 UBGHyper</p>
-    <div class="footer-links">
-      <a href="/">Games</a>
-      <a href="favorites.html">Favorites</a>
-      <a href="stats.html">Stats</a>
-      <a href="saves.html">Saves</a>
-      <a href="about.html">About</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="contact.html">Contact</a>
-      <a href="https://github.com/UBGHyper" target="_blank" rel="noopener">GitHub</a>
     </div>
-  </div>
-</footer>
+  </section>
 
-<script src="assets/js/icons.js"></script>
-<script src="assets/js/camo.js"></script>
-<script src="assets/js/utils.js" defer></script>
+  <div class="lp-links">
+    <div class="lp-linkrow"><h2>Browse by category</h2><div class="lb-tags lb-tags-wrap">${CATS.map(t => `<a href="/games/cat-${t}.html">${CAT_LABEL[t] || t[0].toUpperCase() + t.slice(1)}</a>`).join('')}</div></div>
+    <div class="lp-linkrow"><h2>Other unblocked games collections on UBGHyper</h2><div class="lb-tags lb-tags-wrap">${pages.filter(o => o.slug !== p.slug).map(o => `<a href="/${o.slug}.html">${o.h1}</a>`).join('')}</div></div>
+  </div>
+${marked('foot', SHELL.foot)}
+</main>
+</div>
+</div>
+<script src="/assets/js/search-core.js" defer></script>
+<script src="/assets/js/cards.js" defer></script>
+<script src="/assets/js/utils.js" defer></script>
+<script src="/assets/js/shell.js" defer></script>
 </body>
 </html>
 `;

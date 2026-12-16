@@ -66,7 +66,7 @@ const PAGES = {
     { path: '/games/cat-horror.html', current: '/games/cat-horror.html' },
     { path: '/games/cat-new.html', current: '/games/cat-new.html' },
   ],
-  landing: () => ['/unblocked-games-66.html', '/minecraft-unblocked.html', '/cool-ubg-games.html', '/all-games.html'].map(p => ({ path: p, current: null })),
+  landing: () => ['/unblocked-games-66.html', '/minecraft-unblocked.html', '/cool-ubg-games.html', '/free-online-games.html', '/all-games.html'].map(p => ({ path: p, current: null })),
   inner: () => [
     { path: '/about.html', current: '/about.html' },
     { path: '/contact.html', current: null },
