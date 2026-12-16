@@ -185,6 +185,52 @@ CHECKS.push({ path: '/games/cat-horror.html', when: 'seeded', run: async page =>
   return (await catCheck('rpg', false)(page)).map(b => `rpg: ${b}`);
 } });
 
+// Task 11: the homepage. The grid starts high on a laptop, carries every card as a real link, and redraws
+// (search, sort) never move or recreate the ad wrapper: Pubfuture's slot inside it must survive a search.
+CHECKS.push({ path: '/', when: 'each', run: async page => {
+  const r = await page.evaluate(`({
+    W: innerWidth, H: innerHeight,
+    top: (() => { const c = document.querySelector('#gamesGrid > .lb-card'); return c ? Math.round(c.getBoundingClientRect().top + scrollY) : null; })(),
+    links: document.querySelectorAll('#gamesGrid a[href^="/games/"]').length,
+  })`);
+  const bad = [];
+  if (r.W === 1366 && r.H === 768 && !(r.top !== null && r.top <= 450)) bad.push(`first card at ${r.top}px (want at most 450px at 1366x768)`);
+  if (r.links < 24) bad.push(`#gamesGrid holds ${r.links} game links (want at least 24)`);
+  return bad;
+} });
+CHECKS.push({ path: '/', when: 'seeded', run: async page => {
+  const bad = [];
+  const recent = await page.evaluate(`(() => {
+    const s = document.getElementById('recentShelf');
+    return { shown: !!s && !s.hidden && s.getBoundingClientRect().height > 0,
+      names: [...document.querySelectorAll('#recentTrack a')].map(a => a.textContent.replace(/\\s+/g, ' ').trim()).join(' | ') };
+  })()`);
+  if (!recent.shown || !/Slope/.test(recent.names)) bad.push(`Continue playing ${recent.shown ? `shows "${recent.names}"` : 'is hidden'} (want Slope)`);
+  const tagged = await page.evaluate(`(() => {
+    const f = document.querySelector('#gamesGrid > .lb-infeed');
+    if (!f) return false;
+    f.__probe = 1; window.__infeedRemoved = 0;
+    new MutationObserver(ms => { for (const m of ms) for (const n of m.removedNodes) if (n === f) window.__infeedRemoved++; })
+      .observe(document.getElementById('gamesGrid'), { childList: true });
+    const q = document.getElementById('q');
+    q.value = 'slope'; q.dispatchEvent(new Event('input', { bubbles: true }));
+    return true;
+  })()`);
+  if (!tagged) return [...bad, 'no .lb-infeed inside #gamesGrid'];
+  await sleep(600);
+  const during = await page.evaluate("[...document.querySelectorAll('#gamesGrid > .lb-card .lb-name')].map(e => e.textContent)");
+  if (!during.length || !during.every(n => /slope/i.test(n))) bad.push(`searching "slope" shows ${during.length} cards (${during.slice(0, 4).join(', ')})`);
+  await page.evaluate("(() => { const q = document.getElementById('q'); q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); })()");
+  await sleep(600);
+  const after = await page.evaluate(`(() => { const f = document.querySelector('#gamesGrid > .lb-infeed');
+    return { same: !!f && f.__probe === 1, connected: !!f && f.isConnected, removed: window.__infeedRemoved,
+      cards: document.querySelectorAll('#gamesGrid > .lb-card').length }; })()`);
+  if (!after.same || !after.connected) bad.push('the ad wrapper was replaced during a search');
+  if (after.removed) bad.push(`the ad wrapper was removed from the grid ${after.removed} time(s) during a search`);
+  if (after.cards < 24) bad.push(`${after.cards} cards after clearing the search`);
+  return bad;
+} });
+
 const PROBE = `(() => {
   const out = {};
   const W = innerWidth;

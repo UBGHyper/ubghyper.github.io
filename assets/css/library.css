@@ -145,6 +145,8 @@ button { font: inherit; color: inherit; }
 .lb-infeed { grid-column: 1 / -1; grid-row: 3; display: flex; justify-content: center; align-items: flex-start; min-height: 250px; color: var(--ink-3); }
 .lb-infeed .ad-aads { margin: 0; max-width: 100%; }
 @media (max-width: 759px) { .lb-infeed { display: none; } }
+/* Fewer than two full rows of cards (a homepage search): the ad row follows the cards, with no empty rows above it. */
+.lb-few .lb-infeed { grid-row: auto; }
 .lb-rails { display: flex; gap: 24px; align-items: flex-start; }
 .ad-rail { flex: none; width: 160px; position: sticky; top: 80px; color: var(--ink-3); }
 .lb-rails .ad-rail-left { display: none; }
@@ -832,6 +834,7 @@ button.sv-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 
 .ad-aads iframe, .ad-aads .mnd-banner { display: block; margin: 0 auto; border: 0; overflow: hidden; }
 @media (max-width: 759px) { .ad-aads.ad-w728 { display: none; } }
 @media (min-width: 760px) { .ad-mobile { display: none; } }
+.ad-aads.ad-mobile { min-height: 65px; }  /* the label (15px) and the fixed 320x50 frame */
 .ad-aads.ad-empty { height: 0 !important; min-height: 0 !important; margin: 0 auto !important; overflow: hidden; }
 .ad-rail .ad-aads { margin: 0; min-height: 600px; }
 /* Pubfuture fills the rails with 300x600s: clip them to the rail, never let them cover the game. */
