@@ -84,3 +84,8 @@ test('icons.js defines the 43 Library icons and keeps the old ones', () => {
   for (const n of LIBRARY_ICONS) assert.ok(src.includes(`id="i-${n}"`), `i-${n}`);
   assert.equal((src.match(/id="icon-[a-z0-9-]+"/g) || []).length, 26, 'old icon-* symbols');
 });
+
+test('a closed announcement is hidden before first paint', () => {
+  const r = rules(css());
+  assert.ok(r.some(x => x.sel.split(',').map(s => s.trim()).includes('html.iso-closed #isoAlert') && /display\s*:\s*none/.test(x.body)), 'html.iso-closed #isoAlert');
+});

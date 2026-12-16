@@ -835,3 +835,6 @@ button.sv-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 
 .ad-rail .ad-aads > [id^="pf-"] { max-width: 160px; overflow: clip; }
 .ad-rail .ad-aads iframe { width: 160px; height: 600px; max-width: 100%; }
 html.ubg-pro .ad-aads, html.ubg-pro .ad-rail { display: none !important; }
+
+/* The announcement (shell notice) once closed: the boot script adds html.iso-closed before first paint, so it never flashes. */
+html.iso-closed #isoAlert { display: none; }
