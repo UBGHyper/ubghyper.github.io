@@ -93,6 +93,49 @@ const tocCheck = (path, target) => ({ path, when: 'seeded', run: async page => {
   return bad;
 } });
 CHECKS.push(tocCheck('/about.html', '#changelog'), tocCheck('/privacy.html', '#contact'), tocCheck('/contact.html', '#request-a-game'));
+// Task 8: Favorites, Stats and Saves.
+const reseed = async (page, store, p) => {
+  await page.evaluate(`(() => { const s = ${JSON.stringify(store)}; for (const k of Object.keys(s)) s[k] === null ? localStorage.removeItem(k) : localStorage.setItem(k, s[k]); })()`);
+  await page.goto(p);
+  await sleep(2500);
+};
+CHECKS.push({ path: '/favorites.html', when: 'seeded', run: async page => {
+  const bad = [];
+  const names = () => page.evaluate("[...document.querySelectorAll('#gamesGrid .lb-card .lb-name')].map(e => e.textContent).sort().join(', ')");
+  const a = await names();
+  if (a !== 'Drive Mad, Slope') bad.push(`lists "${a}" (want "Drive Mad, Slope")`);
+  await reseed(page, { ubg_fav: null, favorites: '["Granny"]' }, '/favorites.html');
+  const b = await names();
+  if (b !== 'Granny') bad.push(`with only the legacy key, lists "${b}" (want "Granny")`);
+  return bad;
+} });
+CHECKS.push({ path: '/stats.html', when: 'seeded', run: async page => {
+  const day = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+  const pt = { 'Drive-Mad': { [day(0)]: 600, [day(1)]: 1200 }, Slope: { [day(2)]: 900, [day(0)]: 300 } };
+  await reseed(page, { ubg_pt: JSON.stringify(pt) }, '/stats.html');
+  const bad = [];
+  const r = await page.evaluate(`({
+    bars: [...document.querySelectorAll('#cols .st-bar')].filter(b => parseFloat(b.style.height) > 0).length,
+    rows: document.querySelectorAll('#colsTable tbody tr').length,
+    top: [...document.querySelectorAll('#top tbody .st-game span')].map(e => e.textContent).join(', '),
+    chartJs: !!document.querySelector('script[src*="chart"]'),
+  })`);
+  if (r.bars !== 3) bad.push(`${r.bars} bars in the 14-day chart (want 3)`);
+  if (r.top !== 'Drive Mad, Slope') bad.push(`top games "${r.top}" (want "Drive Mad, Slope")`);
+  if (r.chartJs) bad.push('still loads Chart.js');
+  await page.evaluate("document.querySelector('#cols').closest('section').querySelector('summary').click()");
+  await sleep(100);
+  const shown = await page.evaluate("document.querySelector('#colsTable').getBoundingClientRect().height > 0");
+  if (!shown || r.rows !== 14) bad.push(`"Show as table" ${shown ? 'shows' : 'does not show'} ${r.rows} rows (want 14)`);
+  return bad;
+} });
+CHECKS.push({ path: '/saves.html', when: 'seeded', run: async page => {
+  const r = await page.evaluate(`(() => {
+    const row = [...document.querySelectorAll('[data-key]')].find(e => e.dataset.key === 'ubg_fav');
+    return { row: !!row, site: !!(row && row.closest('[data-group="site"]')), game: !!(row && row.closest('[data-group="game"]')) };
+  })()`);
+  return r.row && r.site && !r.game ? [] : [`ubg_fav is ${r.row ? (r.game ? 'listed as a game save' : 'not in the site group') : 'not listed'}`];
+} });
 CHECKS.push({ path: '/404.html', when: 'seeded', run: async page => {
   // A dead game URL deep in /games/: the server answers with 404.html, which must still load its own files
   // (the live page used relative paths and was unstyled there), guess the game and fill the search box.
@@ -150,7 +193,7 @@ const PROBE = `(() => {
   out.unlabelled = [...document.querySelectorAll('input:not([type=hidden]), select, textarea')].filter(e => vis(e) && !e.labels?.length && !e.getAttribute('aria-label') && !e.getAttribute('aria-labelledby')).slice(0, 3).map(label);
 
   if (W < 600) out.small = [...document.querySelectorAll('a[href], button, input, summary, [role=button]')]
-    .filter(e => vis(e) && !e.closest('p, dd, td, .lb-prose, .ad-aads'))
+    .filter(e => vis(e) && !e.closest('p, dd, td, .lb-prose, .lb-h1-rest, .ad-aads'))  // links inside a sentence are exempt (WCAG 2.5.8)
     .map(e => [e, e.getBoundingClientRect()]).filter(([, r]) => r.width < 24 || r.height < 24)
     .slice(0, 4).map(([e, r]) => (e.textContent.trim() || e.getAttribute('aria-label') || label(e)).slice(0, 20) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height));
 

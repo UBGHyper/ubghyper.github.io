@@ -1,301 +1,154 @@
-// ── Helpers ────────────────────────────────────────────────
+// stats.js — draws the Stats page from stats-core.js. Plain DOM and CSS: no chart library.
+// Needs utils.js (gameThumb, loadGamesList) and shell.js (UBGShell.readFavs).
+(function () {
+  'use strict';
+  const S = window.UBGStats;
+  const $ = id => document.getElementById(id);
+  const E = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const D = k => new Date(k + 'T00:00:00Z');
+  const long = k => D(k).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const short = k => D(k).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const fmtAxis = m => (m === 0 ? '0' : m < 60 ? m + 'm' : Math.floor(m / 60) + 'h' + (m % 60 ? ' ' + (m % 60) + 'm' : ''));
 
-function countUp(el, target, duration) {
-  duration = duration || 700;
-  if (!target) { el.textContent = target === 0 ? '0' : '—'; return; }
-  const start = performance.now();
-  const step = t => {
-    const p = Math.min((t - start) / duration, 1);
-    const e = 1 - Math.pow(1 - p, 3);
-    el.textContent = Math.round(e * target);
-    if (p < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
+  function readPt() {
+    try { return JSON.parse(localStorage.getItem('ubg_pt') || '{}') || {}; } catch (e) { return {}; }
+  }
 
-function getDailyTotals(ptRaw) {
-  const daily = {};
-  for (const days of Object.values(ptRaw)) {
-    for (const [date, secs] of Object.entries(days)) {
-      daily[date] = (daily[date] || 0) + secs;
+  function tiles(s) {
+    $('tTotal').textContent = S.fmt(s.totalSecs / 60);
+    $('tGames').textContent = String(s.gamesPlayed);
+    $('tStreak').textContent = s.streak === 1 ? '1 day' : s.streak + ' days';
+    $('tStreakNote').textContent = s.streak ? 'Played every day since ' + short(s.streakSince) : 'Play today to start one';
+    $('tFavs').textContent = String(UBGShell.readFavs().length);
+  }
+
+  function columns(s) {
+    const days = s.last14;
+    const max = Math.max(1, ...days.map(d => d.min));
+    const step = max > 120 ? 60 : max > 30 ? 30 : 10;
+    const top = Math.ceil(max / step) * step;
+    const ticks = [];
+    for (let v = 0; v <= top; v += step) ticks.push(v);
+    const iMax = days.findIndex(d => d.min === max);
+    const avg = Math.round(days.reduce((a, d) => a + d.min, 0) / 14);
+    $('avg14').textContent = 'Average ' + S.fmt(avg) + ' a day';
+    $('cols').setAttribute('aria-label', 'Minutes played on each of the last 14 days.' +
+      (iMax >= 0 ? ' Most was ' + S.fmt(max) + ' on ' + long(days[iMax].date) + '.' : ''));
+    $('cols').innerHTML =
+      '<div class="st-grid">' + ticks.map(v => `<div class="st-gl${v === 0 ? ' st-base' : ''}" style="bottom:${(v / top) * 100}%"><span>${fmtAxis(v)}</span></div>`).join('') + '</div>' +
+      '<div class="st-plot">' + days.map((d, i) => `
+        <div class="st-col" data-tip="${E(`<b>${long(d.date)}</b><span>${d.min ? S.fmt(d.min) : 'No play'}</span>`)}">
+          ${i === iMax ? `<span class="st-val" style="bottom:${(d.min / top) * 100}%">${S.fmt(d.min)}</span>` : ''}
+          <span class="st-bar" style="height:${(d.min / top) * 100}%"></span>
+        </div>`).join('') + '</div>' +
+      '<div class="st-x">' + days.map((d, i) => {
+        const dd = D(d.date).getUTCDate();
+        return `<span${i % 2 ? ' class="st-odd"' : ''}>${i === 0 || dd === 1 ? short(d.date) : dd}</span>`;
+      }).join('') + '</div>';
+    $('colsTable').innerHTML = '<thead><tr><th scope="col">Day</th><th scope="col">Playtime</th></tr></thead><tbody>' +
+      days.map(d => `<tr><td>${long(d.date)}</td><td>${S.fmt(d.min)}</td></tr>`).join('') + '</tbody>';
+  }
+
+  function categories(s) {
+    const rows = s.cats;
+    const cmax = Math.max(1, ...rows.map(c => c.secs));
+    $('cats').setAttribute('aria-label', 'Share of playtime by category. ' + rows.map(c => `${c.label} ${c.pct}%`).join(', '));
+    $('cats').innerHTML = rows.map(c => `
+      <div class="st-hrow" data-tip="${E(`<b>${E(c.label)}</b><span>${S.fmt(c.secs / 60)}, ${c.pct}% of playtime</span>`)}">
+        <span class="st-hlab">${E(c.label)}</span>
+        <span class="st-htrack"><span class="st-hbar" style="width:${(c.secs / cmax) * 82}%"></span><span class="st-hval">${c.pct}%</span></span>
+      </div>`).join('');
+    $('catsTable').innerHTML = '<thead><tr><th scope="col">Category</th><th scope="col">Playtime</th><th scope="col">Share</th></tr></thead><tbody>' +
+      rows.map(c => `<tr><td>${E(c.label)}</td><td>${S.fmt(c.secs / 60)}</td><td>${c.pct}%</td></tr>`).join('') + '</tbody>';
+  }
+
+  function heatmap(s) {
+    const months = [];
+    let last = -1;
+    for (let w = 0; w < 12; w++) {
+      const m = D(s.heat[w * 7].date).getUTCMonth();
+      months.push(m !== last ? D(s.heat[w * 7].date).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }) : '');
+      last = m;
     }
-  }
-  return daily;
-}
-
-function calcStreak(daily) {
-  const today = new Date(); today.setHours(0,0,0,0);
-  const todayKey = today.toISOString().slice(0, 10);
-  const startOff = (daily[todayKey] || 0) > 0 ? 0 : 1;
-  let streak = 0;
-  for (let i = startOff; i < 365; i++) {
-    const d = new Date(+today - i * 864e5).toISOString().slice(0, 10);
-    if ((daily[d] || 0) > 0) streak++;
-    else break;
-  }
-  return streak;
-}
-
-function buildHeatmap(daily) {
-  const today = new Date(); today.setHours(0,0,0,0);
-  const N = 84;
-  const vals = [], keys = [];
-  for (let i = N - 1; i >= 0; i--) {
-    const key = new Date(+today - i * 864e5).toISOString().slice(0, 10);
-    keys.push(key);
-    vals.push(daily[key] || 0);
-  }
-  const max = Math.max(...vals, 1);
-  const grid = document.getElementById('heatmapGrid');
-  if (!grid) return;
-  grid.innerHTML = '';
-  vals.forEach((secs, idx) => {
-    const cell = document.createElement('div');
-    cell.className = 'hm-cell';
-    if (secs > 0) {
-      const r = secs / max;
-      cell.dataset.level = r > 0.8 ? 5 : r > 0.55 ? 4 : r > 0.3 ? 3 : r > 0.08 ? 2 : 1;
-    }
-    cell.title = `${keys[idx]}: ${fmtTime(secs)}`;
-    grid.appendChild(cell);
-  });
-}
-
-// ── Charts ─────────────────────────────────────────────────
-let actChart = null, catChart = null;
-let lastActData = null, lastCatData = null;
-const PALETTE = ['#f07220','#e85252','#7c6bff','#3bbdb4','#f5c842','#4ac98f','#e87bba','#6699ff'];
-
-function chartColors() {
-  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-  return {
-    grid: dark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.06)',
-    tick: dark ? '#666' : '#999',
-    border: dark ? '#1c1c1c' : '#ffffff',
-  };
-}
-
-function drawActivity(labels, values) {
-  lastActData = { labels, values };
-  const c = chartColors();
-  if (actChart) actChart.destroy();
-  const el = document.getElementById('activityChart');
-  if (!el) return;
-  actChart = new Chart(el, {
-    type: 'bar',
-    data: {
-      labels,
-      datasets: [{
-        data: values,
-        backgroundColor: values.map((_, i) => i === values.length - 1 ? '#f07220' : 'rgba(240,114,32,0.38)'),
-        borderRadius: 4,
-        borderSkipped: false,
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { display: false },
-        tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.y} min` } }
-      },
-      scales: {
-        x: { grid: { color: c.grid }, ticks: { color: c.tick, font: { size: 10 }, maxRotation: 0 } },
-        y: { beginAtZero: true, grid: { color: c.grid }, ticks: { color: c.tick, font: { size: 10 }, callback: v => v + 'm' } }
+    const DOW = ['Mon', '', 'Wed', '', 'Fri', '', ''];
+    let cells = '';
+    for (let r = 0; r < 7; r++) {
+      cells += `<span class="st-dow">${DOW[r]}</span>`;
+      for (let w = 0; w < 12; w++) {
+        const c = s.heat[w * 7 + r];
+        cells += c.future ? '<i class="st-future"></i>'
+          : `<i class="st-c${c.bin}" data-tip="${E(`<b>${long(c.date)}</b><span>${c.min ? S.fmt(c.min) : 'No play'}</span>`)}"></i>`;
       }
     }
-  });
-}
-
-function drawCategory(labels, values) {
-  lastCatData = { labels, values };
-  const c = chartColors();
-  if (catChart) catChart.destroy();
-  const el = document.getElementById('categoryChart');
-  if (!el) return;
-  catChart = new Chart(el, {
-    type: 'doughnut',
-    data: {
-      labels,
-      datasets: [{
-        data: values,
-        backgroundColor: PALETTE.slice(0, labels.length),
-        borderWidth: 2,
-        borderColor: c.border,
-        hoverOffset: 6,
-      }]
-    },
-    options: {
-      responsive: true,
-      cutout: '68%',
-      plugins: {
-        legend: { display: false },
-        tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed}%` } }
-      }
-    }
-  });
-  const legendEl = document.getElementById('donutLegend');
-  if (legendEl) {
-    legendEl.innerHTML = labels.map((l, i) =>
-      `<div class="donut-leg-item">
-        <div class="donut-leg-dot" style="background:${PALETTE[i]}"></div>
-        <span class="donut-leg-name">${l}</span>
-        <span class="donut-leg-pct">${values[i]}%</span>
-      </div>`
-    ).join('');
-  }
-}
-
-// Intercept `toggleTheme` re-rendering logic from utils.js
-window.waitForChart = async () => {};
-window.renderChart = () => {
-  if (lastActData) drawActivity(lastActData.labels, lastActData.values);
-  if (lastCatData) drawCategory(lastCatData.labels, lastCatData.values);
-};
-
-// ── Init ───────────────────────────────────────────────────
-async function initStats() {
-  const ptRaw = JSON.parse(localStorage.getItem('ubg_pt') || '{}');
-  const favs  = JSON.parse(localStorage.getItem('ubg_fav') || localStorage.getItem('favorites') || '[]');
-
-  // Aggregate
-  const totals = {};
-  const daily  = getDailyTotals(ptRaw);
-  let grandTotal = 0;
-  for (const [url, days] of Object.entries(ptRaw)) {
-    const sum = Object.values(days).reduce((a, b) => a + b, 0);
-    if (sum > 0) { totals[url] = sum; grandTotal += sum; }
-  }
-  const gamesPlayed = Object.keys(totals).length;
-  const streak = calcStreak(daily);
-
-  // KPI values
-  const kpiGames = document.getElementById('kpiGames');
-  if (kpiGames) countUp(kpiGames, gamesPlayed);
-  
-  const kpiTime = document.getElementById('kpiTime');
-  if (kpiTime) kpiTime.textContent = grandTotal > 0 ? fmtTime(grandTotal) : '0m';
-  
-  const kpiFavs = document.getElementById('kpiFavs');
-  if (kpiFavs) countUp(kpiFavs, favs.length);
-  
-  const kpiStreak = document.getElementById('kpiStreak');
-  if (kpiStreak) kpiStreak.textContent = streak > 0 ? streak + 'd' : '—';
-
-  const statsList = document.getElementById('statsList');
-  if (gamesPlayed === 0) {
-    if (statsList) {
-      statsList.innerHTML = `
-        <div class="stats-empty">
-          <p>No playtime recorded yet.</p>
-          <a href="/" class="btn">
-            <svg class="icon" aria-hidden="true"><use href="#icon-gamepad"/></svg> Play some games
-          </a>
-        </div>`;
-    }
-    return;
+    const past = s.heat.filter(c => !c.future);
+    $('heat').setAttribute('aria-label', `Daily playtime over the last 12 weeks. You played on ${past.filter(c => c.min).length} of ${past.length} days.`);
+    $('heat').innerHTML = '<span></span>' + months.map(m => `<span class="st-mon">${m}</span>`).join('') + cells;
   }
 
-  // Show panels
-  const chartsRow = document.getElementById('chartsRow');
-  const heatmapPanel = document.getElementById('heatmapPanel');
-  if (chartsRow) chartsRow.style.display = '';
-  if (heatmapPanel) heatmapPanel.style.display = '';
-  buildHeatmap(daily);
-
-  // Game metadata
-  let gameMap = {};
-  try {
-    const cached = sessionStorage.getItem('ubg_gamesData');
-    let all = [];
-    if (cached) {
-      all = JSON.parse(cached);
-    } else {
-      const res = await fetch('assets/games.json');
-      all = await res.json();
-      sessionStorage.setItem('ubg_gamesData', JSON.stringify(all));
-    }
-    all.forEach(g => { if (g && g.url) gameMap[g.url] = g; });
-  } catch (e) {}
-
-  // Activity chart data (last 14 days)
-  const actLabels = [], actValues = [];
-  for (let i = 13; i >= 0; i--) {
-    const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10);
-    actLabels.push(d.slice(5));
-    actValues.push(Math.round((daily[d] || 0) / 60 * 10) / 10);
+  function topGames(s) {
+    $('top').innerHTML = '<thead><tr><th scope="col"><span class="sr-only">Rank</span></th><th scope="col">Game</th><th scope="col" class="st-hide-s">Category</th><th scope="col" class="st-hide-s">Last played</th><th scope="col" class="st-num">Playtime</th></tr></thead><tbody>' +
+      s.top.map((t, i) => {
+        const thumb = gameThumb(t.game);
+        return `<tr>
+        <td class="st-rank">${i + 1}</td>
+        <td><a class="st-game" href="/games/${encodeURIComponent(t.game.url)}.html">${thumb ? `<img src="${E(thumb)}" alt="" width="28" height="28" loading="lazy" onerror="this.remove()">` : ''}<span>${E(t.game.name)}</span></a></td>
+        <td class="st-hide-s">${E(S.tagLabel((t.game.tags || [])[0]))}</td>
+        <td class="st-hide-s">${t.last}</td>
+        <td class="st-num">${S.fmt(t.secs / 60)}</td></tr>`;
+      }).join('') +
+      (s.otherCount ? `<tr class="st-rest"><td></td><td>${s.otherCount} other game${s.otherCount === 1 ? '' : 's'}</td><td class="st-hide-s"></td><td class="st-hide-s"></td><td class="st-num">${S.fmt(s.otherSecs / 60)}</td></tr>` : '') +
+      '</tbody>';
   }
 
-  // Wait for Chart.js (deferred CDN)
-  await new Promise(resolve => {
-    if (typeof Chart !== 'undefined') return resolve();
-    const t = setInterval(() => { if (typeof Chart !== 'undefined') { clearInterval(t); resolve(); } }, 50);
-    setTimeout(resolve, 4000); // fallback
-  });
-
-  drawActivity(actLabels, actValues);
-
-  // Category chart data
-  const tagMap = {};
-  for (const [url, secs] of Object.entries(totals)) {
-    const tag = gameMap[url]?.tags?.[0] || 'other';
-    tagMap[tag] = (tagMap[tag] || 0) + secs;
-  }
-  const sortedCats = Object.entries(tagMap).sort((a, b) => b[1] - a[1]);
-  let catLabels, catVals;
-  if (sortedCats.length > 6) {
-    const top = sortedCats.slice(0, 5);
-    const otherSecs = sortedCats.slice(5).reduce((a, [, s]) => a + s, 0);
-    catLabels = [...top.map(([t]) => t), 'other'];
-    catVals   = [...top.map(([, s]) => Math.round(s / grandTotal * 100)), Math.round(otherSecs / grandTotal * 100)];
-  } else {
-    catLabels = sortedCats.map(([t]) => t);
-    catVals   = sortedCats.map(([, s]) => Math.round(s / grandTotal * 100));
-  }
-  // Fix rounding drift
-  const catSum = catVals.reduce((a, b) => a + b, 0);
-  if (catSum !== 100 && catVals.length > 0) catVals[0] += 100 - catSum;
-
-  if (catLabels.length >= 2) drawCategory(catLabels, catVals);
-
-  // Top games list
-  const escStats = v => String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  const sorted  = Object.entries(totals).sort((a, b) => b[1] - a[1]);
-  const maxSecs = sorted[0][1];
-  
-  if (statsList) {
-    statsList.innerHTML = `<div class="stats-list">${
-      sorted.map(([url, secs], i) => {
-        const g    = gameMap[url];
-        // Only games on the site are listed. A playtime key is browser data anyone can plant (a "save" file
-        // imported on the Saves page, or any game on this origin), so it must never reach innerHTML raw.
-        if (!g) return '';
-        const name = escStats(g.name);
-        const img  = g ? `${gameThumb(g)}` : '';
-        const barPct  = Math.round(secs / maxSecs * 100);
-        const timePct = Math.round(secs / grandTotal * 100);
-        const rankCls = i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '';
-        return `<a href="/games/${encodeURIComponent(url)}.html" class="stats-row">
-          <span class="stats-rank ${rankCls}">${i + 1}</span>
-          <img class="stats-thumb" src="${img}" alt="${name}" loading="lazy" width="40" height="40" onerror="this.style.display='none'">
-          <div class="stats-info"><p class="stats-game-name">${name}</p></div>
-          <div class="stats-bar-wrap"><div class="stats-bar-fill" data-w="${barPct}"></div></div>
-          <span class="stats-pct">${timePct}%</span>
-          <span class="stats-time">${fmtTime(secs)}</span>
-        </a>`;
-      }).join('')
-    }</div>`;
-  }
-
-  // Animate bars in after paint
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    document.querySelectorAll('.stats-bar-fill').forEach(el => {
-      el.style.width = el.dataset.w + '%';
+  // One tooltip element that follows the hovered mark.
+  function bindTip() {
+    const tip = $('stTip');
+    document.addEventListener('mouseover', e => {
+      const t = e.target.closest('[data-tip]');
+      if (!t) { tip.hidden = true; return; }
+      tip.innerHTML = t.dataset.tip;
+      tip.hidden = false;
+      const r = (t.querySelector('.st-bar, .st-hbar') || t).getBoundingClientRect();
+      const w = tip.offsetWidth, h = tip.offsetHeight;
+      let x = r.left + r.width / 2 - w / 2, y = r.top - h - 8;
+      if (t.classList.contains('st-hrow')) { x = r.right + 10; y = r.top + r.height / 2 - h / 2; }
+      tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x)) + 'px';
+      tip.style.top = Math.max(8, y) + 'px';
     });
-  }));
-}
+    document.addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
+  }
 
-document.addEventListener('DOMContentLoaded', () => {
-  initCamo('Your Stats - UBGHyper');
-  initStats();
-});
+  const CLEAR_ASK = 'Stats are stored in this browser only. <button type="button" class="lb-link-btn" id="stClear">Clear stats</button>';
+  function bindClear() {
+    document.addEventListener('click', e => {
+      const row = $('stClearRow');
+      if (e.target.closest('#stClear')) row.innerHTML = 'Clear all playtime on this device? This can\'t be undone. <button type="button" class="lb-link-btn" id="stClearNo">Cancel</button> <button type="button" class="lb-link-btn lb-danger" id="stClearYes">Clear stats</button>';
+      else if (e.target.closest('#stClearNo')) row.innerHTML = CLEAR_ASK;
+      else if (e.target.closest('#stClearYes')) {
+        try { localStorage.removeItem('ubg_pt'); } catch (err) { /* storage blocked */ }
+        $('stFull').hidden = true;
+        $('stEmpty').hidden = false;
+      }
+    });
+  }
+
+  async function init() {
+    const pt = readPt();
+    let games = [];
+    try { games = (await loadGamesList()).filter(g => g && g.name && g.url); } catch (e) { /* names and categories need it; the rest doesn't */ }
+    const s = S.summarize(pt, games);
+    if (!s.totalSecs) { $('stFull').hidden = true; $('stEmpty').hidden = false; return; }
+    $('stFull').hidden = false;
+    $('stEmpty').hidden = true;
+    tiles(s);
+    columns(s);
+    categories(s);
+    heatmap(s);
+    topGames(s);
+  }
+
+  bindTip();
+  bindClear();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

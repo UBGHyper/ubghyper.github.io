@@ -7,86 +7,133 @@
 <meta name="description" content="Your saved favourite games on UBGHyper.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://ubghyper.github.io/favorites.html">
-<link rel="icon" href="assets/img/icon/main.svg">
-<link rel="apple-touch-icon" href="assets/img/icon/main.png">
+<link rel="icon" href="/assets/img/icon/main.svg">
+<link rel="apple-touch-icon" href="/assets/img/icon/main.png">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VE9J0CCHWZ"></script>
 <script src="/assets/js/analytics.js"></script>
-<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/redesign.css">
+<!-- UBG-SHELL:boot --><link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/library.css">
+<script>(function(){var d=document.documentElement,t='light';try{if(localStorage.getItem('theme')==='dark')t='dark';if(localStorage.getItem('ubg_iso_alert_1'))d.classList.add('iso-closed');if(localStorage.getItem('ubg_focus')==='1')d.classList.add('lb-focus');}catch(e){}d.setAttribute('data-theme',t);})();</script>
+<script src="/assets/js/icons.js" defer></script><!-- /UBG-SHELL:boot -->
+<script src="/assets/js/camo.js"></script>
 </head>
 <body>
-
-<nav>
-  <a href="/" class="logo">UBGHyper</a>
-  <div class="nav-links">
-    <a href="/">Games</a>
-    <a href="favorites.html" class="active">Favorites</a>
-    <a href="stats.html">Stats</a>
-    <a href="saves.html">Saves</a>
-    <a href="about.html">About</a>
-    <a href="https://discord.gg/HAzcYC52Vt" target="_blank" rel="noopener" style="color:#5865F2;font-weight:600;text-decoration:none">Discord (Fixed)</a><a href="https://isotunnel.com/" target="_blank" rel="noopener" data-nav="isotunnel" style="color:var(--text);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px">isotunnel<span style="font-size:.74em;font-weight:500;color:var(--text);background:var(--surface-2,var(--border));border-radius:999px;padding:.15em .6em;line-height:1.3;white-space:nowrap">Out now</span></a>
-  </div>
-  <div class="camo-wrap">
-    <button class="camo-btn" id="camoBtn" title="Tab disguise (`)">
-      <svg class="icon" aria-hidden="true"><use href="#icon-mask"/></svg>
-    </button>
-    <div class="camo-dropdown" id="camoDropdown"></div>
-  </div>
-  <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
-    <svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg>
-  </button>
-  <button class="nav-hamburger" id="navHamburger" aria-label="Open navigation" aria-expanded="false">
-    <svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg>
-  </button>
-</nav>
-
-<main>
-  <div class="container">
-
-    <section class="hub-head">
-      <h1 class="hub-title">Favorites</h1>
-      <p class="hub-sub" id="favSub">Games you've hearted</p>
-    </section>
-
-    <!-- Sort bar (hidden until favs render) -->
-    <div class="idx-filter-bar" id="favSortBar" style="display:none">
-      <div class="idx-chips-wrap" style="text-align:left">
-        <span class="idx-count" id="favCount" style="font-size:.82rem"></span>
-      </div>
-      <div class="idx-sort-group" aria-label="Sort favorites">
-        <span class="idx-sort-label">Sort:</span>
-        <button class="idx-sort-btn active" data-sort="recent">Recent</button>
-        <button class="idx-sort-btn" data-sort="az">A–Z</button>
-        <button class="idx-sort-btn" data-sort="played">Most Played</button>
-      </div>
+<!-- UBG-SHELL:skip --><a class="lb-skip" href="#main" data-shell="skip">Skip to content</a><!-- /UBG-SHELL:skip -->
+<div class="lb">
+<!-- UBG-SHELL:side --><aside class="lb-side" id="lbSide" data-shell="side" aria-label="Sidebar">
+  <a class="lb-logo" href="/"><img src="/assets/img/icon/main.svg" width="22" height="22" alt=""><span>UBGHyper</span></a>
+  <nav class="lb-group" aria-label="Main">
+    <a class="lb-item" href="/"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg><span>Games</span><span class="lb-n">726</span></a>
+    <a class="lb-item" href="/favorites.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg><span>Favorites</span><span class="lb-n" data-fav-count></span></a>
+    <a class="lb-item" href="/stats.html"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><span>Stats</span></a>
+    <a class="lb-item" href="/saves.html"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span>Saves</span></a>
+    <a class="lb-item" href="/about.html"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>About</span></a>
+  </nav>
+  <nav class="lb-group lb-cats" aria-label="Categories">
+    <h2>Categories</h2>
+    <div class="lb-cat-list">
+    <a class="lb-item" href="/games/cat-new.html"><span>New</span><span class="lb-n">163</span></a>
+    <a class="lb-item" href="/games/cat-fixed.html"><span>Recently fixed</span><span class="lb-n">3</span></a>
+    <a class="lb-item" href="/games/cat-action.html"><span>Action</span><span class="lb-n">228</span></a>
+    <a class="lb-item" href="/games/cat-adventure.html"><span>Adventure</span><span class="lb-n">97</span></a>
+    <a class="lb-item" href="/games/cat-arcade.html"><span>Arcade</span><span class="lb-n">224</span></a>
+    <a class="lb-item" href="/games/cat-comedy.html"><span>Comedy</span><span class="lb-n">24</span></a>
+    <a class="lb-item" href="/games/cat-fighting.html"><span>Fighting</span><span class="lb-n">18</span></a>
+    <a class="lb-item" href="/games/cat-horror.html"><span>Horror</span><span class="lb-n">57</span></a>
+    <a class="lb-item" href="/games/cat-idle.html"><span>Idle</span><span class="lb-n">20</span></a>
+    <a class="lb-item" href="/games/cat-multiplayer.html"><span>Multiplayer</span><span class="lb-n">51</span></a>
+    <a class="lb-item" href="/games/cat-physics.html"><span>Physics</span><span class="lb-n">37</span></a>
+    <a class="lb-item" href="/games/cat-platformer.html"><span>Platformer</span><span class="lb-n">90</span></a>
+    <a class="lb-item" href="/games/cat-puzzle.html"><span>Puzzle</span><span class="lb-n">114</span></a>
+    <a class="lb-item" href="/games/cat-racing.html"><span>Racing</span><span class="lb-n">53</span></a>
+    <a class="lb-item" href="/games/cat-retro.html"><span>Retro</span><span class="lb-n">19</span></a>
+    <a class="lb-item" href="/games/cat-rhythm.html"><span>Rhythm</span><span class="lb-n">23</span></a>
+    <a class="lb-item" href="/games/cat-rpg.html"><span>RPG</span><span class="lb-n">11</span></a>
+    <a class="lb-item" href="/games/cat-sandbox.html"><span>Sandbox</span><span class="lb-n">31</span></a>
+    <a class="lb-item" href="/games/cat-shooter.html"><span>Shooter</span><span class="lb-n">70</span></a>
+    <a class="lb-item" href="/games/cat-simulation.html"><span>Simulation</span><span class="lb-n">66</span></a>
+    <a class="lb-item" href="/games/cat-sports.html"><span>Sports</span><span class="lb-n">42</span></a>
+    <a class="lb-item" href="/games/cat-strategy.html"><span>Strategy</span><span class="lb-n">90</span></a>
     </div>
-
-    <div class="idx-grid" id="gamesGrid" aria-busy="true" aria-label="Favourite games"></div>
-
+  </nav>
+  <div class="lb-side-foot">
+    <a class="lb-item" href="https://discord.gg/HAzcYC52Vt" target="_blank" rel="noopener"><svg class="lb-brand lb-discord" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Discord</span></a>
+    <a class="lb-item" href="https://isotunnel.com/" target="_blank" rel="noopener" data-nav="isotunnel"><svg class="lb-brand lb-iso" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3.3" fill="none" stroke="currentColor" stroke-width="2.8"/><rect x="8.8" y="10.2" width="7.6" height="3.6" rx="1.8"/><circle cx="19.6" cy="12" r="4.1"/></svg><span>isotunnel</span><span class="lb-n lb-new">Out now</span></a>
+    <p class="ubg-backup lb-backup" hidden>Blocked at school? Try our backup site: <a href="https://ubghyper.onrender.com/">ubghyper.onrender.com</a></p><script>(function(){var e=document.currentScript.previousElementSibling;if(/(^|\.)onrender\.com$/.test(location.hostname))return;var a=e.querySelector("a");if(a&&/^\/games\//.test(location.pathname))a.href="https://ubghyper.onrender.com"+location.pathname;e.hidden=false})();</script>
   </div>
+</aside><!-- /UBG-SHELL:side -->
+<div class="lb-main">
+<!-- UBG-SHELL:top --><header class="lb-top" data-shell="top">
+  <button class="lb-ibtn lb-menu" id="navHamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lbSide"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <form class="lb-search" action="/" role="search">
+    <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+    <label class="sr-only" for="q">Search games</label>
+    <input id="q" name="q" type="search" placeholder="Search 720+ games" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lbAc">
+    <kbd class="lb-kbd">/</kbd>
+    <div class="lb-ac" id="lbAc" role="listbox" aria-label="Suggestions" hidden></div>
+  </form>
+  <div class="lb-top-end">
+    <div class="lb-camo">
+      <button class="lb-ibtn" type="button" id="camoBtn" aria-haspopup="true" aria-expanded="false" aria-controls="camoMenu" title="Disguise this tab (`)" aria-label="Disguise this tab"><svg class="i" aria-hidden="true"><use href="#i-mask"/></svg><span class="lb-camo-l">Disguise</span></button>
+      <div class="lb-pop" id="camoMenu" hidden></div>
+    </div>
+    <button class="lb-ibtn" type="button" id="themeToggle" aria-label="Switch light or dark"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <button class="lb-btn" type="button" id="installBtn" hidden><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span>Install app</span></button>
+  </div>
+</header><!-- /UBG-SHELL:top -->
+<!-- UBG-SHELL:notice --><div class="lb-notice" id="isoAlert" data-shell="notice" role="region" aria-label="Announcement"><svg class="lb-brand lb-iso" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3.3" fill="none" stroke="currentColor" stroke-width="2.8"/><rect x="8.8" y="10.2" width="7.6" height="3.6" rx="1.8"/><circle cx="19.6" cy="12" r="4.1"/></svg><p><b>isotunnel is out now.</b> A VPN for Windows and Mac that gets you online from networks that block VPNs. Test your network free before you buy. <a href="https://isotunnel.com/" target="_blank" rel="noopener">Get isotunnel</a></p><button class="lb-ibtn" type="button" aria-label="Close announcement"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><!-- /UBG-SHELL:notice -->
+<main class="lb-content" id="main" tabindex="-1">
+      <section class="lb-head">
+        <h1><span class="lb-h1-big">Favorites</span><span class="lb-h1-rest">Games you've hearted. They're kept in this browser, so <a href="/saves.html">back them up from Saves</a> before you clear your browsing data.</span></h1>
+      </section>
+
+      <p class="lb-undo" id="favUndo" role="status" hidden></p>
+
+      <div id="favFull" hidden>
+        <div class="lb-sec">
+          <span class="lb-count" id="favCount"></span>
+          <span class="lb-sp"></span>
+          <div class="lb-seg" role="group" aria-label="Sort favorites">
+            <button type="button" data-sort="recent" aria-pressed="true">Recently added</button>
+            <button type="button" data-sort="az" aria-pressed="false">A–Z</button>
+            <button type="button" data-sort="played" aria-pressed="false">Most played</button>
+          </div>
+          <button class="lb-btn" type="button" id="favRandom"><svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg><span>Play a random favorite</span></button>
+        </div>
+        <div class="lb-grid" id="gamesGrid" data-fav-surface="favorites_page" aria-label="Favorite games" aria-busy="true"></div>
+      </div>
+
+      <div class="lb-empty" id="favEmpty" hidden>
+        <svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>
+        <h2>No favorites yet</h2>
+        <p id="favEmptyMsg">Tap the heart on any game and it will be here next time.</p>
+        <div class="lb-empty-actions">
+          <a class="lb-btn solid" href="/">Browse games</a>
+          <button class="lb-btn" type="button" id="favPick"><svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg><span>Pick a random game</span></button>
+        </div>
+      </div>
+      <script>
+      // Before first paint: show the grid with a placeholder per favourite (or the empty state), so nothing moves
+      // when the cards arrive.
+      (function () {
+        var n = 0;
+        try { var l = JSON.parse(localStorage.getItem('ubg_fav') || localStorage.getItem('favorites') || '[]'); n = Array.isArray(l) ? l.length : 0; } catch (e) {}
+        document.getElementById(n ? 'favFull' : 'favEmpty').hidden = false;
+        document.getElementById('gamesGrid').innerHTML = new Array(Math.min(n, 60) + 1).join('<div class="lb-card" aria-hidden="true"><span class="lb-thumb"></span><span class="lb-name">&nbsp;</span><span class="lb-meta">&nbsp;</span></div>');
+      })();
+      </script>
+<!-- UBG-SHELL:foot --><footer class="lb-foot" data-shell="foot">
+  <span>&copy; 2026 UBGHyper</span>
+  <span class="lb-foot-links"><a href="/">Games</a><a href="/favorites.html">Favorites</a><a href="/stats.html">Stats</a><a href="/saves.html">Saves</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a><a href="https://github.com/UBGHyper" target="_blank" rel="noopener">GitHub</a><a href="/all-games.html">All games A–Z</a></span>
+  <div class="lb-foot-seo"><a href="/unblocked-games-66.html">UG 66</a><a href="/unblocked-games-67.html">UG 67</a><a href="/unblocked-games-76.html">UG 76</a><a href="/unblocked-games-77.html">UG 77</a><a href="/unblocked-games-6x.html">UG 6X</a><a href="/unblocked-games-wtf.html">UG WTF</a><a href="/unblocked-games-premium.html">UG Premium</a><a href="/unblocked-games-chromebook.html">Chromebook Games</a><a href="/github-unblocked-games.html">GitHub Unblocked</a><a href="/game-websites.html">Game Websites</a><a href="/cool-ubg-games.html">Cool UBG</a><a href="/free-online-games.html">Free Online Games</a></div>
+</footer><!-- /UBG-SHELL:foot -->
 </main>
-
-<footer>
-  <div class="footer-inner">
-    <p>&copy; 2026 UBGHyper</p>
-    <div class="footer-links">
-      <a href="/">Games</a>
-      <a href="favorites.html">Favorites</a>
-      <a href="stats.html">Stats</a>
-      <a href="saves.html">Saves</a>
-      <a href="about.html">About</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="contact.html">Contact</a>
-      <a href="https://github.com/UBGHyper" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
-</footer>
-
-<script src="assets/js/icons.js"></script>
-<script src="assets/js/camo.js"></script>
-<script>initCamo('Favorites - UBGHyper');</script>
-<script src="assets/js/utils.js" defer></script>
-<script src="assets/js/favorites.js" defer></script>
-
+</div>
+</div>
+<script src="/assets/js/search-core.js" defer></script>
+<script src="/assets/js/cards.js" defer></script>
+<script src="/assets/js/utils.js" defer></script>
+<script src="/assets/js/shell.js" defer></script>
+<script src="/assets/js/favorites.js" defer></script>
 </body>
 </html>

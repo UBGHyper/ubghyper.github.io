@@ -7,457 +7,150 @@
 <meta name="description" content="Your personal gaming stats on UBGHyper - total playtime, top games and more.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://ubghyper.github.io/stats.html">
-<link rel="icon" href="assets/img/icon/main.svg">
-<link rel="apple-touch-icon" href="assets/img/icon/main.png">
+<link rel="icon" href="/assets/img/icon/main.svg">
+<link rel="apple-touch-icon" href="/assets/img/icon/main.png">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VE9J0CCHWZ"></script>
 <script src="/assets/js/analytics.js"></script>
-<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css">
-<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<!-- UBG-SHELL:boot --><link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/library.css">
+<script>(function(){var d=document.documentElement,t='light';try{if(localStorage.getItem('theme')==='dark')t='dark';if(localStorage.getItem('ubg_iso_alert_1'))d.classList.add('iso-closed');if(localStorage.getItem('ubg_focus')==='1')d.classList.add('lb-focus');}catch(e){}d.setAttribute('data-theme',t);})();</script>
+<script src="/assets/js/icons.js" defer></script><!-- /UBG-SHELL:boot -->
+<script src="/assets/js/camo.js"></script>
 </head>
 <body>
-
-<nav>
-  <a href="/" class="logo">UBGHyper</a>
-  <div class="nav-links">
-    <a href="/">Games</a>
-    <a href="favorites.html">Favorites</a>
-    <a href="stats.html" class="active">Stats</a>
-    <a href="saves.html">Saves</a>
-    <a href="about.html">About</a>
-    <a href="https://discord.gg/HAzcYC52Vt" target="_blank" rel="noopener" style="color:#5865F2;font-weight:600;text-decoration:none">Discord (Fixed)</a><a href="https://isotunnel.com/" target="_blank" rel="noopener" data-nav="isotunnel" style="color:var(--text);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px">isotunnel<span style="font-size:.74em;font-weight:500;color:var(--text);background:var(--surface-2,var(--border));border-radius:999px;padding:.15em .6em;line-height:1.3;white-space:nowrap">Out now</span></a>
-  </div>
-  <div class="camo-wrap">
-    <button class="camo-btn" id="camoBtn" title="Tab disguise (`)">
-      <svg class="icon" aria-hidden="true"><use href="#icon-mask"/></svg>
-    </button>
-    <div class="camo-dropdown" id="camoDropdown"></div>
-  </div>
-  <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
-    <svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg>
-  </button>
-  <button class="nav-hamburger" id="navHamburger" aria-label="Toggle navigation" aria-expanded="false">
-    <svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg>
-  </button>
-</nav>
-
-<main>
-  <div class="container">
-    <div class="stats-wrap">
-
-      <!-- Header -->
-      <div class="stats-hd">
-        <h1>Your Stats</h1>
-        <p class="subtitle">All data is stored locally in your browser.</p>
-      </div>
-
-      <!-- KPI Cards -->
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-icon">
-            <svg class="icon" aria-hidden="true"><use href="#icon-gamepad"/></svg>
-          </div>
-          <div class="kpi-val" id="kpiGames">—</div>
-          <div class="kpi-label">Games played</div>
-        </div>
-        <div class="kpi-card kpi-featured">
-          <div class="kpi-icon">
-            <svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg>
-          </div>
-          <div class="kpi-val" id="kpiTime">—</div>
-          <div class="kpi-label">Total playtime</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-icon">
-            <svg class="icon" aria-hidden="true"><use href="#icon-heart-solid"/></svg>
-          </div>
-          <div class="kpi-val" id="kpiFavs">—</div>
-          <div class="kpi-label">Favorites saved</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-icon">
-            <svg class="icon" aria-hidden="true"><use href="#icon-flame"/></svg>
-          </div>
-          <div class="kpi-val" id="kpiStreak">—</div>
-          <div class="kpi-label">Day streak</div>
-        </div>
-      </div>
-
-      <!-- Charts row (hidden until data loads) -->
-      <div class="stats-charts-row" id="chartsRow" style="display:none">
-        <div class="stats-panel">
-          <div class="stats-panel-header">
-            <span class="stats-panel-title">Daily Activity</span>
-            <span class="stats-panel-sub">Last 14 days</span>
-          </div>
-          <div class="activity-canvas-wrap">
-            <canvas id="activityChart"></canvas>
-          </div>
-        </div>
-        <div class="stats-panel">
-          <div class="stats-panel-header">
-            <span class="stats-panel-title">By Category</span>
-            <span class="stats-panel-sub">% of playtime</span>
-          </div>
-          <div class="donut-wrap">
-            <canvas id="categoryChart" style="max-width:160px;max-height:160px"></canvas>
-            <div class="donut-legend" id="donutLegend"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Activity heatmap (hidden until data loads) -->
-      <div class="stats-panel stats-heatmap-panel" id="heatmapPanel" style="display:none">
-        <div class="stats-panel-header">
-          <span class="stats-panel-title">Activity</span>
-          <span class="stats-panel-sub">Last 12 weeks</span>
-        </div>
-        <div class="heatmap-grid" id="heatmapGrid"></div>
-        <div class="heatmap-legend">
-          <span class="heatmap-leg-label">Less</span>
-          <div class="heatmap-leg-cells">
-            <div class="hm-cell"></div>
-            <div class="hm-cell" data-level="1"></div>
-            <div class="hm-cell" data-level="2"></div>
-            <div class="hm-cell" data-level="3"></div>
-            <div class="hm-cell" data-level="4"></div>
-            <div class="hm-cell" data-level="5"></div>
-          </div>
-          <span class="heatmap-leg-label">More</span>
-        </div>
-      </div>
-
-      <!-- Top games -->
-      <p class="stats-section-title">Top games by playtime</p>
-      <div id="statsList"></div>
-
+<!-- UBG-SHELL:skip --><a class="lb-skip" href="#main" data-shell="skip">Skip to content</a><!-- /UBG-SHELL:skip -->
+<div class="lb">
+<!-- UBG-SHELL:side --><aside class="lb-side" id="lbSide" data-shell="side" aria-label="Sidebar">
+  <a class="lb-logo" href="/"><img src="/assets/img/icon/main.svg" width="22" height="22" alt=""><span>UBGHyper</span></a>
+  <nav class="lb-group" aria-label="Main">
+    <a class="lb-item" href="/"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg><span>Games</span><span class="lb-n">726</span></a>
+    <a class="lb-item" href="/favorites.html"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg><span>Favorites</span><span class="lb-n" data-fav-count></span></a>
+    <a class="lb-item" href="/stats.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><span>Stats</span></a>
+    <a class="lb-item" href="/saves.html"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span>Saves</span></a>
+    <a class="lb-item" href="/about.html"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>About</span></a>
+  </nav>
+  <nav class="lb-group lb-cats" aria-label="Categories">
+    <h2>Categories</h2>
+    <div class="lb-cat-list">
+    <a class="lb-item" href="/games/cat-new.html"><span>New</span><span class="lb-n">163</span></a>
+    <a class="lb-item" href="/games/cat-fixed.html"><span>Recently fixed</span><span class="lb-n">3</span></a>
+    <a class="lb-item" href="/games/cat-action.html"><span>Action</span><span class="lb-n">228</span></a>
+    <a class="lb-item" href="/games/cat-adventure.html"><span>Adventure</span><span class="lb-n">97</span></a>
+    <a class="lb-item" href="/games/cat-arcade.html"><span>Arcade</span><span class="lb-n">224</span></a>
+    <a class="lb-item" href="/games/cat-comedy.html"><span>Comedy</span><span class="lb-n">24</span></a>
+    <a class="lb-item" href="/games/cat-fighting.html"><span>Fighting</span><span class="lb-n">18</span></a>
+    <a class="lb-item" href="/games/cat-horror.html"><span>Horror</span><span class="lb-n">57</span></a>
+    <a class="lb-item" href="/games/cat-idle.html"><span>Idle</span><span class="lb-n">20</span></a>
+    <a class="lb-item" href="/games/cat-multiplayer.html"><span>Multiplayer</span><span class="lb-n">51</span></a>
+    <a class="lb-item" href="/games/cat-physics.html"><span>Physics</span><span class="lb-n">37</span></a>
+    <a class="lb-item" href="/games/cat-platformer.html"><span>Platformer</span><span class="lb-n">90</span></a>
+    <a class="lb-item" href="/games/cat-puzzle.html"><span>Puzzle</span><span class="lb-n">114</span></a>
+    <a class="lb-item" href="/games/cat-racing.html"><span>Racing</span><span class="lb-n">53</span></a>
+    <a class="lb-item" href="/games/cat-retro.html"><span>Retro</span><span class="lb-n">19</span></a>
+    <a class="lb-item" href="/games/cat-rhythm.html"><span>Rhythm</span><span class="lb-n">23</span></a>
+    <a class="lb-item" href="/games/cat-rpg.html"><span>RPG</span><span class="lb-n">11</span></a>
+    <a class="lb-item" href="/games/cat-sandbox.html"><span>Sandbox</span><span class="lb-n">31</span></a>
+    <a class="lb-item" href="/games/cat-shooter.html"><span>Shooter</span><span class="lb-n">70</span></a>
+    <a class="lb-item" href="/games/cat-simulation.html"><span>Simulation</span><span class="lb-n">66</span></a>
+    <a class="lb-item" href="/games/cat-sports.html"><span>Sports</span><span class="lb-n">42</span></a>
+    <a class="lb-item" href="/games/cat-strategy.html"><span>Strategy</span><span class="lb-n">90</span></a>
     </div>
+  </nav>
+  <div class="lb-side-foot">
+    <a class="lb-item" href="https://discord.gg/HAzcYC52Vt" target="_blank" rel="noopener"><svg class="lb-brand lb-discord" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Discord</span></a>
+    <a class="lb-item" href="https://isotunnel.com/" target="_blank" rel="noopener" data-nav="isotunnel"><svg class="lb-brand lb-iso" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3.3" fill="none" stroke="currentColor" stroke-width="2.8"/><rect x="8.8" y="10.2" width="7.6" height="3.6" rx="1.8"/><circle cx="19.6" cy="12" r="4.1"/></svg><span>isotunnel</span><span class="lb-n lb-new">Out now</span></a>
+    <p class="ubg-backup lb-backup" hidden>Blocked at school? Try our backup site: <a href="https://ubghyper.onrender.com/">ubghyper.onrender.com</a></p><script>(function(){var e=document.currentScript.previousElementSibling;if(/(^|\.)onrender\.com$/.test(location.hostname))return;var a=e.querySelector("a");if(a&&/^\/games\//.test(location.pathname))a.href="https://ubghyper.onrender.com"+location.pathname;e.hidden=false})();</script>
   </div>
+</aside><!-- /UBG-SHELL:side -->
+<div class="lb-main">
+<!-- UBG-SHELL:top --><header class="lb-top" data-shell="top">
+  <button class="lb-ibtn lb-menu" id="navHamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lbSide"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <form class="lb-search" action="/" role="search">
+    <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+    <label class="sr-only" for="q">Search games</label>
+    <input id="q" name="q" type="search" placeholder="Search 720+ games" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lbAc">
+    <kbd class="lb-kbd">/</kbd>
+    <div class="lb-ac" id="lbAc" role="listbox" aria-label="Suggestions" hidden></div>
+  </form>
+  <div class="lb-top-end">
+    <div class="lb-camo">
+      <button class="lb-ibtn" type="button" id="camoBtn" aria-haspopup="true" aria-expanded="false" aria-controls="camoMenu" title="Disguise this tab (`)" aria-label="Disguise this tab"><svg class="i" aria-hidden="true"><use href="#i-mask"/></svg><span class="lb-camo-l">Disguise</span></button>
+      <div class="lb-pop" id="camoMenu" hidden></div>
+    </div>
+    <button class="lb-ibtn" type="button" id="themeToggle" aria-label="Switch light or dark"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <button class="lb-btn" type="button" id="installBtn" hidden><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span>Install app</span></button>
+  </div>
+</header><!-- /UBG-SHELL:top -->
+<!-- UBG-SHELL:notice --><div class="lb-notice" id="isoAlert" data-shell="notice" role="region" aria-label="Announcement"><svg class="lb-brand lb-iso" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3.3" fill="none" stroke="currentColor" stroke-width="2.8"/><rect x="8.8" y="10.2" width="7.6" height="3.6" rx="1.8"/><circle cx="19.6" cy="12" r="4.1"/></svg><p><b>isotunnel is out now.</b> A VPN for Windows and Mac that gets you online from networks that block VPNs. Test your network free before you buy. <a href="https://isotunnel.com/" target="_blank" rel="noopener">Get isotunnel</a></p><button class="lb-ibtn" type="button" aria-label="Close announcement"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><!-- /UBG-SHELL:notice -->
+<main class="lb-content" id="main" tabindex="-1">
+      <section class="lb-head">
+        <h1><span class="lb-h1-big">Stats</span><span class="lb-h1-rest">Your playtime on this device. None of it leaves your browser.</span></h1>
+      </section>
+
+      <div id="stFull" hidden>
+        <dl class="st-tiles">
+          <div><dt>Total playtime</dt><dd id="tTotal">&nbsp;</dd><span>Since you started</span></div>
+          <div><dt>Games played</dt><dd id="tGames">&nbsp;</dd><span>On this device</span></div>
+          <div><dt>Day streak</dt><dd id="tStreak">&nbsp;</dd><span id="tStreakNote">&nbsp;</span></div>
+          <div><dt>Favorites</dt><dd id="tFavs">&nbsp;</dd><span><a href="/favorites.html">See them</a></span></div>
+        </dl>
+
+        <div class="st-row">
+          <section class="st-block">
+            <header class="st-h"><h2>Playtime, last 14 days</h2><span id="avg14"></span></header>
+            <div class="st-cols" id="cols" role="img" aria-label="Minutes played on each of the last 14 days."></div>
+            <details class="st-table"><summary>Show as table</summary><table id="colsTable"></table></details>
+          </section>
+          <section class="st-block">
+            <header class="st-h"><h2>Playtime by category</h2></header>
+            <div class="st-hbars" id="cats" role="img" aria-label="Share of playtime by category."></div>
+            <details class="st-table"><summary>Show as table</summary><table id="catsTable"></table></details>
+          </section>
+        </div>
+
+        <div class="st-row st-row-b">
+          <section class="st-block">
+            <header class="st-h"><h2>Activity, last 12 weeks</h2></header>
+            <div class="st-heat" id="heat" role="img" aria-label="Daily playtime over the last 12 weeks."></div>
+            <div class="st-legend" aria-hidden="true"><span>No play</span><i class="st-c0"></i><i class="st-c1"></i><i class="st-c2"></i><i class="st-c3"></i><i class="st-c4"></i><i class="st-c5"></i><span>60+ min</span></div>
+          </section>
+          <section class="st-block">
+            <header class="st-h"><h2>Top games</h2><span>By playtime</span></header>
+            <table class="st-top" id="top"></table>
+          </section>
+        </div>
+
+        <p class="st-foot" id="stClearRow">Stats are stored in this browser only. <button type="button" class="lb-link-btn" id="stClear">Clear stats</button></p>
+      </div>
+
+      <div class="lb-empty" id="stEmpty" hidden>
+        <svg class="i" aria-hidden="true"><use href="#i-chart"/></svg>
+        <h2>No playtime yet</h2>
+        <p>Play any game for a minute and your stats start here.</p>
+        <a class="lb-btn solid" href="/">Browse games</a>
+      </div>
+      <div class="lb-tip" id="stTip" role="tooltip" hidden></div>
+      <script>
+      // Before first paint: the full page or the empty state, so neither appears late.
+      (function () {
+        var any = false;
+        try { var p = JSON.parse(localStorage.getItem('ubg_pt') || '{}'); any = !!p && typeof p === 'object' && Object.keys(p).length > 0; } catch (e) {}
+        document.getElementById(any ? 'stFull' : 'stEmpty').hidden = false;
+      })();
+      </script>
+<!-- UBG-SHELL:foot --><footer class="lb-foot" data-shell="foot">
+  <span>&copy; 2026 UBGHyper</span>
+  <span class="lb-foot-links"><a href="/">Games</a><a href="/favorites.html">Favorites</a><a href="/stats.html">Stats</a><a href="/saves.html">Saves</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a><a href="https://github.com/UBGHyper" target="_blank" rel="noopener">GitHub</a><a href="/all-games.html">All games A–Z</a></span>
+  <div class="lb-foot-seo"><a href="/unblocked-games-66.html">UG 66</a><a href="/unblocked-games-67.html">UG 67</a><a href="/unblocked-games-76.html">UG 76</a><a href="/unblocked-games-77.html">UG 77</a><a href="/unblocked-games-6x.html">UG 6X</a><a href="/unblocked-games-wtf.html">UG WTF</a><a href="/unblocked-games-premium.html">UG Premium</a><a href="/unblocked-games-chromebook.html">Chromebook Games</a><a href="/github-unblocked-games.html">GitHub Unblocked</a><a href="/game-websites.html">Game Websites</a><a href="/cool-ubg-games.html">Cool UBG</a><a href="/free-online-games.html">Free Online Games</a></div>
+</footer><!-- /UBG-SHELL:foot -->
 </main>
-
-<footer>
-  <div class="footer-inner">
-    <p class="footer-copy">&copy; 2026 UBGHyper</p>
-    <div class="footer-links">
-      <a href="/">Games</a>
-      <a href="favorites.html">Favorites</a>
-      <a href="stats.html">Stats</a>
-      <a href="saves.html">Saves</a>
-      <a href="about.html">About</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="contact.html">Contact</a>
-      <a href="https://github.com/UBGHyper" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
-</footer>
-
-<script src="assets/js/icons.js"></script>
-<script src="assets/js/camo.js"></script>
-<script>
-// ── Theme ─────────────────────────────────────────────────
-const html = document.documentElement;
-const themeBtn = document.getElementById('themeToggle');
-const SUN  = '<svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg>';
-const MOON = '<svg class="icon" aria-hidden="true"><use href="#icon-moon"/></svg>';
-const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-html.setAttribute('data-theme', savedTheme);
-themeBtn.innerHTML = savedTheme === 'dark' ? SUN : MOON;
-themeBtn.addEventListener('click', () => {
-  const t = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  html.setAttribute('data-theme', t);
-  localStorage.setItem('theme', t);
-  themeBtn.innerHTML = t === 'dark' ? SUN : MOON;
-  if (lastActData)  drawActivity(lastActData.labels, lastActData.values);
-  if (lastCatData)  drawCategory(lastCatData.labels, lastCatData.values);
-});
-
-initCamo('Your Stats - UBGHyper');
-
-// ── Helpers ────────────────────────────────────────────────
-// Shard-aware game asset URLs — keep in sync with assets/js/utils.js.
-const SHARD_ORIGIN  = 'https://ubghyper.github.io';
-const SHARD_DEFAULT = 'GameList.github.io';
-const IMG_BASE = `${SHARD_ORIGIN}/${SHARD_DEFAULT}`;
-const gameBase   = g => { const s = (g && g.shard) || SHARD_DEFAULT; return s.includes('://') ? s.replace(/\/$/, '') : `${SHARD_ORIGIN}/${s}`; };
-const gameFolder = g => `${gameBase(g)}/${g.url}/`;
-// The small same-site copy from scripts/gen-thumbs.js. This page doesn't load utils.js, so it has no
-// SMALL_THUMBS hashes; if a game has no small copy the <img> falls back to the shard original.
-const gameThumb  = g => (g && g.image ? `/assets/thumbs/${encodeURIComponent(g.url)}.webp` : '');
-const gameThumbFull = g => (g && g.image ? `${gameFolder(g)}${g.image}` : '');
-
-function fmtTime(s) {
-  const m = Math.round(s / 60);
-  if (m < 60) return m + 'm';
-  const h = Math.floor(m / 60), rm = m % 60;
-  return rm ? `${h}h ${rm}m` : `${h}h`;
-}
-
-function countUp(el, target, duration) {
-  duration = duration || 700;
-  if (!target) { el.textContent = target === 0 ? '0' : '—'; return; }
-  const start = performance.now();
-  const step = t => {
-    const p = Math.min((t - start) / duration, 1);
-    const e = 1 - Math.pow(1 - p, 3);
-    el.textContent = Math.round(e * target);
-    if (p < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
-
-function getDailyTotals(ptRaw) {
-  const daily = {};
-  for (const days of Object.values(ptRaw)) {
-    for (const [date, secs] of Object.entries(days)) {
-      daily[date] = (daily[date] || 0) + secs;
-    }
-  }
-  return daily;
-}
-
-function calcStreak(daily) {
-  const today = new Date(); today.setHours(0,0,0,0);
-  const todayKey = today.toISOString().slice(0, 10);
-  const startOff = (daily[todayKey] || 0) > 0 ? 0 : 1;
-  let streak = 0;
-  for (let i = startOff; i < 365; i++) {
-    const d = new Date(+today - i * 864e5).toISOString().slice(0, 10);
-    if ((daily[d] || 0) > 0) streak++;
-    else break;
-  }
-  return streak;
-}
-
-function buildHeatmap(daily) {
-  const today = new Date(); today.setHours(0,0,0,0);
-  const N = 84;
-  const vals = [], keys = [];
-  for (let i = N - 1; i >= 0; i--) {
-    const key = new Date(+today - i * 864e5).toISOString().slice(0, 10);
-    keys.push(key);
-    vals.push(daily[key] || 0);
-  }
-  const max = Math.max(...vals, 1);
-  const grid = document.getElementById('heatmapGrid');
-  grid.innerHTML = '';
-  vals.forEach((secs, idx) => {
-    const cell = document.createElement('div');
-    const col = Math.floor(idx / 7);
-    cell.className = 'hm-cell hm-anim';
-    cell.style.animationDelay = `${col * 18}ms`;
-    if (secs > 0) {
-      const r = secs / max;
-      cell.dataset.level = r > 0.8 ? 5 : r > 0.55 ? 4 : r > 0.3 ? 3 : r > 0.08 ? 2 : 1;
-    }
-    cell.title = `${keys[idx]}: ${fmtTime(secs)}`;
-    grid.appendChild(cell);
-  });
-}
-
-// ── Charts ─────────────────────────────────────────────────
-let actChart = null, catChart = null;
-let lastActData = null, lastCatData = null;
-const PALETTE = ['#f07220','#e85252','#7c6bff','#3bbdb4','#f5c842','#4ac98f','#e87bba','#6699ff'];
-
-function chartColors() {
-  const dark = html.getAttribute('data-theme') === 'dark';
-  return {
-    grid: dark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.06)',
-    tick: dark ? '#666' : '#999',
-    border: dark ? '#1c1c1c' : '#ffffff',
-  };
-}
-
-function drawActivity(labels, values) {
-  lastActData = { labels, values };
-  const c = chartColors();
-  if (actChart) actChart.destroy();
-  actChart = new Chart(document.getElementById('activityChart'), {
-    type: 'bar',
-    data: {
-      labels,
-      datasets: [{
-        data: values,
-        backgroundColor: values.map((_, i) => i === values.length - 1 ? '#f07220' : 'rgba(240,114,32,0.38)'),
-        borderRadius: 4,
-        borderSkipped: false,
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { display: false },
-        tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.y} min` } }
-      },
-      scales: {
-        x: { grid: { color: c.grid }, ticks: { color: c.tick, font: { size: 10 }, maxRotation: 0 } },
-        y: { beginAtZero: true, grid: { color: c.grid }, ticks: { color: c.tick, font: { size: 10 }, callback: v => v + 'm' } }
-      }
-    }
-  });
-}
-
-function drawCategory(labels, values) {
-  lastCatData = { labels, values };
-  const c = chartColors();
-  if (catChart) catChart.destroy();
-  catChart = new Chart(document.getElementById('categoryChart'), {
-    type: 'doughnut',
-    data: {
-      labels,
-      datasets: [{
-        data: values,
-        backgroundColor: PALETTE.slice(0, labels.length),
-        borderWidth: 2,
-        borderColor: c.border,
-        hoverOffset: 6,
-      }]
-    },
-    options: {
-      responsive: true,
-      cutout: '68%',
-      plugins: {
-        legend: { display: false },
-        tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed}%` } }
-      }
-    }
-  });
-  document.getElementById('donutLegend').innerHTML = labels.map((l, i) =>
-    `<div class="donut-leg-item">
-      <div class="donut-leg-dot" style="background:${PALETTE[i]}"></div>
-      <span class="donut-leg-name">${l}</span>
-      <span class="donut-leg-pct">${values[i]}%</span>
-    </div>`
-  ).join('');
-}
-
-// ── Init ───────────────────────────────────────────────────
-async function init() {
-  const ptRaw = JSON.parse(localStorage.getItem('ubg_pt') || '{}');
-  const favs  = JSON.parse(localStorage.getItem('ubg_fav') || localStorage.getItem('favorites') || '[]');
-
-  // Aggregate
-  const totals = {};
-  const daily  = getDailyTotals(ptRaw);
-  let grandTotal = 0;
-  for (const [url, days] of Object.entries(ptRaw)) {
-    const sum = Object.values(days).reduce((a, b) => a + b, 0);
-    if (sum > 0) { totals[url] = sum; grandTotal += sum; }
-  }
-  const gamesPlayed = Object.keys(totals).length;
-  const streak = calcStreak(daily);
-
-  // KPI values
-  countUp(document.getElementById('kpiGames'), gamesPlayed);
-  document.getElementById('kpiTime').textContent = grandTotal > 0 ? fmtTime(grandTotal) : '0m';
-  countUp(document.getElementById('kpiFavs'), favs.length);
-  document.getElementById('kpiStreak').textContent = streak > 0 ? streak + 'd' : '—';
-
-  if (gamesPlayed === 0) {
-    document.getElementById('statsList').innerHTML = `
-      <div class="stats-empty">
-        <p>No playtime recorded yet.</p>
-        <a href="/" class="btn">
-          <svg class="icon" aria-hidden="true"><use href="#icon-gamepad"/></svg> Play some games
-        </a>
-      </div>`;
-    return;
-  }
-
-  // Show panels
-  const chartsRow = document.getElementById('chartsRow');
-  chartsRow.style.display = '';
-  chartsRow.classList.add('panel-in');
-  const heatmapPanel = document.getElementById('heatmapPanel');
-  heatmapPanel.style.display = '';
-  heatmapPanel.classList.add('panel-in');
-  buildHeatmap(daily);
-
-  // Game metadata
-  let gameMap = {};
-  try {
-    const res = await fetch('assets/games.json');
-    const all = (await res.json()).filter(g => g && g.name && g.url);
-    all.forEach(g => { gameMap[g.url] = g; });
-  } catch {}
-
-  // Activity chart data (last 14 days)
-  const actLabels = [], actValues = [];
-  for (let i = 13; i >= 0; i--) {
-    const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10);
-    actLabels.push(d.slice(5));
-    actValues.push(Math.round((daily[d] || 0) / 60 * 10) / 10);
-  }
-
-  // Wait for Chart.js (deferred CDN — fetch gives it time, but guarantee it)
-  await new Promise(resolve => {
-    if (typeof Chart !== 'undefined') return resolve();
-    const t = setInterval(() => { if (typeof Chart !== 'undefined') { clearInterval(t); resolve(); } }, 50);
-    setTimeout(resolve, 4000); // fallback
-  });
-
-  drawActivity(actLabels, actValues);
-
-  // Category chart data
-  const tagMap = {};
-  for (const [url, secs] of Object.entries(totals)) {
-    const tag = gameMap[url]?.tags?.[0] || 'other';
-    tagMap[tag] = (tagMap[tag] || 0) + secs;
-  }
-  const sortedCats = Object.entries(tagMap).sort((a, b) => b[1] - a[1]);
-  let catLabels, catVals;
-  if (sortedCats.length > 6) {
-    const top = sortedCats.slice(0, 5);
-    const otherSecs = sortedCats.slice(5).reduce((a, [, s]) => a + s, 0);
-    catLabels = [...top.map(([t]) => t), 'other'];
-    catVals   = [...top.map(([, s]) => Math.round(s / grandTotal * 100)), Math.round(otherSecs / grandTotal * 100)];
-  } else {
-    catLabels = sortedCats.map(([t]) => t);
-    catVals   = sortedCats.map(([, s]) => Math.round(s / grandTotal * 100));
-  }
-  // Fix rounding drift
-  const catSum = catVals.reduce((a, b) => a + b, 0);
-  if (catSum !== 100 && catVals.length > 0) catVals[0] += 100 - catSum;
-
-  if (catLabels.length >= 2) drawCategory(catLabels, catVals);
-
-  // Top games list
-  const escStats = v => String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  const sorted  = Object.entries(totals).sort((a, b) => b[1] - a[1]);
-  const maxSecs = sorted[0][1];
-  document.getElementById('statsList').innerHTML = `<div class="stats-list">${
-    sorted.map(([url, secs], i) => {
-      const g    = gameMap[url];
-      // Only games on the site are listed. A playtime key is browser data anyone can plant (a "save" file
-      // imported on the Saves page, or any game on this origin), so it must never reach innerHTML raw.
-      if (!g) return '';
-      const name = escStats(g.name);
-      const img  = g ? `${gameThumb(g)}` : '';
-      const barPct  = Math.round(secs / maxSecs * 100);
-      const timePct = Math.round(secs / grandTotal * 100);
-      const rankCls = i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '';
-      return `<a href="play.html?game=${encodeURIComponent(url)}" class="stats-row">
-        <span class="stats-rank ${rankCls}">${i + 1}</span>
-        <img class="stats-thumb" src="${img}" data-full="${gameThumbFull(g)}" alt="${name}" loading="lazy" width="40" height="40" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}else this.style.display='none'">
-        <div class="stats-info"><p class="stats-game-name">${name}</p></div>
-        <div class="stats-bar-wrap"><div class="stats-bar-fill" data-w="${barPct}"></div></div>
-        <span class="stats-pct">${timePct}%</span>
-        <span class="stats-time">${fmtTime(secs)}</span>
-      </a>`;
-    }).join('')
-  }</div>`;
-
-  // Animate bars in after paint
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    document.querySelectorAll('.stats-bar-fill').forEach(el => {
-      el.style.width = el.dataset.w + '%';
-    });
-  }));
-}
-
-init();
-</script>
-
+</div>
+</div>
+<script src="/assets/js/search-core.js" defer></script>
+<script src="/assets/js/cards.js" defer></script>
+<script src="/assets/js/utils.js" defer></script>
+<script src="/assets/js/shell.js" defer></script>
+<script src="/assets/js/stats-core.js" defer></script>
+<script src="/assets/js/stats.js" defer></script>
 </body>
 </html>
