@@ -133,6 +133,12 @@ const BENIGN = [
   // depending on someone else's host. Its copies ship Poki, Y8 and Google IMA
   // ad SDKs; recover-game.js strips all three on the way in.
   'classroom8.github.io',
+
+  // Named in text only, never requested (2026-12-16, Library redesign): the SIL Open Font License site in
+  // assets/fonts/OFL-Geist.txt, and example.com, the reserved test domain scripts/lib/cdp.test.js uses to prove
+  // an outside request is blocked.
+  'openfontlicense.org',
+  'example.com',
 ];
 
 const ALL_PROHIBITED = Object.values(PROHIBITED).flat();
