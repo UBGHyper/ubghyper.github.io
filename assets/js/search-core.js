@@ -60,5 +60,39 @@
     return bestD <= reach ? best : null;
   }
 
-  return { norm, levenshtein, suggest, didYouMean };
+  // The 404 page's guess at a dead or renamed game URL (the May 2026 slug change 404'd ~200 indexed game URLs).
+  // Same rule the live 404 page used: share of the typed words found in a game's name or slug, filler words dropped.
+  const slugNorm = s => {
+    let t = String(s || '');
+    try { t = decodeURIComponent(t); } catch (e) { /* a malformed escape: use the raw text */ }
+    return t.toLowerCase()
+      .replace(/\.html?$/, '')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .replace(/\b(unblocked|game|games|play|online|free|the|new)\b/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  };
+  const slugTokens = s => slugNorm(s).split(' ').filter(t => t.length > 1 || /[0-9]/.test(t)); // keep digits for sequels
+
+  /** { game, score, cleaned } for the last part of a URL path; score is 0..1 and the caller decides how sure is sure. */
+  function guessFromPath(path, games) {
+    const seg = String(path || '').split('/').filter(Boolean).pop() || '';
+    const attempt = slugTokens(seg);
+    const cleaned = slugNorm(seg);
+    if (!attempt.length) return { game: null, score: 0, cleaned };
+    let best = null;
+    let bestScore = 0;
+    let bestSize = Infinity;
+    for (const g of games) {
+      const gt = new Set([...slugTokens(g.url), ...slugTokens(g.name)]);
+      if (!gt.size) continue;
+      let shared = 0;
+      for (const t of attempt) if (gt.has(t)) shared++;
+      const score = shared / attempt.length;
+      // higher score wins; on a tie the most exact match (fewest extra words)
+      if (score > bestScore || (score === bestScore && gt.size < bestSize)) { bestScore = score; bestSize = gt.size; best = g; }
+    }
+    return { game: bestScore > 0 ? best : null, score: bestScore, cleaned };
+  }
+
+  return { norm, levenshtein, suggest, didYouMean, guessFromPath };
 });

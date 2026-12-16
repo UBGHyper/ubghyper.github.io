@@ -108,6 +108,7 @@ async function launchChrome() {
     const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
     const s = (method, params) => send(method, params, sessionId);
     const events = [];
+    const allowed = new Set(); // same-origin paths whose error status a check expects
     const blocked = [];
     const waiters = [];
 
@@ -172,6 +173,8 @@ async function launchChrome() {
         for (const type of ['mousePressed', 'mouseReleased']) await s('Input.dispatchMouseEvent', { type, x: box.x, y: box.y, button: 'left', clickCount: 1 });
         await sleep(60);
       },
+      /** Expect an error status for this path (a check that opens a missing page on purpose). */
+      allow(p) { allowed.add(p); },
       /** Exceptions, console.error calls, JS/security log errors, and same-origin responses >= 400. */
       errors() {
         const out = [];
@@ -179,7 +182,7 @@ async function launchChrome() {
           if (method === 'Runtime.exceptionThrown') out.push('EXC ' + (params.exceptionDetails.exception?.description || params.exceptionDetails.text).split('\n')[0]);
           else if (method === 'Runtime.consoleAPICalled' && params.type === 'error') out.push('CONSOLE ' + params.args.map(a => a.value ?? a.description ?? '').join(' ').slice(0, 160));
           else if (method === 'Log.entryAdded' && params.entry.level === 'error' && params.entry.source !== 'network') out.push('LOG ' + params.entry.text.slice(0, 160));
-          else if (method === 'Network.responseReceived' && params.response.status >= 400 && params.response.url.startsWith(origin)) out.push(`HTTP ${params.response.status} ${params.response.url.slice(origin.length)}`);
+          else if (method === 'Network.responseReceived' && params.response.status >= 400 && params.response.url.startsWith(origin) && !allowed.has(params.response.url.slice(origin.length))) out.push(`HTTP ${params.response.status} ${params.response.url.slice(origin.length)}`);
         }
         return [...new Set(out)];
       },

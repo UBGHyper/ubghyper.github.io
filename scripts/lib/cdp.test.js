@@ -66,3 +66,14 @@ test('blockPaths fails same-origin requests under a path', async () => {
   assert.equal(r, 'blocked');
   await page.close();
 });
+
+test('an error status a check expects can be allowed; others are still reported', async () => {
+  const page = await browser.openPage({ width: 800, height: 600, origin: server.origin });
+  page.allow('/no-such-page.html');
+  await page.goto('/no-such-page.html');
+  await page.evaluate("fetch('/also-missing.json').then(() => 1, () => 0)");
+  const errs = page.errors();
+  assert.ok(!errs.includes('HTTP 404 /no-such-page.html'), errs.join(', '));
+  assert.ok(errs.includes('HTTP 404 /also-missing.json'), errs.join(', '));
+  await page.close();
+});

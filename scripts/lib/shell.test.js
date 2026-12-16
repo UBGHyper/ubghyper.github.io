@@ -87,7 +87,7 @@ test('no script needed: the sidebar and top bar are plain HTML', () => {
 
 test('every part is marked as shell, so SEO checks skip it', () => {
   const s = shell();
-  for (const k of ['skip', 'side', 'top', 'notice']) assert.match(s[k], /^<[a-z]+\b[^>]*data-shell="/, k);
+  for (const k of ['skip', 'side', 'top', 'notice', 'foot']) assert.match(s[k], /^<[a-z]+\b[^>]*data-shell="/, k);
   assert.match(s.skip, /href="#main"[^>]*>Skip to content</);
   assert.match(s.notice, /id="isoAlert"/);
 });
@@ -111,13 +111,13 @@ test('boot sets theme, focus mode and the closed announcement before first paint
 
 test('apply fills every marker pair, and applying twice gives the same bytes', () => {
   const page = `<html><head><title>x</title>${MARKERS.boot[0]}${MARKERS.boot[1]}</head><body>` +
-    ['skip', 'side', 'top', 'notice'].map(k => `${MARKERS[k][0]}old ${k}${MARKERS[k][1]}`).join('\n') + '<main id="main">hi</main></body></html>';
+    ['skip', 'side', 'top', 'notice'].map(k => `${MARKERS[k][0]}old ${k}${MARKERS[k][1]}`).join('\n') + `<main id="main">hi${MARKERS.foot[0]}old foot${MARKERS.foot[1]}</main></body></html>`;
   const parts = shell({ current: 'about' });
   const once = applyShell(page, parts);
   assert.equal(applyShell(once, parts), once);
   for (const k of Object.keys(MARKERS)) assert.ok(once.includes(MARKERS[k][0] + parts[k] + MARKERS[k][1]), k);
-  assert.doesNotMatch(once, /old (skip|side|top|notice)/);
-  assert.match(once, /<main id="main">hi<\/main>/);
+  assert.doesNotMatch(once, /old (skip|side|top|notice|foot)/);
+  assert.match(once, /<main id="main">hi<!--/);
 });
 
 test('apply refuses a page with a missing or doubled marker', () => {
@@ -139,4 +139,15 @@ test('isRecentlyFixed: within 30 days, never for buggy or broken', () => {
   assert.equal(isRecentlyFixed({ fixed: 'not a date' }, NOW), false);
   assert.equal(isRecentlyFixed({}, NOW), false);
   assert.equal(isRecentlyFixed(null, NOW), false);
+});
+
+test('footer: the same links on every page, absolute, with the landing pages', () => {
+  const { foot } = shell();
+  assert.match(foot, /^<footer class="lb-foot" data-shell="foot">/);
+  const hrefs = links(foot).map(l => l.href);
+  assert.deepEqual(hrefs.slice(0, 9), ['/', '/favorites.html', '/stats.html', '/saves.html', '/about.html', '/privacy.html', '/contact.html', 'https://github.com/UBGHyper', '/all-games.html']);
+  assert.deepEqual(hrefs.slice(9), ['66', '67', '76', '77', '6x', 'wtf', 'premium', 'chromebook'].map(x => '/unblocked-games-' + x + '.html')
+    .concat(['/github-unblocked-games.html', '/game-websites.html', '/cool-ubg-games.html', '/free-online-games.html']));
+  assert.match(foot, /&copy; 2026 UBGHyper/);
+  assert.match(links(foot).find(l => l.href.startsWith('https://github.com')).attrs, /target="_blank" rel="noopener"/);
 });

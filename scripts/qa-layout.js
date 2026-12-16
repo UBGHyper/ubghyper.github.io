@@ -81,6 +81,38 @@ const PAGES = {
 // Page-specific checks, added by the tasks that build each page: { path, when: 'seeded' | 'each', run(page) -> string[] }
 const CHECKS = [];
 
+// Task 7: About, Contact, Privacy and 404.
+const tocCheck = (path, target) => ({ path, when: 'seeded', run: async page => {
+  const bad = [];
+  const n = await page.evaluate("document.querySelectorAll('.ab-toc a[href^=\"#\"]').length");
+  if (n < 3) bad.push(`"On this page" has ${n} links`);
+  await page.evaluate(`location.hash = '${target}'`);
+  await sleep(400);
+  const cur = await page.evaluate("(document.querySelector('.ab-toc a[aria-current]') || {}).hash || null");
+  if (cur !== target) bad.push(`"On this page" marks ${cur} after a jump to ${target}`);
+  return bad;
+} });
+CHECKS.push(tocCheck('/about.html', '#changelog'), tocCheck('/privacy.html', '#contact'), tocCheck('/contact.html', '#request-a-game'));
+CHECKS.push({ path: '/404.html', when: 'seeded', run: async page => {
+  // A dead game URL deep in /games/: the server answers with 404.html, which must still load its own files
+  // (the live page used relative paths and was unstyled there), guess the game and fill the search box.
+  page.allow('/games/drive-mad-unblocked.html');
+  await page.goto('/games/drive-mad-unblocked.html');
+  await sleep(2500);
+  const r = await page.evaluate(`({
+    side: getComputedStyle(document.querySelector('.lb-side') || document.body).display,
+    guess: (document.querySelector('.nf-guess:not([hidden])') || { getAttribute: () => null }).getAttribute('href'),
+    q: (document.getElementById('q') || {}).value,
+    cards: document.querySelectorAll('#nfSuggest .lb-card').length,
+  })`);
+  const bad = [];
+  if (r.side === 'block' || r.side === 'inline') bad.push('unstyled at /games/… (library.css not loaded)');
+  if (r.guess !== '/games/Drive-Mad.html') bad.push(`did-you-mean points at ${r.guess} (want /games/Drive-Mad.html)`);
+  if (r.q !== 'drive mad') bad.push(`search box holds "${r.q}" (want "drive mad")`);
+  if (r.cards !== 6) bad.push(`${r.cards} popular cards (want 6)`);
+  return bad;
+} });
+
 const PROBE = `(() => {
   const out = {};
   const W = innerWidth;

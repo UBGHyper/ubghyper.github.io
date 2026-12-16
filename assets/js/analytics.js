@@ -358,6 +358,8 @@
 
   function positionOf(a) {
     var parent = a.parentElement;
+    // A Library card wraps its link (<div class="lb-card"><a>…</a><button>), so count the cards in the grid.
+    if (parent && parent.classList && parent.classList.contains('lb-card')) parent = parent.parentElement;
     if (!parent) return 0;
     var sibs = parent.querySelectorAll('a[href*="/games/"], a[href*="play.html?game="]');
     for (var i = 0; i < sibs.length; i++) if (sibs[i] === a) return i + 1;

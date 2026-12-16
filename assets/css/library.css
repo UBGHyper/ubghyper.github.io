@@ -204,6 +204,7 @@ button { font: inherit; color: inherit; }
 .lb-prose h3 { margin: 24px 0 6px; font-size: 16px; font-weight: 600; }
 .lb-prose a { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 25%, transparent); text-underline-offset: 3px; }
 .lb-prose a:hover { text-decoration-color: var(--accent); }
+.lb-prose a.lb-btn { text-decoration: none; }  /* "Request a game" on About */
 .lb-prose hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
 
 .lb-foot { margin-top: 64px; padding: 22px 0 90px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13.5px; color: var(--ink-3); }

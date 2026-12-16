@@ -41,3 +41,21 @@ test('did you mean: the closest name within reach', () => {
   assert.equal(didYouMean('zzzzzz', GAMES), null);
   assert.equal(didYouMean('', GAMES), null);
 });
+
+// The 404 page's guess at a dead game URL (moved here from 404.html's inline script, same rule).
+test('guessFromPath: a dead game URL finds the game, ignoring filler words', () => {
+  const { guessFromPath } = require('../../assets/js/search-core');
+  const games = [{ name: 'Drive Mad', url: 'Drive-Mad' }, { name: 'Retro Bowl', url: 'Retro-Bowl' },
+    { name: 'Retro Bowl College', url: 'Retro-Bowl-College' }, { name: 'Slope', url: 'Slope' }, { name: 'Slope 2', url: 'Slope-2' }];
+  const r = guessFromPath('/games/drive-mad-unblocked.html', games);
+  assert.equal(r.game.url, 'Drive-Mad');
+  assert.equal(r.score, 1);
+  assert.equal(r.cleaned, 'drive mad');
+  assert.equal(guessFromPath('/games/retro-bowl.html', games).game.url, 'Retro-Bowl', 'the tighter match wins a tie');
+  assert.equal(guessFromPath('/slope-2-game', games).game.url, 'Slope-2', 'digits are kept for sequels');
+  const weak = guessFromPath('/games/retro-soccer-cup.html', games);
+  assert.ok(weak.score > 0 && weak.score < 0.5, 'one word in three is weak');
+  assert.equal(guessFromPath('/games/zzz.html', games).score, 0);
+  assert.equal(guessFromPath('/', games).game, null);
+  assert.equal(guessFromPath('/games/%E0%A4%A.html', games).game, null, 'a malformed escape does not throw');
+});

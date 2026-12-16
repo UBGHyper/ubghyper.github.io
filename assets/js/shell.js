@@ -123,10 +123,74 @@
     window.addEventListener('appinstalled', () => { deferred = null; btn.hidden = true; });
   }
 
+  // ── Hearts ─────────────────────────────────────────────────
+  // The one owner of every [data-fav] button (cards, rows, the player). A page that reacts to a change, like the
+  // favourites page's Undo, listens for 'ubg:fav' on document instead of binding its own click handler.
+  function readFavs() {
+    try {
+      const l = JSON.parse(localStorage.getItem('ubg_fav') || localStorage.getItem('favorites') || '[]');
+      return Array.isArray(l) ? l : [];
+    } catch (e) { return []; }
+  }
+  // Generated pages can't know what a visitor saved: mark their hearts from storage.
+  function syncHearts(root) {
+    const saved = new Set(readFavs());
+    (root || document).querySelectorAll('[data-fav]').forEach(b => b.setAttribute('aria-pressed', String(saved.has(b.dataset.fav))));
+  }
+  function toggleFav(url, surface) {
+    const list = readFavs();
+    const i = list.indexOf(url);
+    const on = i < 0;
+    if (on) list.push(url); else list.splice(i, 1);
+    try { localStorage.setItem('ubg_fav', JSON.stringify(list)); } catch (e) { /* storage full or blocked */ }
+    // utils.js keeps its own copy for the pages that still read it
+    if (typeof favSet !== 'undefined' && favSet instanceof Set) { if (on) favSet.add(url); else favSet.delete(url); }
+    document.querySelectorAll('[data-fav]').forEach(b => { if (b.dataset.fav === url) b.setAttribute('aria-pressed', String(on)); });
+    favCount();
+    if (window.ubgTrack) window.ubgTrack(on ? 'favorite_add' : 'favorite_remove', { game_id: url, surface });
+    document.dispatchEvent(new CustomEvent('ubg:fav', { detail: { url, on } }));
+    return on;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-fav]');
+    if (!b || !b.dataset.fav) return;
+    e.preventDefault();
+    const where = b.closest('[data-fav-surface]');
+    toggleFav(b.dataset.fav, where ? where.dataset.favSurface : 'grid');
+  });
+
+  // ── "On this page" (About, Contact, Privacy) ───────────────
+  // Marks the last section whose top has passed just under the top bar. A section reached through a link stays
+  // marked while it is on screen: on a short page the last sections can never scroll up to the top bar.
+  function bindToc() {
+    const links = [...document.querySelectorAll('.ab-toc a[href^="#"]')];
+    const secs = links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+    if (!secs.length) return;
+    let pinned = null;
+    const onScreen = el => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; };
+    const spy = () => {
+      if (pinned && !onScreen(pinned)) pinned = null;
+      let cur = secs[0];
+      for (const s of secs) if (s.getBoundingClientRect().top <= 120) cur = s;
+      if (pinned) cur = pinned;
+      links.forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + cur.id));
+    };
+    const pin = () => {
+      const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      pinned = secs.includes(t) ? t : null;
+      spy();
+    };
+    addEventListener('scroll', spy, { passive: true });
+    addEventListener('hashchange', pin);
+    pin();
+  }
+
   favCount();
-  window.addEventListener('storage', e => { if (e.key === 'ubg_fav' || e.key === 'favorites') favCount(); });
+  syncHearts();
+  bindToc();
+  window.addEventListener('storage', e => { if (e.key === 'ubg_fav' || e.key === 'favorites') { favCount(); syncHearts(); } });
   mountSearch();
   bindSlash();
   bindInstall();
-  window.UBGShell = { favCount };
+  window.UBGShell = { favCount, syncHearts, toggleFav, readFavs };
 })();

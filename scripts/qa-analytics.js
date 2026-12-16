@@ -376,6 +376,18 @@ section('Card click + navigation handoff');
   check('category links are not counted as game cards', t.find('game_card_click').length === 0, t.names());
 }
 
+{
+  // Library cards wrap the link beside the heart: <div class="lb-card"><a>…</a><button>…</div>, so the link's own
+  // parent holds one link. The position must count the cards in the grid, not the links in one card.
+  const t = boot({ pathname: '/' });
+  const a = makeAnchor('/games/Slope.html', { closest: ['#gamesGrid'] });
+  const grid = { querySelectorAll: () => [makeAnchor('/games/A.html'), makeAnchor('/games/B.html'), a] };
+  a.parentElement = { classList: { contains: c => c === 'lb-card' }, querySelectorAll: () => [a], parentElement: grid };
+  t.fire('click', { target: { closest: sel => (sel.includes('/games/') ? a : null) } });
+  const cc = t.find('game_card_click');
+  check('Library card: position counts cards in the grid', cc.length === 1 && cc[0].params.position === 3, cc[0] && cc[0].params);
+}
+
 // ═══ 12. Redirect-stub hop ═════════════════════════════════════════════
 section('Legacy redirect measurement');
 {

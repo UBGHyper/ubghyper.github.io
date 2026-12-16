@@ -9,6 +9,7 @@ const path = require('path');
 const { startServer } = require('./static-server');
 const { launchChrome } = require('./cdp');
 const { renderShell } = require('./shell');
+const { cardHtml } = require('../../assets/js/cards');
 const { drawerCheck } = require('../qa-layout');
 
 const SITE = path.resolve(__dirname, '..', '..');
@@ -23,12 +24,14 @@ fs.writeFileSync(path.join(root, 'index.html'), `<!DOCTYPE html><html lang="en">
 ${s.boot}
 <script src="/assets/js/camo.js"></script>
 <script src="/assets/js/search-core.js" defer></script>
+<script src="/assets/js/cards.js" defer></script>
 <script src="/assets/js/utils.js" defer></script>
 <script src="/assets/js/shell.js" defer></script>
 </head><body>
 ${s.skip}
 <div class="lb">${s.side}<div class="lb-main">${s.top}${s.notice}
-<main class="lb-content" id="main" tabindex="-1"><h1>Fixture</h1><p>Text.</p></main></div></div>
+<main class="lb-content" id="main" tabindex="-1"><h1>Fixture</h1><p>Text.</p>
+<div class="lb-grid" id="gamesGrid">${['Slope', 'Drive-Mad'].map(u => cardHtml({ name: u, url: u, tags: ['action'] }, { thumb: '' })).join('')}</div></main></div></div>
 </body></html>`);
 
 let server;
@@ -170,5 +173,22 @@ test('install appears only when the browser offers it', async () => {
   assert.equal(await page.evaluate("document.getElementById('installBtn').hidden"), true);
   await page.evaluate("(() => { const e = new Event('beforeinstallprompt'); e.prompt = () => {}; e.userChoice = Promise.resolve({}); window.dispatchEvent(e); })()");
   assert.equal(await page.evaluate("document.getElementById('installBtn').hidden"), false);
+  await page.close();
+});
+
+test('hearts: one owner; a click saves the favourite and the count, saved games show pressed on load', async () => {
+  const page = await open({ seed: { ubg_fav: '["Drive-Mad"]' } });
+  const st = () => page.evaluate(`({
+    slope: document.querySelector('[data-fav="Slope"]').getAttribute('aria-pressed'),
+    drive: document.querySelector('[data-fav="Drive-Mad"]').getAttribute('aria-pressed'),
+    saved: JSON.parse(localStorage.getItem('ubg_fav') || '[]').sort(),
+    count: document.querySelector('[data-fav-count]').textContent,
+    path: location.pathname,
+  })`);
+  assert.deepEqual(await st(), { slope: 'false', drive: 'true', saved: ['Drive-Mad'], count: '1', path: '/' });
+  await page.tap('[data-fav="Slope"]');
+  assert.deepEqual(await st(), { slope: 'true', drive: 'true', saved: ['Drive-Mad', 'Slope'], count: '2', path: '/' });
+  await page.tap('[data-fav="Slope"]');
+  assert.deepEqual(await st(), { slope: 'false', drive: 'true', saved: ['Drive-Mad'], count: '1', path: '/' });
   await page.close();
 });

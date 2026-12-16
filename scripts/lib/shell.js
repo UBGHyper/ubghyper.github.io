@@ -29,7 +29,7 @@ const NAV = [
   ['about', '/about.html', 'info', 'About'],
 ];
 
-const MARKERS = Object.fromEntries(['boot', 'skip', 'side', 'top', 'notice'].map(k => [k, [`<!-- UBG-SHELL:${k} -->`, `<!-- /UBG-SHELL:${k} -->`]]));
+const MARKERS = Object.fromEntries(['boot', 'skip', 'side', 'top', 'notice', 'foot'].map(k => [k, [`<!-- UBG-SHELL:${k} -->`, `<!-- /UBG-SHELL:${k} -->`]]));
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const I = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -43,6 +43,14 @@ const BOOT_JS = "(function(){var d=document.documentElement,t='light';try{if(loc
 // mirror itself, and pointing at the same game page there.
 const BACKUP = '<p class="ubg-backup lb-backup" hidden>Blocked at school? Try our backup site: <a href="https://ubghyper.onrender.com/">ubghyper.onrender.com</a></p>' +
   '<script>(function(){var e=document.currentScript.previousElementSibling;if(/(^|\\.)onrender\\.com$/.test(location.hostname))return;var a=e.querySelector("a");if(a&&/^\\/games\\//.test(location.pathname))a.href="https://ubghyper.onrender.com"+location.pathname;e.hidden=false})();</script>';
+
+const FOOT = [['/', 'Games'], ['/favorites.html', 'Favorites'], ['/stats.html', 'Stats'], ['/saves.html', 'Saves'], ['/about.html', 'About'],
+  ['/privacy.html', 'Privacy'], ['/contact.html', 'Contact'], ['https://github.com/UBGHyper', 'GitHub'], ['/all-games.html', 'All games A–Z']];
+// The homepage's second footer row, now on every page.
+const FOOT_SEO = [['unblocked-games-66', 'UG 66'], ['unblocked-games-67', 'UG 67'], ['unblocked-games-76', 'UG 76'], ['unblocked-games-77', 'UG 77'],
+  ['unblocked-games-6x', 'UG 6X'], ['unblocked-games-wtf', 'UG WTF'], ['unblocked-games-premium', 'UG Premium'],
+  ['unblocked-games-chromebook', 'Chromebook Games'], ['github-unblocked-games', 'GitHub Unblocked'], ['game-websites', 'Game Websites'],
+  ['cool-ubg-games', 'Cool UBG'], ['free-online-games', 'Free Online Games']].map(([p, l]) => ['/' + p + '.html', l]);
 
 function renderShell({ current = '', currentKind = 'page', games, now = new Date() }) {
   const n = listed(games).length;
@@ -102,7 +110,14 @@ function renderShell({ current = '', currentKind = 'page', games, now = new Date
     ? `<div class="lb-notice" id="isoAlert" data-shell="notice" role="region" aria-label="Announcement">${ISO_MARK}<p><b>isotunnel is out now.</b> A VPN for Windows and Mac that gets you online from networks that block VPNs. Test your network free before you buy. <a href="${ISO}" ${EXT}>Get isotunnel</a></p><button class="lb-ibtn" type="button" aria-label="Close announcement">${I('x')}</button></div>`
     : '<div data-shell="notice" hidden></div>';
 
-  return { boot, skip, side, top, notice };
+  // One footer on every page (the live pages had five different ones). Inside <main>, after the page's own content.
+  const foot = `<footer class="lb-foot" data-shell="foot">
+  <span>&copy; 2026 UBGHyper</span>
+  <span class="lb-foot-links">${FOOT.map(([href, label]) => `<a href="${href}"${/^https?:/.test(href) ? ' ' + EXT : ''}>${label}</a>`).join('')}</span>
+  <div class="lb-foot-seo">${FOOT_SEO.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</div>
+</footer>`;
+
+  return { boot, skip, side, top, notice, foot };
 }
 
 function applyShell(html, parts) {
