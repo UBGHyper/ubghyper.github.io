@@ -156,6 +156,35 @@ CHECKS.push({ path: '/404.html', when: 'seeded', run: async page => {
   return bad;
 } });
 
+// Task 9: category pages. Every listed game of the tag is a card; the rails show from 1600px (left) and 1100px
+// (right); the homepage unit sits in grid row 3 on lists over 12 games (desktop only), never on shorter ones.
+const listedOf = tag => JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'games.json'), 'utf8'))
+  .filter(g => g && g.name && g.url && g.status !== 'broken' && (g.tags || []).includes(tag)).length;
+const CAT_PROBE = `(() => {
+  const shown = s => { const e = document.querySelector(s); return !!e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0; };
+  const f = document.querySelector('#gamesGrid > .lb-infeed');
+  return { W: innerWidth, cards: document.querySelectorAll('#gamesGrid > .lb-card').length, left: shown('.ad-rail-left'), right: shown('.ad-rail-right'),
+    infeed: !!f, infeedShown: shown('#gamesGrid > .lb-infeed'), infeedRow: f ? getComputedStyle(f).gridRowStart : null };
+})()`;
+const catCheck = (tag, wantInfeed) => async page => {
+  const r = await page.evaluate(CAT_PROBE);
+  const bad = [];
+  const want = listedOf(tag);
+  if (r.cards !== want) bad.push(`${r.cards} cards (want ${want}, the listed ${tag} games)`);
+  if (r.left !== (r.W >= 1600)) bad.push(`left rail ${r.left ? 'shown' : 'hidden'} at ${r.W}px (shown from 1600px)`);
+  if (r.right !== (r.W >= 1100)) bad.push(`right rail ${r.right ? 'shown' : 'hidden'} at ${r.W}px (shown from 1100px)`);
+  if (r.infeed !== wantInfeed) bad.push(`in-grid ad row ${r.infeed ? 'present' : 'missing'} (want ${wantInfeed ? 'present' : 'none'})`);
+  if (r.infeed && r.infeedShown !== (r.W >= 760)) bad.push(`in-grid ad row ${r.infeedShown ? 'shown' : 'hidden'} at ${r.W}px (shown from 760px)`);
+  if (r.infeed && r.infeedRow !== '3') bad.push(`in-grid ad row in grid row ${r.infeedRow} (want 3)`);
+  return bad;
+};
+CHECKS.push({ path: '/games/cat-horror.html', when: 'each', run: catCheck('horror', true) });
+CHECKS.push({ path: '/games/cat-horror.html', when: 'seeded', run: async page => {
+  await page.goto('/games/cat-rpg.html');
+  await sleep(1500);
+  return (await catCheck('rpg', false)(page)).map(b => `rpg: ${b}`);
+} });
+
 const PROBE = `(() => {
   const out = {};
   const W = innerWidth;

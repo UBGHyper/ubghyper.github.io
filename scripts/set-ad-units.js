@@ -167,7 +167,8 @@ function render(placement, cfg) {
     placement === 'strip' && 'ad-strip',
     cfg.net !== 'mondiad' && cfg.w >= 728 && !cfg.allWidths && 'ad-w728'].filter(Boolean).join(' ');
   const inner = `<div class="${cls}"><span class="ad-aads-label">Advertisement</span>${unitHtml(placement, cfg)}</div>`;
-  const block = placement.startsWith('rail') ? `<aside class="ad-rail">${inner}</aside>` : inner;
+  // The side class places a rail in the Library layout (.ad-rail-left shows from 1600px, .ad-rail-right from 1100px).
+  const block = placement.startsWith('rail') ? `<aside class="ad-rail ad-${placement}">${inner}</aside>` : inner;
   return MARKER(placement) + block + END(placement);
 }
 
@@ -188,7 +189,7 @@ for (const file of ['index.html', 'play.html']) {
     const re = new RegExp(
       esc(MARKER(placement)) +
       '(?:[\\s\\S]*?' + esc(END(placement)) +
-      '|\\s*<aside class="ad-rail">[\\s\\S]*?<\\/aside>' +
+      '|\\s*<aside class="ad-rail[^"]*">[\\s\\S]*?<\\/aside>' +
       '|\\s*<div class="ad-aads[\\s\\S]*?<\\/div>(?:\\s*<\\/div>)?)?',
       'g'
     );

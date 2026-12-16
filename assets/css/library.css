@@ -841,3 +841,14 @@ html.ubg-pro .ad-aads, html.ubg-pro .ad-rail { display: none !important; }
 
 /* The announcement (shell notice) once closed: the boot script adds html.iso-closed before first paint, so it never flashes. */
 html.iso-closed #isoAlert { display: none; }
+
+/* Category pages (gen-cat-pages.js). The tools bar wraps on phones instead of scrolling sideways. The subtitle sits
+   outside the h1 (the h1 text is search copy). The in-grid ad row reserves its 250px before it fills. */
+.lb-head p.lb-h1-rest { margin: 8px 0 0; }
+.lb-sec.lb-tools { flex-wrap: wrap; row-gap: 10px; margin-top: 22px; }
+.lb-list-empty { margin-top: 22px; }
+.lb-infeed > .ad-aads { width: 100%; max-width: 728px; min-height: 250px; }
+.ad-aads-label { display: block; margin-bottom: 5px; font-size: 10px; line-height: 1; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+/* Rails sit before the content in the HTML, so the content's width is known at the first paint; the right one is
+   moved to the right here. */
+.lb-rails > .ad-rail-right { order: 2; }
