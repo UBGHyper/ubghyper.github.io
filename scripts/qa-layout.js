@@ -1,0 +1,281 @@
+#!/usr/bin/env node
+'use strict';
+// Layout and accessibility check for the Library design, in headless Chrome with no network.
+//
+//   node scripts/qa-layout.js [home|game|cat|landing|inner|all ...] [--sizes 1366x768,1920x1080,390x844]
+//                             [--themes light,dark] [--only <path substring>] [--root <dir>]
+//
+// Serves the checkout on 127.0.0.1 and opens every page at each size and theme. Outside hosts are blocked
+// (scripts/lib/cdp.js), and so is /g/ (the game shells load their assets from jsDelivr). A blocked host that
+// net-guard.js doesn't classify fails the run, like qa-isolation.js.
+//
+// Per page, size and theme: no console error or exception, no sideways scroll, one h1 and no skipped heading
+// level, "Skip to content" first, the 244px sidebar (a closed drawer below 960px) with its 5 main and 22 list
+// links and the right [aria-current], the 60px top bar, alt on every img, a name on every control, 4.5:1 text
+// contrast, 24px tap targets on phones, layout shift <= 0.01 (0 on game pages), and a reserved height on every
+// visible ad wrapper. Below 960px the phone menu must take focus, keep Tab inside, and close on Escape.
+// Then one run with a returning visitor's saved state (dark theme, favourites, a disguise, the isotunnel bar
+// closed, a recent game), plus any page-specific checks (`checks` below).
+
+const fs = require('fs');
+const path = require('path');
+const { startServer } = require('./lib/static-server');
+const { launchChrome } = require('./lib/cdp');
+
+const SITE = path.resolve(__dirname, '..');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function arg(name, def) {
+  const i = process.argv.indexOf(name);
+  return i < 0 ? def : process.argv[i + 1];
+}
+
+const ROOT = path.resolve(arg('--root', SITE));
+const SIZES = arg('--sizes', '1366x768,1920x1080,390x844').split(',').map(s => s.split('x').map(Number));
+const THEMES = arg('--themes', 'light,dark').split(',');
+const ONLY = arg('--only', null);
+const CONCURRENCY = 4;
+const SETTLE_MS = 5000; // layout shift is measured over the first 5 s
+
+const SEED = {
+  theme: 'dark',
+  ubg_fav: '["Drive-Mad","Slope"]',
+  ubg_iso_alert_1: '1',
+  ubg_camo: JSON.stringify({ id: 'classroom' }),
+  ubg_recent: '["Slope"]',
+};
+const SEED_TITLE = 'Classroom'; // camo.js PRESETS: classroom.title
+
+function gamePages() {
+  const games = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'games.json'), 'utf8')).filter(g => g.status !== 'broken');
+  const utils = fs.readFileSync(path.join(ROOT, 'assets', 'js', 'utils.js'), 'utf8');
+  const m = utils.match(/const PLAY_SHELLS = new Set\((\[[\s\S]*?\])\)/);
+  const shells = new Set(m ? JSON.parse(m[1]) : []);
+  const picks = ['Drive-Mad', 'Minecraft-1.21'].map(u => games.find(g => g.url === u)).filter(Boolean);
+  const add = g => { if (g && !picks.includes(g)) picks.push(g); };
+  add(games.find(g => !shells.has(g.url)));                                       // loads from github.io
+  add(games.slice().sort((a, b) => b.name.length - a.name.length)[0]);            // longest name
+  add(games.find(g => !g.image));                                                 // no picture
+  return picks.map(g => ({ path: `/games/${g.url}.html`, current: `/games/cat-${(g.tags || [])[0]}.html`, game: true }));
+}
+
+const PAGES = {
+  home: () => [{ path: '/', current: '/' }],
+  game: gamePages,
+  cat: () => [
+    { path: '/games/cat-horror.html', current: '/games/cat-horror.html' },
+    { path: '/games/cat-new.html', current: '/games/cat-new.html' },
+  ],
+  landing: () => ['/unblocked-games-66.html', '/minecraft-unblocked.html', '/cool-ubg-games.html', '/all-games.html'].map(p => ({ path: p, current: null })),
+  inner: () => [
+    { path: '/about.html', current: '/about.html' },
+    { path: '/contact.html', current: null },
+    { path: '/privacy.html', current: null },
+    { path: '/favorites.html', current: '/favorites.html' },
+    { path: '/stats.html', current: '/stats.html' },
+    { path: '/saves.html', current: '/saves.html' },
+    { path: '/404.html', current: null },
+  ],
+};
+
+// Page-specific checks, added by the tasks that build each page: { path, when: 'seeded' | 'each', run(page) -> string[] }
+const CHECKS = [];
+
+const PROBE = `(() => {
+  const out = {};
+  const W = innerWidth;
+  const vis = e => { const s = getComputedStyle(e); const r = e.getBoundingClientRect(); return s.display !== 'none' && s.visibility !== 'hidden' && r.width > 0 && r.height > 0; };
+  const label = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.classList.length ? '.' + [...e.classList].slice(0, 2).join('.') : '');
+  out.overflowX = document.documentElement.scrollWidth > W + 1 ? document.documentElement.scrollWidth : 0;
+  if (out.overflowX) out.wide = [...document.querySelectorAll('body *')].filter(e => vis(e) && e.getBoundingClientRect().right > W + 1).slice(0, 3).map(label);
+
+  const hs = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(vis);
+  out.h1 = hs.filter(h => h.tagName === 'H1').length;
+  out.skips = []; let prev = 0;
+  for (const h of hs) { const l = +h.tagName[1]; if (prev && l > prev + 1) out.skips.push('h' + prev + '>h' + l + ' "' + h.textContent.trim().slice(0, 30) + '"'); prev = l; }
+
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([type=hidden]):not([disabled]), select, textarea, summary, [tabindex]:not([tabindex="-1"])';
+  const first = [...document.querySelectorAll(FOCUSABLE)].find(e => !e.closest('[hidden]') && getComputedStyle(e).display !== 'none');
+  out.skip = first ? { text: first.textContent.trim(), href: first.getAttribute('href') } : null;
+  out.hasMain = !!document.getElementById('main');
+
+  const side = document.querySelector('.lb-side');
+  if (side) {
+    const r = side.getBoundingClientRect();
+    out.side = {
+      width: Math.round(r.width * 10) / 10, onScreen: vis(side) && r.right > 0 && r.left < W,
+      main: side.querySelectorAll('nav[aria-label="Main"] a[href]').length,
+      lists: side.querySelectorAll('.lb-cats a[href]').length,
+      current: [...side.querySelectorAll('[aria-current]')].map(e => new URL(e.getAttribute('href'), location.href).pathname),
+    };
+  }
+  const top = document.querySelector('.lb-top');
+  out.topH = top ? Math.round(top.getBoundingClientRect().height) : null;
+
+  out.noAlt = [...document.querySelectorAll('img:not([alt])')].slice(0, 3).map(i => (i.getAttribute('src') || '').slice(-50));
+  const name = e => (e.getAttribute('aria-label') || (e.getAttribute('aria-labelledby') && document.getElementById(e.getAttribute('aria-labelledby'))?.textContent) || e.textContent || e.title || [...e.querySelectorAll('img[alt]')].map(i => i.alt).join('') || e.value || '').trim();
+  out.noName = [...document.querySelectorAll('a[href], button, [role=button], summary')].filter(e => vis(e) && !name(e)).slice(0, 3).map(e => e.outerHTML.slice(0, 80));
+  out.unlabelled = [...document.querySelectorAll('input:not([type=hidden]), select, textarea')].filter(e => vis(e) && !e.labels?.length && !e.getAttribute('aria-label') && !e.getAttribute('aria-labelledby')).slice(0, 3).map(label);
+
+  if (W < 600) out.small = [...document.querySelectorAll('a[href], button, input, summary, [role=button]')]
+    .filter(e => vis(e) && !e.closest('p, dd, td, .lb-prose, .ad-aads'))
+    .map(e => [e, e.getBoundingClientRect()]).filter(([, r]) => r.width < 24 || r.height < 24)
+    .slice(0, 4).map(([e, r]) => (e.textContent.trim() || e.getAttribute('aria-label') || label(e)).slice(0, 20) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height));
+
+  const parse = c => { const m = c.match(/rgba?\\(([^)]+)\\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p[3] === undefined ? 1 : p[3]]; };
+  const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+  const blend = (t, b) => [0, 1, 2].map(i => t[i] * t[3] + b[i] * (1 - t[3])).concat(1);
+  const bgOf = el => { const stack = []; for (let e = el; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.backgroundImage !== 'none') return null; const c = parse(s.backgroundColor); if (c && c[3] > 0) { stack.push(c); if (c[3] >= 1) break; } } let b = [255, 255, 255, 1]; for (let i = stack.length - 1; i >= 0; i--) b = blend(stack[i], b); return b; };
+  const low = [];
+  for (const el of document.querySelectorAll('body *')) {
+    if (!vis(el) || el.closest('svg, [aria-hidden=true], .ad-aads, iframe, [disabled], [aria-disabled=true]')) continue;
+    const t = [...el.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).map(n => n.textContent.trim()).join(' ');
+    if (!t) continue;
+    const s = getComputedStyle(el);
+    let op = 1; for (let e = el; e; e = e.parentElement) op *= +getComputedStyle(e).opacity;
+    const fg = parse(s.color); const bg = bgOf(el); if (!fg || !bg) continue;
+    const f = blend([fg[0], fg[1], fg[2], fg[3] * op], bg);
+    const L1 = lum(f), L2 = lum(bg); const cr = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+    const size = parseFloat(s.fontSize), bold = +s.fontWeight >= 700;
+    if (cr < (size >= 24 || (size >= 18.66 && bold) ? 3 : 4.5)) low.push(cr.toFixed(2) + ' ' + label(el) + ' "' + t.slice(0, 20) + '"');
+  }
+  out.lowContrast = [...new Set(low)].slice(0, 3); out.lowContrastN = low.length;
+
+  out.ads = [...document.querySelectorAll('.ad-aads')].filter(e => getComputedStyle(e).display !== 'none' && !e.closest('[hidden]'))
+    .map(e => ({ el: label(e), minH: parseFloat(getComputedStyle(e).minHeight) || 0 }));
+  out.cls = +(window.__cls || 0).toFixed(4);
+  out.clsSrc = [...new Set(window.__clsSrc || [])].slice(0, 3);
+  out.themeAtDcl = window.__themeAtDcl ?? null;
+  out.title = document.title;
+  const iso = document.getElementById('isoAlert');
+  out.isoVisible = !!(iso && vis(iso));
+  return out;
+})()`;
+
+function judge(p, entry, W) {
+  const bad = [];
+  if (p.overflowX) bad.push(`sideways scroll to ${p.overflowX}px (${(p.wide || []).join(', ')})`);
+  if (p.h1 !== 1) bad.push(`${p.h1} visible h1`);
+  if (p.skips.length) bad.push(`skipped heading level ${p.skips.join(', ')}`);
+  if (!p.skip || p.skip.text !== 'Skip to content' || p.skip.href !== '#main') bad.push('first focusable is not "Skip to content" -> #main');
+  if (!p.hasMain) bad.push('no #main');
+  if (!p.side) bad.push('no .lb-side');
+  else {
+    if (W >= 960 && (Math.abs(p.side.width - 244) > 0.5 || !p.side.onScreen)) bad.push(`sidebar ${p.side.width}px${p.side.onScreen ? '' : ' off screen'} (want 244px)`);
+    if (W < 960 && p.side.onScreen) bad.push('sidebar on screen below 960px (want a closed drawer)');
+    if (p.side.main !== 5) bad.push(`${p.side.main} main links (want 5)`);
+    if (p.side.lists !== 22) bad.push(`${p.side.lists} list links (want 22)`);
+    const want = entry.current ? [entry.current] : [];
+    if (JSON.stringify(p.side.current) !== JSON.stringify(want)) bad.push(`aria-current on [${p.side.current.join(', ')}] (want [${want.join(', ')}])`);
+  }
+  if (p.topH !== 60) bad.push(`top bar ${p.topH === null ? 'missing' : p.topH + 'px'} (want 60px)`);
+  if (p.noAlt.length) bad.push(`img without alt: ${p.noAlt.join(', ')}`);
+  if (p.noName.length) bad.push(`control without a name: ${p.noName.join(' | ')}`);
+  if (p.unlabelled.length) bad.push(`field without a label: ${p.unlabelled.join(', ')}`);
+  if (p.small && p.small.length) bad.push(`tap target under 24px: ${p.small.join(', ')}`);
+  if (p.lowContrastN) bad.push(`${p.lowContrastN} text below contrast: ${p.lowContrast.join(' | ')}`);
+  const clsMax = entry.game ? 0.0005 : 0.01;
+  if (p.cls > clsMax) bad.push(`layout shift ${p.cls} (${p.clsSrc.join(' | ')})`);
+  const loose = p.ads.filter(a => a.minH < 50);
+  if (loose.length) bad.push(`ad wrapper without a reserved height: ${loose.map(a => a.el).join(', ')}`);
+  return bad;
+}
+
+async function drawerCheck(page) {
+  const has = await page.evaluate(`(() => { const b = document.getElementById('navHamburger'); return !!(b && b.getBoundingClientRect().width > 0); })()`);
+  if (!has) return ['no visible #navHamburger below 960px'];
+  const bad = [];
+  await page.tap('#navHamburger');
+  await sleep(250);
+  const opened = await page.evaluate(`({ open: document.documentElement.classList.contains('lb-drawer'),
+    expanded: document.getElementById('navHamburger').getAttribute('aria-expanded'),
+    inside: !!document.activeElement.closest('.lb-side') })`);
+  if (!opened.open) return ['menu button does not open the drawer'];
+  if (opened.expanded !== 'true') bad.push('menu button aria-expanded is not "true" when open');
+  if (!opened.inside) bad.push('opening the drawer does not move focus into it');
+  const wraps = await page.evaluate(`(() => {
+    const f = [...document.querySelector('.lb-side').querySelectorAll('a[href], button:not([disabled])')].filter(e => e.getBoundingClientRect().width > 0);
+    f[f.length - 1].focus(); return f.length; })()`);
+  await page.key('Tab');
+  const wrapped = await page.evaluate(`(() => {
+    const f = [...document.querySelector('.lb-side').querySelectorAll('a[href], button:not([disabled])')].filter(e => e.getBoundingClientRect().width > 0);
+    return document.activeElement === f[0]; })()`);
+  if (wraps && !wrapped) bad.push('Tab past the last drawer link does not wrap to the first');
+  await page.key('Escape');
+  await sleep(250);
+  const closed = await page.evaluate(`({ open: document.documentElement.classList.contains('lb-drawer'), back: document.activeElement && document.activeElement.id === 'navHamburger' })`);
+  if (closed.open) bad.push('Escape does not close the drawer');
+  if (!closed.back) bad.push('closing the drawer does not return focus to the menu button');
+  return bad;
+}
+
+async function pool(items, n, fn) {
+  let i = 0;
+  await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const k = i++; await fn(items[k]); } }));
+}
+
+async function main() {
+  const wanted = process.argv.slice(2).filter((a, i, all) => !a.startsWith('--') && !(all[i - 1] || '').startsWith('--'));
+  const types = !wanted.length || wanted.includes('all') ? Object.keys(PAGES) : wanted;
+  for (const t of types) if (!PAGES[t]) { console.error(`unknown page type: ${t}`); process.exit(2); }
+  const entries = types.flatMap(t => PAGES[t]()).filter(e => !ONLY || e.path.includes(ONLY));
+
+  const server = await startServer(ROOT);
+  const browser = await launchChrome();
+  const issues = new Map(); // "path | issue" -> runs
+  const note = (p, issue, run) => { const k = `${p} | ${issue}`; if (!issues.has(k)) issues.set(k, []); issues.get(k).push(run); };
+  const unknownHosts = new Set();
+  let runs = 0;
+
+  const jobs = [];
+  for (const e of entries) for (const theme of THEMES) for (const [W, H] of SIZES) jobs.push({ e, theme, W, H, seeded: false });
+  for (const e of entries) jobs.push({ e, theme: 'dark', W: 1366, H: 768, seeded: true });
+
+  await pool(jobs, CONCURRENCY, async ({ e, theme, W, H, seeded }) => {
+    const run = seeded ? 'seeded' : `${W}x${H} ${theme}`;
+    const page = await browser.openPage({ width: W, height: H, origin: server.origin, seed: seeded ? SEED : { theme }, blockPaths: ['/g/'] });
+    try {
+      const t0 = Date.now();
+      await page.goto(e.path);
+      await sleep(Math.max(0, SETTLE_MS - (Date.now() - t0)));
+      const p = await page.evaluate(PROBE);
+      const bad = seeded ? [] : judge(p, e, W);
+      if (seeded) {
+        if (p.themeAtDcl !== 'dark') bad.push(`theme at DOMContentLoaded is ${p.themeAtDcl} (want dark)`);
+        if (p.isoVisible) bad.push('isotunnel bar visible after it was closed');
+        if (p.title !== SEED_TITLE) bad.push(`title "${p.title}" with a disguise on (want "${SEED_TITLE}")`);
+      }
+      for (const c of CHECKS) if (c.path === e.path && (c.when === 'each' ? !seeded : seeded)) bad.push(...await c.run(page));
+      if (!seeded && W < 960 && p.side) bad.push(...await drawerCheck(page));
+      bad.push(...page.errors());
+      for (const b of page.blocked) if (b.verdict === 'unclassified') unknownHosts.add(b.host);
+      for (const b of bad) note(e.path, b, run);
+    } catch (err) {
+      note(e.path, `check crashed: ${err.message.split('\n')[0]}`, run);
+    } finally {
+      runs++;
+      await page.close();
+    }
+  });
+
+  await browser.close();
+  await server.close();
+
+  const byPage = new Map();
+  for (const [k, list] of issues) {
+    const [p, issue] = k.split(' | ');
+    if (!byPage.has(p)) byPage.set(p, []);
+    byPage.get(p).push(`  ${issue}  [${list.length === runs ? 'all' : list.join('; ')}]`);
+  }
+  for (const e of entries) {
+    const lines = byPage.get(e.path);
+    console.log(lines ? `FAIL ${e.path}\n${lines.join('\n')}` : `PASS ${e.path}`);
+  }
+  if (unknownHosts.size) console.log(`FAIL unclassified outside hosts (add to net-guard.js): ${[...unknownHosts].join(', ')}`);
+  const failed = byPage.size + (unknownHosts.size ? 1 : 0);
+  console.log(failed ? `FAIL ${byPage.size} of ${entries.length} pages (${runs} runs)` : `PASS ${entries.length} pages (${runs} runs)`);
+  process.exit(failed ? 1 : 0);
+}
+
+if (require.main === module) main().catch(err => { console.error(err); process.exit(2); });
+module.exports = { CHECKS, PAGES };
