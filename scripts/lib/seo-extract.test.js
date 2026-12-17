@@ -75,3 +75,10 @@ test('returns every h1', () => {
   const r = extractSeo(page('', '<main><h1 class="x">Drive <span>Mad</span></h1><h1>Second</h1></main>'));
   assert.deepEqual(r.h1, ['Drive Mad', 'Second']);
 });
+
+// A crawler reading the raw HTML sees spans as inline: "<span>Games:</span><span>Play</span>" is "Games:Play", whatever
+// the CSS does later. Reading tags as spaces hid three landing-page h1s that lost a space (final review).
+test('an h1 reads as raw text: adjacent inline tags add no space, <br> does', () => {
+  const r = extractSeo(page('', '<main><h1><span>Free Online Games:</span><span>Play 720+</span></h1><h1>One<br>Two</h1></main>'));
+  assert.deepEqual(r.h1, ['Free Online Games:Play 720+', 'One Two']);
+});

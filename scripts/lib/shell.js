@@ -34,9 +34,11 @@ const MARKERS = Object.fromEntries(['boot', 'skip', 'side', 'top', 'notice', 'fo
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const I = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 
-// Before first paint: the saved theme (light by default), the announcement already closed, focus mode.
+// Before first paint: the saved theme (light by default) and the announcement already closed. Focus mode is NOT
+// here: it belongs to the game page (play.html's own script, 961px and wider). Applied on every page, a saved
+// ubg_focus hid the sidebar sitewide and emptied the phone drawer (final review, Critical 1).
 const BOOT_JS = "(function(){var d=document.documentElement,t='light';try{if(localStorage.getItem('theme')==='dark')t='dark';" +
-  "if(localStorage.getItem('ubg_iso_alert_1'))d.classList.add('iso-closed');if(localStorage.getItem('ubg_focus')==='1')d.classList.add('lb-focus');}" +
+  "if(localStorage.getItem('ubg_iso_alert_1'))d.classList.add('iso-closed');}" +
   "catch(e){}d.setAttribute('data-theme',t);})();";
 
 // The live "Blocked at school?" line, unchanged: hidden in the HTML, shown by its own script everywhere but the
@@ -46,11 +48,14 @@ const BACKUP = '<p class="ubg-backup lb-backup" hidden>Blocked at school? Try ou
 
 const FOOT = [['/', 'Games'], ['/favorites.html', 'Favorites'], ['/stats.html', 'Stats'], ['/saves.html', 'Saves'], ['/about.html', 'About'],
   ['/privacy.html', 'Privacy'], ['/contact.html', 'Contact'], ['https://github.com/UBGHyper', 'GitHub'], ['/all-games.html', 'All games A–Z']];
-// The homepage's second footer row, now on every page.
+// The homepage's second footer row, now on every page, minus the pages named after other sites: those stay
+// noindexed and unlinked (scripts/noindex-landing.js, 2026-11-25).
+const NOINDEX_LANDING = require('../noindex-landing');
 const FOOT_SEO = [['unblocked-games-66', 'UG 66'], ['unblocked-games-67', 'UG 67'], ['unblocked-games-76', 'UG 76'], ['unblocked-games-77', 'UG 77'],
   ['unblocked-games-6x', 'UG 6X'], ['unblocked-games-wtf', 'UG WTF'], ['unblocked-games-premium', 'UG Premium'],
   ['unblocked-games-chromebook', 'Chromebook Games'], ['github-unblocked-games', 'GitHub Unblocked'], ['game-websites', 'Game Websites'],
-  ['cool-ubg-games', 'Cool UBG'], ['free-online-games', 'Free Online Games']].map(([p, l]) => ['/' + p + '.html', l]);
+  ['cool-ubg-games', 'Cool UBG'], ['free-online-games', 'Free Online Games']]
+  .filter(([p]) => !NOINDEX_LANDING.has(p)).map(([p, l]) => ['/' + p + '.html', l]);
 
 function renderShell({ current = '', currentKind = 'page', games, now = new Date() }) {
   const n = listed(games).length;

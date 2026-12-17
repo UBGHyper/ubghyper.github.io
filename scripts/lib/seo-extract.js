@@ -24,6 +24,9 @@ function decode(s) {
 
 const squash = s => s.replace(/\s+/g, ' ').trim();
 const textOf = html => squash(decode(html.replace(/<[^>]*>/g, ' ')));
+// An h1 as a raw-HTML reader sees it: inline tags join their text, only <br> breaks it. (textOf's spaces are right for
+// word counts, but hid h1s whose two spans had lost the space between them.)
+const h1TextOf = html => squash(decode(html.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, '')));
 
 function attrs(tag) {
   const o = {};
@@ -123,7 +126,7 @@ function extractSeo(html, pagePath = '/') {
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ');
 
   const h1 = [];
-  body.replace(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi, (m, inner) => { h1.push(textOf(inner)); return m; });
+  body.replace(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi, (m, inner) => { h1.push(h1TextOf(inner)); return m; });
 
   const content = stripChrome(body);
   const text = textOf(content);

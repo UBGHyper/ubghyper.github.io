@@ -43,6 +43,7 @@ const SEED = {
   ubg_iso_alert_1: '1',
   ubg_camo: JSON.stringify({ id: 'classroom' }),
   ubg_recent: '["Slope"]',
+  ubg_focus: '1', // focus mode left on: it must never take the navigation away (final review, Critical 1)
 };
 const SEED_TITLE = 'Classroom'; // camo.js PRESETS: classroom.title
 
@@ -291,6 +292,24 @@ const gameSeeded = entry => async page => {
 };
 for (const e of gamePages()) CHECKS.push({ path: e.path, when: 'each', run: gameEach }, { path: e.path, when: 'seeded', run: gameSeeded(e) });
 
+// The Render mirror carries no ads: set-ad-units.js --clear leaves only the <!-- UBG-AD:x --> markers and drops each
+// rail's <aside>. Do the same in the page, then nothing may hold an empty ad box open: no rail column on a game page,
+// no blank row in a grid (final review, Important 3). Runs last for its page, since it removes the ads.
+const mirrorCheck = async page => (await page.evaluate(`(() => {
+  document.querySelectorAll('.ad-rail, .ad-aads').forEach(e => e.remove());
+  const out = [];
+  const g = document.querySelector('.lb-game');
+  if (g) {
+    const cols = getComputedStyle(g).gridTemplateColumns.split(/\\s+/).filter(t => /px$/.test(t)).length;
+    if (cols !== 1) out.push(cols + ' grid columns on the game page with no rails (want 1)');
+  }
+  const f = document.querySelector('.lb-infeed');
+  const h = f ? Math.round(f.getBoundingClientRect().height) : 0;
+  if (h > 0) out.push('an empty in-grid ad row ' + h + 'px tall');
+  return out;
+})()`)).map(x => 'with ads cleared (Render mirror): ' + x);
+for (const p of ['/', ...PAGES.cat().map(e => e.path), ...gamePages().map(e => e.path)]) CHECKS.push({ path: p, when: 'each', run: mirrorCheck });
+
 const PROBE = `(() => {
   const out = {};
   const W = innerWidth;
@@ -405,11 +424,12 @@ async function drawerCheck(page) {
   if (!opened.inside) bad.push('opening the drawer does not move focus into it');
   const wraps = await page.evaluate(`(() => {
     const f = [...document.querySelector('.lb-side').querySelectorAll('a[href], button:not([disabled])')].filter(e => e.getBoundingClientRect().width > 0);
-    f[f.length - 1].focus(); return f.length; })()`);
+    if (!f.length) return 0; f[f.length - 1].focus(); return f.length; })()`);
   await page.key('Tab');
   const wrapped = await page.evaluate(`(() => {
     const f = [...document.querySelector('.lb-side').querySelectorAll('a[href], button:not([disabled])')].filter(e => e.getBoundingClientRect().width > 0);
     return document.activeElement === f[0]; })()`);
+  if (!wraps) bad.push('the open drawer shows no links');
   if (wraps && !wrapped) bad.push('Tab past the last drawer link does not wrap to the first');
   await page.key('Escape');
   await sleep(250);
@@ -437,12 +457,15 @@ async function main() {
   const unknownHosts = new Set();
   let runs = 0;
 
+  if (!entries.length) { console.error('no page matched: nothing was checked'); process.exit(1); }
   const jobs = [];
   for (const e of entries) for (const theme of THEMES) for (const [W, H] of SIZES) jobs.push({ e, theme, W, H, seeded: false });
   for (const e of entries) jobs.push({ e, theme: 'dark', W: 1366, H: 768, seeded: true });
+  // The same returning visitor on a phone: the menu must still open the sidebar.
+  for (const e of entries) jobs.push({ e, theme: 'dark', W: 390, H: 844, seeded: 'phone' });
 
   await pool(jobs, CONCURRENCY, async ({ e, theme, W, H, seeded }) => {
-    const run = seeded ? 'seeded' : `${W}x${H} ${theme}`;
+    const run = seeded === 'phone' ? 'seeded 390x844' : seeded ? 'seeded' : `${W}x${H} ${theme}`;
     const page = await browser.openPage({ width: W, height: H, origin: server.origin, seed: seeded ? SEED : { theme }, blockPaths: ['/g/'] });
     try {
       const t0 = Date.now();
@@ -450,7 +473,14 @@ async function main() {
       await sleep(Math.max(0, SETTLE_MS - (Date.now() - t0)));
       const p = await page.evaluate(PROBE);
       const bad = seeded ? [] : judge(p, e, W);
+      if (seeded === 'phone') {
+        if (p.side) bad.push(...await drawerCheck(page));
+        bad.push(...page.errors());
+        for (const b of bad) note(e.path, b, run);
+        return;
+      }
       if (seeded) {
+        if (!e.game && (!p.side || !p.side.onScreen || Math.abs(p.side.width - 244) > 0.5)) bad.push('sidebar hidden with focus mode saved (want the 244px sidebar on every page but the game)');
         if (p.themeAtDcl !== 'dark') bad.push(`theme at DOMContentLoaded is ${p.themeAtDcl} (want dark)`);
         if (p.isoVisible) bad.push('isotunnel bar visible after it was closed');
         if (p.title !== SEED_TITLE) bad.push(`title "${p.title}" with a disguise on (want "${SEED_TITLE}")`);

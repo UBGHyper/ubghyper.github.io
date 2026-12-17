@@ -16,7 +16,7 @@
 <script>(function(){function filled(w){return [].some.call(w.querySelectorAll("iframe,img,ins,video"),function(e){var r=e.getBoundingClientRect();return r.width>20&&r.height>20})}function off(w){var r=w.getBoundingClientRect();return r.top>innerHeight||r.bottom<0}function check(){[].forEach.call(document.querySelectorAll(".ad-aads:not(.ad-empty)"),function(w){if(w.closest(".ad-rail")||!w.querySelector("[id^=pf-]")||getComputedStyle(w).display==="none")return;if(!filled(w)&&off(w)){w.classList.add("ad-empty");new MutationObserver(function(m,o){setTimeout(function(){if(filled(w)){w.classList.remove("ad-empty");o.disconnect()}},800)}).observe(w,{childList:true,subtree:true,attributes:true})}})}addEventListener("load",function(){setTimeout(check,8000);setTimeout(check,20000)})})()</script>
 <!-- UBG-SHELL:boot --><link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/library.css">
-<script>(function(){var d=document.documentElement,t='light';try{if(localStorage.getItem('theme')==='dark')t='dark';if(localStorage.getItem('ubg_iso_alert_1'))d.classList.add('iso-closed');if(localStorage.getItem('ubg_focus')==='1')d.classList.add('lb-focus');}catch(e){}d.setAttribute('data-theme',t);})();</script>
+<script>(function(){var d=document.documentElement,t='light';try{if(localStorage.getItem('theme')==='dark')t='dark';if(localStorage.getItem('ubg_iso_alert_1'))d.classList.add('iso-closed');}catch(e){}d.setAttribute('data-theme',t);})();</script>
 <script src="/assets/js/icons.js" defer></script><!-- /UBG-SHELL:boot -->
 <script src="/assets/js/camo.js"></script>
 </head>
@@ -112,7 +112,7 @@
 <!-- UBG-SHELL:foot --><footer class="lb-foot" data-shell="foot">
   <span>&copy; 2026 UBGHyper</span>
   <span class="lb-foot-links"><a href="/">Games</a><a href="/favorites.html">Favorites</a><a href="/stats.html">Stats</a><a href="/saves.html">Saves</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a><a href="https://github.com/UBGHyper" target="_blank" rel="noopener">GitHub</a><a href="/all-games.html">All games A–Z</a></span>
-  <div class="lb-foot-seo"><a href="/unblocked-games-66.html">UG 66</a><a href="/unblocked-games-67.html">UG 67</a><a href="/unblocked-games-76.html">UG 76</a><a href="/unblocked-games-77.html">UG 77</a><a href="/unblocked-games-6x.html">UG 6X</a><a href="/unblocked-games-wtf.html">UG WTF</a><a href="/unblocked-games-premium.html">UG Premium</a><a href="/unblocked-games-chromebook.html">Chromebook Games</a><a href="/github-unblocked-games.html">GitHub Unblocked</a><a href="/game-websites.html">Game Websites</a><a href="/cool-ubg-games.html">Cool UBG</a><a href="/free-online-games.html">Free Online Games</a></div>
+  <div class="lb-foot-seo"><a href="/unblocked-games-chromebook.html">Chromebook Games</a><a href="/github-unblocked-games.html">GitHub Unblocked</a><a href="/game-websites.html">Game Websites</a><a href="/cool-ubg-games.html">Cool UBG</a><a href="/free-online-games.html">Free Online Games</a></div>
 </footer><!-- /UBG-SHELL:foot -->
 </main>
 </div>

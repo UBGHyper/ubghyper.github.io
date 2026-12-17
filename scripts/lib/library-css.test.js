@@ -91,6 +91,16 @@ test('the old stylesheets, scripts and font are deleted', () => {
     assert.ok(!fs.existsSync(path.join(SITE, p)), p + ' still exists');
 });
 
+test('focus mode hides the sidebar only at 961px and wider, so the phone drawer always works', () => {
+  const src = css().replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.equal((src.match(/html\.lb-focus \.lb-side\b/g) || []).length, 1, 'one focus-mode sidebar rule');
+  const at = src.indexOf('html.lb-focus .lb-side');
+  const open = src.lastIndexOf('@media (min-width: 961px) {', at);
+  assert.ok(open >= 0, 'inside @media (min-width: 961px)');
+  const between = src.slice(open, at);
+  assert.equal((between.match(/\{/g) || []).length - (between.match(/\}/g) || []).length, 1, 'the media block is still open at the rule');
+});
+
 test('a closed announcement is hidden before first paint', () => {
   const r = rules(css());
   assert.ok(r.some(x => x.sel.split(',').map(s => s.trim()).includes('html.iso-closed #isoAlert') && /display\s*:\s*none/.test(x.body)), 'html.iso-closed #isoAlert');

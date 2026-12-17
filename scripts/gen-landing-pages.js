@@ -942,7 +942,7 @@ ${marked('notice', SHELL.notice)}
 <main class="lb-content" id="main" tabindex="-1">
   <nav class="lb-crumbs lb-page-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><b>${esc(p.h1)}</b></nav>
   <section class="lb-head lb-head-tight">
-    <h1><span class="lb-h1-big">${esc(p.h1)}</span><span class="lb-h1-rest"><span class="sr-only">- </span>Play __GAME_COUNT__ Free Games</span></h1>
+    <h1><span class="lb-h1-big">${esc(p.h1)}</span> <span class="lb-h1-rest"><span class="sr-only">- </span>Play __GAME_COUNT__ Free Games</span></h1>
     <p class="lb-sub">No downloads. No sign-up. Works at school.</p>
   </section>
 

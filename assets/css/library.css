@@ -142,7 +142,10 @@ button { font: inherit; color: inherit; }
 .lb-ad-top { margin: 8px 0 4px; color: var(--ink-3); }
 @media (min-width: 760px) { .lb-ad-top { display: none; } }
 /* The homepage's in-grid ad row (2026-12-15): row 3, all columns, its box reserved so nothing moves when it fills. */
-.lb-infeed { grid-column: 1 / -1; grid-row: 3; display: flex; justify-content: center; align-items: flex-start; min-height: 250px; color: var(--ink-3); }
+.lb-infeed { grid-column: 1 / -1; grid-row: 3; display: flex; justify-content: center; align-items: flex-start; color: var(--ink-3); }
+/* The reserve is the ad's own (.lb-infeed > .ad-aads, 250px). With no ad in it (the Render mirror, after
+   set-ad-units --clear) the row is not drawn at all, so the grid has no blank 250px gap. */
+.lb-infeed:not(:has(.ad-aads)) { display: none; }
 .lb-infeed .ad-aads { margin: 0; max-width: 100%; }
 @media (max-width: 759px) { .lb-infeed { display: none; } }
 /* Fewer than two full rows of cards (a homepage search): the ad row follows the cards, with no empty rows above it. */
@@ -236,6 +239,15 @@ button { font: inherit; color: inherit; }
 @media (min-width: 1600px) {
   .lb-game { grid-template-columns: [lrail] 160px [main] minmax(0, var(--stage-max)) [rrail] 160px; }
   .lb-game > .ad-rail-left { display: block; grid-column: lrail; }
+}
+/* No column for a rail the page doesn't have: set-ad-units --clear (the Render mirror) drops the <aside>s. These only
+   narrow the grid, so a browser without :has() keeps the layout above. */
+@media (min-width: 1340px) {
+  .lb-game:not(:has(> .ad-rail)) { grid-template-columns: [main] minmax(0, var(--stage-max)); }
+}
+@media (min-width: 1600px) {
+  .lb-game:has(> .ad-rail-right):not(:has(> .ad-rail-left)) { grid-template-columns: [main] minmax(0, var(--stage-max)) [rrail] 160px; }
+  .lb-game:has(> .ad-rail-left):not(:has(> .ad-rail-right)) { grid-template-columns: [lrail] 160px [main] minmax(0, var(--stage-max)); }
 }
 .lb-stage > .lb-crumbs { margin: 0 2px 12px; }
 .lb-crumbs a:first-child, .lb-crumbs b { white-space: nowrap; }
@@ -666,9 +678,12 @@ main[tabindex="-1"]:focus { outline: none; }
 .lb-backup-line { margin: 10px 2px 0; font-size: 13px; color: var(--ink-3); }
 .lb-backup-line a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
-/* focus mode: no sidebar; the player gets the width; the bar fades after 3 s without movement */
-html.lb-focus .lb { grid-template-columns: minmax(0, 1fr); }
-html.lb-focus .lb-side { display: none; }
+/* focus mode: no sidebar; the player gets the width; the bar fades after 3 s without movement. Only at 961px and
+   wider, where the Focus button is: below that the sidebar is the phone drawer and must always open. */
+@media (min-width: 961px) {
+  html.lb-focus .lb { grid-template-columns: minmax(0, 1fr); }
+  html.lb-focus .lb-side { display: none; }
+}
 #plyFocusBtn[aria-pressed="true"] { color: var(--accent-ink); background: var(--hover); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
 .lb-bar { transition: opacity .3s; }
 .lb-bar.is-idle { opacity: 0; }

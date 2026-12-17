@@ -103,7 +103,8 @@ test('boot sets theme, focus mode and the closed announcement before first paint
     return { theme: attrs['data-theme'], classes: [...classes].sort() };
   };
   assert.deepEqual(run({}), { theme: 'light', classes: [] });
-  assert.deepEqual(run({ theme: 'dark', ubg_iso_alert_1: '1', ubg_focus: '1' }), { theme: 'dark', classes: ['iso-closed', 'lb-focus'] });
+  // A saved focus mode is the game page's business (play.html, 961px and wider): on any other page it hid the only navigation.
+  assert.deepEqual(run({ theme: 'dark', ubg_iso_alert_1: '1', ubg_focus: '1' }), { theme: 'dark', classes: ['iso-closed'] });
   assert.deepEqual(run({ theme: 'nonsense', ubg_focus: '0' }), { theme: 'light', classes: [] });
   assert.match(shell().boot, /<link rel="stylesheet" href="\/assets\/css\/library\.css">/);
   assert.match(shell().boot, /<link rel="preload" href="\/assets\/fonts\/geist-latin\.woff2" as="font" type="font\/woff2" crossorigin>/);
@@ -141,13 +142,16 @@ test('isRecentlyFixed: within 30 days, never for buggy or broken', () => {
   assert.equal(isRecentlyFixed(null, NOW), false);
 });
 
-test('footer: the same links on every page, absolute, with the landing pages', () => {
+test('footer: the same links on every page, absolute, with the indexed landing pages', () => {
   const { foot } = shell();
   assert.match(foot, /^<footer class="lb-foot" data-shell="foot">/);
   const hrefs = links(foot).map(l => l.href);
   assert.deepEqual(hrefs.slice(0, 9), ['/', '/favorites.html', '/stats.html', '/saves.html', '/about.html', '/privacy.html', '/contact.html', 'https://github.com/UBGHyper', '/all-games.html']);
-  assert.deepEqual(hrefs.slice(9), ['66', '67', '76', '77', '6x', 'wtf', 'premium', 'chromebook'].map(x => '/unblocked-games-' + x + '.html')
-    .concat(['/github-unblocked-games.html', '/game-websites.html', '/cool-ubg-games.html', '/free-online-games.html']));
+  assert.deepEqual(hrefs.slice(9), ['/unblocked-games-chromebook.html', '/github-unblocked-games.html', '/game-websites.html', '/cool-ubg-games.html', '/free-online-games.html']);
+  // The pages named after other sites stay noindexed and unlinked (scripts/noindex-landing.js, 2026-11-25):
+  // a sitewide link to each would undo that decision on every page (final review, Important 2).
+  const noindex = require('../noindex-landing');
+  assert.deepEqual(hrefs.filter(h => noindex.has(h.replace(/^\/|\.html$/g, ''))), []);
   assert.match(foot, /&copy; 2026 UBGHyper/);
   assert.match(links(foot).find(l => l.href.startsWith('https://github.com')).attrs, /target="_blank" rel="noopener"/);
 });
