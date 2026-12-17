@@ -2,9 +2,9 @@
 
 This is the look the owner chose on 2026-12-12 for the site redesign: clean, minimal and easy to use. Read it before any UI work. Every new page, component or restyle should look like it belongs here.
 
-**Status (2026-12-14):** the design is finished as a mockup but **not live yet**. The live pages still use `redesign.css` and the older `style.css`.
-- **Reference implementation:** `d:\UBGHyper\design-lab\library\` (outside this repo). `library.css` is the source of truth for every value below. Run `node serve.js` in `d:\UBGHyper\design-lab` and open http://localhost:5640/lab/library/index.html.
-- **What the real build still needs** (generators, self-hosted font, layout-shift traps, ad slots): `d:\UBGHyper\design-lab\LIBRARY-READINESS.md`.
+**Status:** live on every page since the Library launch (December 2026). The old `redesign.css` and `style.css` are deleted.
+- **Reference implementation: the site itself.** `assets/css/library.css` is the source of truth for every value below, `scripts/lib/shell.js` renders the sidebar and top bar, and `assets/js/cards.js` the game card and row. The mockup in `d:\UBGHyper\design-lab\library\` (outside this repo) is kept for trying ideas, not as the spec.
+- **Why the build looks the way it does** (layout-shift traps, ad slots, self-hosted font): `d:\UBGHyper\design-lab\LIBRARY-READINESS.md` and `docs/superpowers/plans/2026-12-15-library-rollout.md`.
 
 ## The idea
 
@@ -145,12 +145,7 @@ Every page must keep all of these:
 - **Phone menu:** focus moves into it, stays inside while it's open, and Escape closes it.
 - **Reduced motion:** `prefers-reduced-motion` turns off the loading shimmer and the heart pop.
 
-To check all of these at once, run the audit in `d:\UBGHyper\design-lab\tools\` with the lab server running:
-- `node audit.js [page-filter]` checks the Library pages at phone, laptop and wide sizes, light and dark.
-- `node tabwalk.js <url>` walks the keyboard focus.
-- `node shot.js <url> <out.png> [w] [h] [full]` takes a screenshot.
-
-All three use headless Chrome.
+To check all of these at once on the real pages, run `node scripts/qa-layout.js all` (headless Chrome, no network): every page type at 1366x768, 1920x1080 and 390x844, light and dark, for contrast, tap targets, names, headings, the drawer's focus handling, layout shift and reserved ad heights. The lab's `d:\UBGHyper\design-lab\tools\` (`audit.js`, `tabwalk.js`, `shot.js`) still work on the mockup.
 
 ## Don't
 

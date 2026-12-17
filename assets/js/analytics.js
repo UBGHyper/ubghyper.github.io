@@ -331,7 +331,7 @@
   // Every grid on the site renders <a href="/games/{slug}.html">, so one
   // delegated layer covers the home grid, shelves, category pages, landing
   // pages, the A–Z index and the player's recommendations — with no changes
-  // to render.js or app.js.
+  // to cards.js or app.js.
   function surfaceOf(a) {
     if (a.closest('#recentRow, #recentTrack, #recentShelf')) return 'recent_shelf';
     if (a.closest('#recRow, #recShelf')) return 'recommended_shelf';

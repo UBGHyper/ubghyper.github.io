@@ -79,10 +79,16 @@ const LIBRARY_ICONS = ['search', 'mask', 'moon', 'sun', 'download', 'heart', 'sh
   'check', 'grid', 'dense', 'wide', 'upload', 'copy', 'trash', 'table', 'file', 'alert', 'narrow', 'puzzle', 'history', 'folder',
   'link', 'sliders'];
 
-test('icons.js defines the 43 Library icons and keeps the old ones', () => {
+test('icons.js defines the 43 Library icons and none of the old ones', () => {
   const src = read('assets/js/icons.js');
   for (const n of LIBRARY_ICONS) assert.ok(src.includes(`id="i-${n}"`), `i-${n}`);
-  assert.equal((src.match(/id="icon-[a-z0-9-]+"/g) || []).length, 26, 'old icon-* symbols');
+  assert.equal((src.match(/id="icon-[a-z0-9-]+"/g) || []).length, 0, 'old icon-* symbols');
+});
+
+// Task 13: the old look is gone, so a stale page that still asked for these files would get a 404 (qa-links checks pages).
+test('the old stylesheets, scripts and font are deleted', () => {
+  for (const p of ['assets/css/redesign.css', 'assets/css/style.css', 'assets/js/render.js', 'assets/js/play.js', 'assets/fonts/inter-latin.woff2'])
+    assert.ok(!fs.existsSync(path.join(SITE, p)), p + ' still exists');
 });
 
 test('a closed announcement is hidden before first paint', () => {

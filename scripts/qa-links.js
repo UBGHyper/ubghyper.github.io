@@ -16,7 +16,7 @@ const ROOT = path.join(__dirname, '..');
 const SITE = 'https://ubghyper.github.io';
 // /g/ holds the vendored play shells. Each carries a <base href> pointing at
 // jsDelivr, so its relative asset paths resolve to the CDN, not to this
-// filesystem. Walking them made 304 targets look broken — TemplateData/style.css,
+// filesystem. Walking them made 304 targets look broken — TemplateData/*.css,
 // favicon.ico and friends — when every one of them serves 200 from the CDN.
 // Verifying those is gen-play-shell.js's job (it checks each ref against both the
 // CDN and the live shard); resolving them here would need a <base>-aware

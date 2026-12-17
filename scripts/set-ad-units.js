@@ -34,7 +34,7 @@ const ADSTERRA_FRAME = '/assets/ads/adsterra.html';
 // Each Adsterra unit appears at most once per page, so a size used twice on
 // one page (two rails; billboard + strip on the homepage) has two units.
 // Mondiad `style` sizes its container up front (its div has no intrinsic size
-// until the loader fills it); rails are sized in CSS (.ad-rail in redesign.css).
+// until the loader fills it); rails are sized in CSS (.ad-rail in library.css).
 const UNITS = {
   // Rails moved to Pubfuture 2026-10-08. `hideGuard` skips the tag push when the rail is display:none (the CSS
   // hides .ad-rail below 1100px on the homepage and 1340px on the player), so hidden slots make no ad requests.

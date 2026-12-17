@@ -1,4 +1,5 @@
-const CACHE = 'ubghyper-v8';
+// v9 (Library launch): the old look's files are gone, and caches.addAll() fails the whole install on one 404.
+const CACHE = 'ubghyper-v9';
 const SHELL = [
   '/',
   '/index.html',
@@ -8,18 +9,18 @@ const SHELL = [
   '/saves.html',
   '/about.html',
   '/404.html',
-  '/assets/css/redesign.css',
-  '/assets/css/style.css',
+  '/assets/css/library.css',
   '/assets/js/icons.js',
   '/assets/js/camo.js',
   '/assets/js/utils.js',
-  '/assets/js/render.js',
+  '/assets/js/search-core.js',
+  '/assets/js/cards.js',
+  '/assets/js/shell.js',
   '/assets/js/app.js',
-  '/assets/js/play.js',
   '/assets/js/play-new.js',
   '/assets/img/icon/main.svg',
   '/assets/img/icon/main.png',
-  '/assets/fonts/inter-latin.woff2',
+  '/assets/fonts/geist-latin.woff2',
 ];
 
 self.addEventListener('install', e => {

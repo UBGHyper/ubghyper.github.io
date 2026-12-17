@@ -439,7 +439,7 @@ section('404 route classification');
     ['/games/', 'games_directory'],
     ['/play.html', 'player'],
     ['/old-landing-page.html', 'root_page'],
-    ['/assets/css/style.css', 'asset'],
+    ['/assets/css/library.css', 'asset'],
     ['/assets/img/icon/main.png', 'asset'],
     ['/wp-admin/install.php', 'bot_probe'],
     ['/.env', 'bot_probe'],

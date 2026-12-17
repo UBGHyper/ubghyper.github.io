@@ -19,10 +19,6 @@ function toggleTheme() {
   localStorage.setItem('theme', t);
   const btn = document.getElementById('themeToggle');
   if (btn) btn.innerHTML = t === 'dark' ? SUN : MOON;
-  // Re-render chart if available
-  if (window.waitForChart && window.renderChart) {
-    window.waitForChart().then(window.renderChart).catch(() => {});
-  }
 }
 
 // ── String & Format Utilities ────────────────────────────────
