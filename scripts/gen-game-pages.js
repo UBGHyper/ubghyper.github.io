@@ -37,6 +37,7 @@ const GA_ID      = 'G-VE9J0CCHWZ';
 
 const games = JSON.parse(fs.readFileSync(GAMES_JSON, 'utf8'));
 const { renderShell, MARKERS: SHELL_MARKERS } = require('./lib/shell');
+const { rowHtml, tagLabel } = require('../assets/js/cards');
 const topContent = require('./top-game-content');
 const NOINDEX_LANDING = require('./noindex-landing'); // rival-named landing pages kept out of the index and the sitemap
 
@@ -308,20 +309,12 @@ for (const g of games) {
   // gets a /games/cat-{tag}.html from gen-cat-pages.js) — strengthens the
   // internal-link mesh vs the old non-indexable /index.html?cat= query URL.
   const tagLinks = tags
-    .map(t => `<a href="/games/cat-${encodeURIComponent(t)}.html" class="ply-about-tag">${cap(t)}</a>`)
+    .map(t => `<a href="/games/cat-${encodeURIComponent(t)}.html">${cap(t)}</a>`)
     .join('');
 
-  const stars = [1,2,3,4,5].map(n =>
-    `<button class="star-btn" data-star="${n}" aria-label="Rate ${n} star${n!==1?'s':''}">&#9733;</button>`
-  ).join('');
-
+  // "More like this": the shared row from cards.js (a small icon, the name, the category).
   const related   = getRelated(g);
-  const relatedHtml = related.map(r =>
-    `<a href="/games/${encodeURIComponent(r.url)}.html" class="ply-rec-item">
-      <img class="ply-rec-thumb" src="${gameThumbView(r)}" alt="${esc(r.name)}" width="44" height="44" loading="lazy" decoding="async" onerror="this.style.display='none'">
-      <div class="ply-rec-info"><p class="ply-rec-name">${esc(r.name)}</p><p class="ply-rec-tag">${r.tags?.[0] ? cap(r.tags[0]) : ''}</p></div>
-    </a>`
-  ).join('');
+  const relatedHtml = related.map(r => rowHtml(r, { thumb: gameThumbView(r), meta: tagLabel((r.tags || [])[0]) })).join('');
 
   const curated = topContent[g.url];
   const primaryTag = (tags || [])[0];
@@ -422,7 +415,7 @@ for (const g of games) {
   ].map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n');
 
   const faqHtml = faqs.map(f =>
-    `<details class="lp-faq-item"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`
+    `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`
   ).join('');
 
   // ── Build the page from play.html — the single source of truth for the
@@ -474,9 +467,21 @@ for (const g of games) {
     html = html.split(`href="${p}"`).join(`href="/${p}"`);
   }
 
+  // The shared shell, with the game's first category marked as where it lives (aria-current="true": a
+  // location, not this page). play.html carries the shell with nothing marked.
+  {
+    const [a, b] = SHELL_MARKERS.side;
+    const i1 = html.indexOf(a), i2 = html.indexOf(b);
+    if (i1 === -1 || i2 === -1 || i2 < i1) throw new Error('gen-game-pages: play.html shell side markers missing (run scripts/apply-shell.js)');
+    const side = renderShell({ current: primaryTag ? `cat:${primaryTag}` : '', currentKind: 'true', games }).side;
+    html = html.slice(0, i1 + a.length) + side + html.slice(i2);
+  }
+
   // bake game identity into the player chrome
-  html = rep(html, '<span class="ply-game-crumb"><span id="plyCrumbGame"></span></span>',
-    `<span class="ply-game-crumb"><span id="plyCrumbGame">${esc(g.name)}</span></span>`);
+  const view = gameThumbView(g) || thumbUrl;
+  html = rep(html, '<a href="/" id="plyCrumbTag" hidden></a><span aria-hidden="true" id="plyCrumbSep" hidden>/</span><b id="plyCrumbGame"></b>',
+    (primaryTag ? `<a href="/games/cat-${encodeURIComponent(primaryTag)}.html" id="plyCrumbTag">${esc(cap(primaryTag))}</a><span aria-hidden="true" id="plyCrumbSep">/</span>` : '')
+    + `<b id="plyCrumbGame">${esc(g.name)}</b>`);
   if (g.status === 'buggy') {
     html = rep(html, 'id="plyBuggyBanner" hidden', 'id="plyBuggyBanner"');
     // A specific, reported symptom is far more useful to a player than a generic
@@ -487,84 +492,71 @@ for (const g of games) {
         `<span id="plyBuggyText">${esc(g.statusnote)}</span>`);
     }
   }
-  html = rep(html, '<div class="ply-loading-bg" id="plyLoadBg"></div>',
-    `<div class="ply-loading-bg" id="plyLoadBg" style="background-image:url(${esc(gameThumbView(g) || thumbUrl)})"></div>`);
-  html = rep(html, '<p class="ply-loading-name" id="plyLoadName">Loading…</p>',
-    `<p class="ply-loading-name" id="plyLoadName">${esc(g.name)}</p>`);
+  html = rep(html, '<div class="lb-load-bg" id="plyLoadBg"></div>',
+    view ? `<div class="lb-load-bg" id="plyLoadBg" style="--thumb:url(${esc(view)})"></div>` : '<div class="lb-load-bg" id="plyLoadBg"></div>');
+  html = rep(html, '<img id="plyLoadImg" alt="" width="96" height="96" hidden>',
+    view ? `<img id="plyLoadImg" src="${esc(view)}" alt="" width="96" height="96">` : '<img id="plyLoadImg" alt="" width="96" height="96" hidden>');
+  html = rep(html, '<b id="plyLoadName">Loading…</b>', `<b id="plyLoadName">${esc(g.name)}</b>`);
   html = rep(html, 'title="Game"', `title="${esc(g.name)} — UBGHyper"`);
-  html = rep(html, '<span class="ply-ctrl-title" id="plyCtrlTitle"></span>',
-    `<span class="ply-ctrl-title" id="plyCtrlTitle">${esc(g.name)}</span>`);
-  if (tags[0]) {
-    html = rep(html, '<span class="ply-ctrl-tag"   id="plyCtrlTag" style="display:none"></span>',
-      `<span class="ply-ctrl-tag"   id="plyCtrlTag">${cap(tags[0])}</span>`);
-  }
+  html = rep(html, '<img id="plyCtrlImg" alt="" width="34" height="34" hidden>',
+    view ? `<img id="plyCtrlImg" src="${esc(view)}" alt="" width="34" height="34">` : '<img id="plyCtrlImg" alt="" width="34" height="34" hidden>');
+  html = rep(html, '<b id="plyCtrlTitle"></b><span id="plyCtrlTag"></span>',
+    `<b id="plyCtrlTitle">${esc(g.name)}</b><span id="plyCtrlTag">${primaryTag ? esc(cap(primaryTag)) : ''}</span>`);
+  html = rep(html, 'id="plyFavBtn" data-fav=""', `id="plyFavBtn" data-fav="${esc(g.url)}"`);
 
-  // about card: swap the JS skeleton for baked, crawlable game info
-  {
-    const startA = '<div class="ply-about" id="plyAboutCard" aria-live="polite">';
-    const endA = '<!-- Sidebar: recommendations + ad -->';
-    const i1 = html.indexOf(startA), i2 = html.indexOf(endA);
-    if (i1 === -1 || i2 === -1 || i2 < i1) throw new Error('gen-game-pages: play.html about-card anchors missing');
-    const baked = `${startA}
-        <p class="ply-about-title" id="plyGameTitle">${esc(g.name)}</p>
-        ${realCredit ? `<p class="ply-about-author">${esc(realCredit)}</p>` : ''}
-        ${tagLinks ? `<div class="ply-about-tags">${tagLinks}</div>` : ''}
-        ${g.gamedesc ? `<p class="ply-about-desc" id="plyDesc">${esc(g.gamedesc)}</p>` : ''}
-      </div>
+  // Game info under the player: the h1 ("{name} Unblocked", the live page's words) with "Unblocked" in grey,
+  // the credit, the description, the categories and the jump to the write-up.
+  html = rep(html, '<h1 class="lb-gname" id="plyGameTitle"></h1>',
+    `<h1 class="lb-gname" id="plyGameTitle">${esc(g.name)} <span class="lb-gname-suffix">Unblocked</span></h1>`);
+  if (realCredit) html = rep(html, '<p class="lb-by" id="plyBy" hidden></p>', `<p class="lb-by" id="plyBy">${esc(realCredit)}</p>`);
+  html = rep(html, '<p class="lb-lede" id="plyDesc"></p>', `<p class="lb-lede" id="plyDesc">${esc(g.gamedesc)}</p>`);
+  html = rep(html, '<div class="lb-tags" id="plyTags"></div>', `<div class="lb-tags" id="plyTags">${tagLinks}</div>`);
+  html = rep(html, '<a class="lb-tips" href="#plySeo" id="plyInfoLink" hidden>', '<a class="lb-tips" href="#plySeo" id="plyInfoLink">');
+  html = rep(html, '<section class="lb-pt" id="plyChartSection" aria-labelledby="ptH">',
+    `<section class="lb-pt" id="plyChartSection" aria-labelledby="ptH" data-game="${esc(g.url)}">`);
 
-      `;
-    html = html.slice(0, i1) + baked + html.slice(i2);
-  }
-
-  // recommendations: baked for SEO internal links (play-new.js re-renders live)
+  // recommendations: baked for SEO internal links (play-new.js draws them only on play.html)
   if (relatedHtml) {
-    html = rep(html, '<div class="ply-rec-card" id="plyRecCard" style="display:none">',
-      '<div class="ply-rec-card" id="plyRecCard">');
-    html = rep(html, '<div class="ply-rec-list" id="plyRecList"></div>',
-      `<div class="ply-rec-list" id="plyRecList">${relatedHtml}</div>`);
+    html = rep(html, '<div class="lb-up" id="plyRecCard" hidden><h2>More like this</h2><div id="plyRecList"></div></div>',
+      `<div class="lb-up" id="plyRecCard"><h2>More like this</h2><div id="plyRecList">${relatedHtml}</div></div>`);
   }
 
-  // SEO content sections below the player
+  // The write-up below the info: About / How to play / FAQ / more games. Its h1 is the title above.
   // Internal-link block: pushes equity from every game page to the keyword
   // landing pages + the game's own genre category (contextual anchor text).
   const exploreTag = (g.tags && g.tags[0]) ? g.tags[0] : null;
   const ring = ringNext(g, new Set([g.url, ...related.map(r => r.url)]));
   const ringHtml = ring.length && exploreTag ? `        <p>More ${esc(cap(exploreTag).toLowerCase())} games to try: ${ring.map(r => `<a href="/games/${encodeURIComponent(r.url)}.html">${esc(r.name)}</a>`).join(', ')}.</p>\n` : '';
-  const exploreHtml = `      <section class="hub-intro gp-explore" aria-label="More unblocked games">
-        <h2 class="hub-intro-title">More free unblocked games</h2>
+  const exploreHtml = `      <section aria-label="More unblocked games">
+        <h2>More free unblocked games</h2>
 ${ringHtml}        <p>Enjoyed ${esc(g.name)}? ${exploreTag ?`Browse more <a href="/games/cat-${encodeURIComponent(exploreTag)}.html">${esc(cap(exploreTag))} games</a> or the` : 'Browse the'} <a href="/all-games.html">full A–Z game list</a>, and explore our collections: <a href="/cool-ubg-games.html">Cool UBG Games</a>, <a href="/free-online-games.html">free online games</a>, <a href="/unblocked-games-chromebook.html">games for Chromebook</a> and <a href="/minecraft-unblocked.html">Minecraft unblocked</a>.</p>
       </section>`;
 
   const seoHtml = `
-    <!-- SEO content: About / How to play / FAQ -->
-    <div class="gp-seo">
-      <section class="hub-intro">
-        <h1 class="gp-seo-h1">${esc(g.name)} Unblocked</h1>
-        <h2 class="hub-intro-title">About ${esc(g.name)}</h2>
+      <section>
+        <h2>About ${esc(g.name)}</h2>
 ${aboutParas}
 ${detailsHtml}
-        ${realCredit ? `<p class="gp-byline">${esc(realCredit)}</p>` : ''}
       </section>
-${curated && curated.controls ? `      <section class="hub-intro">
-        <h2 class="hub-intro-title">How to play ${esc(g.name)}</h2>
+${curated && curated.controls ? `      <section>
+        <h2>How to play ${esc(g.name)}</h2>
         <p><strong>Controls.</strong> ${curated.controls}</p>
         ${curated.tips && curated.tips.length ? `<p><strong>Tips:</strong></p>
         <ul class="about-list">
           ${curated.tips.map(t => `<li>${esc(t)}</li>`).join('\n          ')}
         </ul>` : ''}
       </section>` : ''}
-      <section class="lp-faq" aria-label="${esc(g.name)} FAQ">
-        <h2 class="hub-intro-title">Frequently asked questions</h2>
+      <section aria-label="${esc(g.name)} FAQ">
+        <h2>Frequently asked questions</h2>
         ${faqHtml}
       </section>
 ${exploreHtml}
-    </div>
 `;
-  html = rep(html, '</div><!-- /.ply-details -->', '</div><!-- /.ply-details -->\n' + seoHtml);
+  html = rep(html, '<div class="lb-prose lb-seo" id="plySeo"></div>', `<div class="lb-prose lb-seo" id="plySeo">${seoHtml}      </div>`);
 
   // baked game id for play-new.js (must precede the deferred scripts)
-  html = rep(html, '<script src="/assets/js/icons.js"></script>',
-    `<script>window.gameUrl = '${g.url}';</script>\n<script src="/assets/js/icons.js"></script>`);
+  html = rep(html, '<script src="/assets/js/search-core.js" defer></script>',
+    `<script>window.gameUrl = ${JSON.stringify(g.url)};</script>\n<script src="/assets/js/search-core.js" defer></script>`);
 
 
   // Only write (and bump sitemap lastmod) if the page actually changed.

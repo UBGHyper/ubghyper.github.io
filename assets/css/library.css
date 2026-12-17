@@ -285,8 +285,10 @@ button { font: inherit; color: inherit; }
 .lb-game-body > .lb-side-col { align-self: stretch; }
 .lb-side-col > .ad-aads.is-filled { position: sticky; z-index: 2; background: var(--bg); }
 .lb-side-col > .lb-ad-a { top: 80px; }
-.lb-side-col > .lb-ad-b { top: 348px; }  /* 80 + 250 + 18 */
-@media (max-height: 640px) { .lb-side-col > .ad-aads { position: static; } }  /* both wouldn't fit on screen */
+.lb-side-col > .lb-ad-b { top: 363px; }  /* 80 + 265 (label + 300x250) + 18 */
+/* Never sticky on phones and tablets (the column sits between the info and the write-up there) or in a window under
+   640px tall, where both ads wouldn't fit on screen. The .is-filled in the selector outranks the sticky rule. */
+@media (max-width: 960px), (max-height: 640px) { .lb-side-col > .ad-aads.is-filled { position: static; } }
 .lb-side-col h2 { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
 .lb-up a { display: flex; align-items: center; gap: 11px; padding: 6px; margin: 0 -6px; border-radius: 9px; }
 .lb-up a:hover { background: var(--hover); }
@@ -296,8 +298,10 @@ button { font: inherit; color: inherit; }
 /* A row whose game has no picture keeps its icon box (cards.js rowHtml). */
 .lb-row-ic { display: block; width: 44px; height: 44px; border-radius: 8px; flex: none; background: var(--hover); }
 .lb-side-col .ad-aads { color: var(--ink-3); margin: 0; }
+/* Reserved heights: 5px gap + 10px label + the creative, so an ad arriving late never moves the page. */
+.lb-side-col > .ad-aads { min-height: 265px; }
 .lb-strip { display: flex; justify-content: center; margin-top: 14px; color: var(--ink-3); }
-.lb-strip .ad-aads { margin: 0; }
+.lb-strip .ad-aads { margin: 0; min-height: 65px; }
 
 .lb-prose h1 { margin: 0 0 8px; font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
 .lb-prose .hub-intro + .hub-intro, .lb-prose section + section { margin-top: 8px; }
@@ -625,8 +629,8 @@ main[tabindex="-1"]:focus { outline: none; }
 .hp-seo kbd { font: 500 12.5px var(--font); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; color: var(--ink); }
 
 /* ═════ game page: loading, banner, focus, shortcuts, timers, playtime ═════ */
-.lb-stars button[aria-pressed="true"] { color: var(--accent); }
-.lb-stars button[aria-pressed="true"] .i, .lb-stars button:hover .i, .lb-stars button:hover ~ button .i { fill: currentColor; }
+.lb-stars button[aria-pressed="true"], .lb-stars button[aria-pressed="true"] ~ button { color: var(--accent); }
+.lb-stars button[aria-pressed="true"] .i, .lb-stars button[aria-pressed="true"] ~ button .i, .lb-stars button:hover .i, .lb-stars button:hover ~ button .i { fill: currentColor; }
 .lb-tips { display: inline-block; margin-top: 14px; font-size: 14px; color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 25%, transparent); text-underline-offset: 3px; }
 .lb-tips:hover { text-decoration-color: var(--accent); }
 .lb-seo { scroll-margin-top: 80px; }
@@ -665,13 +669,15 @@ main[tabindex="-1"]:focus { outline: none; }
 /* focus mode: no sidebar; the player gets the width; the bar fades after 3 s without movement */
 html.lb-focus .lb { grid-template-columns: minmax(0, 1fr); }
 html.lb-focus .lb-side { display: none; }
-#focusBtn[aria-pressed="true"] { color: var(--accent-ink); background: var(--hover); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+#plyFocusBtn[aria-pressed="true"] { color: var(--accent-ink); background: var(--hover); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
 .lb-bar { transition: opacity .3s; }
 .lb-bar.is-idle { opacity: 0; }
 .lb-bar.is-idle:focus-within, .lb-bar.is-idle:hover { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .lb-bar { transition: none; } }
 
 .lb-pt { margin: -12px 0 40px; }
+/* A returning player's chart, reserved before first paint (play.html marks .has-pt), so drawing it moves nothing. */
+.lb-pt.has-pt { min-height: 230px; }
 .lb-pt-head { display: flex; align-items: baseline; gap: 10px; }
 .lb-pt h2 { margin: 0; font-size: 16px; font-weight: 600; }
 .lb-sample-tag { font-size: 12.5px; color: var(--ink-3); }
@@ -686,7 +692,7 @@ html[data-theme="dark"] .lb-pt-col i { background: #ec7027; }
 .lb-pt-col:hover i { background: color-mix(in srgb, #e8661c 80%, var(--ink)); }
 .lb-pt-axis { display: flex; justify-content: space-between; max-width: 560px; margin-top: 6px; font-size: 12.5px; color: var(--ink-3); }
 .lb-pt .st-table { max-width: 560px; }
-@media (max-width: 960px) { #focusBtn { display: none; } }
+@media (max-width: 960px) { #plyFocusBtn { display: none; } }
 @media (max-width: 700px) { .az-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 12px; } .az-bar a, .az-bar span { flex: none; } }
 
 /* ═════ Dec 14 cleanup: brand marks, labelled disguise, phone toolbar, tap targets ═════ */

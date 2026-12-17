@@ -37,209 +37,182 @@
 <!-- /UBG-CMP -->
 <!-- UBG-AD-LOADER -->
 <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
-<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/games.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="/assets/css/redesign.css">
 <script>try{if(localStorage.getItem('ubg_pro')==='1')document.documentElement.classList.add('ubg-pro')}catch(e){}</script>
+<!-- UBG-SHELL:boot --><link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/library.css">
+<script>(function(){var d=document.documentElement,t='light';try{if(localStorage.getItem('theme')==='dark')t='dark';if(localStorage.getItem('ubg_iso_alert_1'))d.classList.add('iso-closed');if(localStorage.getItem('ubg_focus')==='1')d.classList.add('lb-focus');}catch(e){}d.setAttribute('data-theme',t);})();</script>
+<script src="/assets/js/icons.js" defer></script><!-- /UBG-SHELL:boot -->
+<script>try{if(localStorage.getItem('ubg_focus')==='1'&&matchMedia('(min-width: 961px)').matches)document.documentElement.classList.add('lb-focus')}catch(e){}</script>
+<script src="/assets/js/camo.js"></script>
 </head>
 <body>
-
-<nav>
-  <a href="/" class="logo">UBGHyper</a>
-  <div class="nav-links">
-    <a href="/" class="active">Games</a>
-    <a href="/favorites.html">Favorites</a>
-    <a href="/stats.html">Stats</a>
-    <a href="/saves.html">Saves</a>
-    <a href="/about.html">About</a>
-    <a href="https://discord.gg/HAzcYC52Vt" target="_blank" rel="noopener" style="color:#5865F2;font-weight:600;text-decoration:none">Discord (Fixed)</a><a href="https://isotunnel.com/" target="_blank" rel="noopener" data-nav="isotunnel" style="color:var(--text);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px">isotunnel<span style="font-size:.74em;font-weight:500;color:var(--text);background:var(--surface-2,var(--border));border-radius:999px;padding:.15em .6em;line-height:1.3;white-space:nowrap">Out now</span></a>
-  </div>
-  <div class="camo-wrap">
-    <button class="camo-btn" id="camoBtn" title="Tab disguise">
-      <svg class="icon" aria-hidden="true"><use href="#icon-mask"/></svg>
-    </button>
-    <div class="camo-dropdown" id="camoDropdown"></div>
-  </div>
-  <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
-    <svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg>
-  </button>
-  <button class="nav-hamburger" id="navHamburger" aria-label="Open navigation" aria-expanded="false">
-    <svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg>
-  </button>
-</nav>
-
-<div id="plyLayout" class="ply-layout">
-<main class="ply-main">
-  <div class="container">
-
-    <!-- Breadcrumb -->
-    <header class="ply-stage-header">
-      <a href="/" class="ply-back">
-        <svg class="icon" aria-hidden="true"><use href="#icon-chevron-left"/></svg>
-        Games
-      </a>
-      <span class="ply-game-crumb"><span id="plyCrumbGame">Gun Mayham Redux</span></span>
-      <span class="ubg-backup ubg-backup-inline" hidden>Blocked? <a href="https://ubghyper.onrender.com/">Try the backup site</a></span><script>(function(){var e=document.currentScript.previousElementSibling;if(/(^|\.)onrender\.com$/.test(location.hostname))return;var a=e.querySelector("a");if(a&&/^\/games\//.test(location.pathname))a.href="https://ubghyper.onrender.com"+location.pathname;e.hidden=false})();</script>
-    </header>
-
-    <!-- Buggy warning (hidden until JS shows it) -->
-    <div role="alert" class="ply-buggy-banner" id="plyBuggyBanner" hidden>
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-        <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
-      </svg>
-      <span id="plyBuggyText">This game may have some bugs or loading issues.</span>
-      <button class="ply-buggy-dismiss" id="plyBuggyDismiss" aria-label="Dismiss">×</button>
+<!-- UBG-SHELL:skip --><a class="lb-skip" href="#main" data-shell="skip">Skip to content</a><!-- /UBG-SHELL:skip -->
+<div class="lb">
+<!-- UBG-SHELL:side --><aside class="lb-side" id="lbSide" data-shell="side" aria-label="Sidebar">
+  <a class="lb-logo" href="/"><img src="/assets/img/icon/main.svg" width="22" height="22" alt=""><span>UBGHyper</span></a>
+  <nav class="lb-group" aria-label="Main">
+    <a class="lb-item" href="/"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg><span>Games</span><span class="lb-n">726</span></a>
+    <a class="lb-item" href="/favorites.html"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg><span>Favorites</span><span class="lb-n" data-fav-count></span></a>
+    <a class="lb-item" href="/stats.html"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><span>Stats</span></a>
+    <a class="lb-item" href="/saves.html"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span>Saves</span></a>
+    <a class="lb-item" href="/about.html"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>About</span></a>
+  </nav>
+  <nav class="lb-group lb-cats" aria-label="Categories">
+    <h2>Categories</h2>
+    <div class="lb-cat-list">
+    <a class="lb-item" href="/games/cat-new.html"><span>New</span><span class="lb-n">163</span></a>
+    <a class="lb-item" href="/games/cat-fixed.html"><span>Recently fixed</span><span class="lb-n">3</span></a>
+    <a class="lb-item" href="/games/cat-action.html"><span>Action</span><span class="lb-n">228</span></a>
+    <a class="lb-item" href="/games/cat-adventure.html"><span>Adventure</span><span class="lb-n">97</span></a>
+    <a class="lb-item" href="/games/cat-arcade.html"><span>Arcade</span><span class="lb-n">224</span></a>
+    <a class="lb-item" href="/games/cat-comedy.html"><span>Comedy</span><span class="lb-n">24</span></a>
+    <a class="lb-item" href="/games/cat-fighting.html"><span>Fighting</span><span class="lb-n">18</span></a>
+    <a class="lb-item" href="/games/cat-horror.html"><span>Horror</span><span class="lb-n">57</span></a>
+    <a class="lb-item" href="/games/cat-idle.html"><span>Idle</span><span class="lb-n">20</span></a>
+    <a class="lb-item" href="/games/cat-multiplayer.html"><span>Multiplayer</span><span class="lb-n">51</span></a>
+    <a class="lb-item" href="/games/cat-physics.html"><span>Physics</span><span class="lb-n">37</span></a>
+    <a class="lb-item" href="/games/cat-platformer.html"><span>Platformer</span><span class="lb-n">90</span></a>
+    <a class="lb-item" href="/games/cat-puzzle.html"><span>Puzzle</span><span class="lb-n">114</span></a>
+    <a class="lb-item" href="/games/cat-racing.html"><span>Racing</span><span class="lb-n">53</span></a>
+    <a class="lb-item" href="/games/cat-retro.html"><span>Retro</span><span class="lb-n">19</span></a>
+    <a class="lb-item" href="/games/cat-rhythm.html"><span>Rhythm</span><span class="lb-n">23</span></a>
+    <a class="lb-item" href="/games/cat-rpg.html"><span>RPG</span><span class="lb-n">11</span></a>
+    <a class="lb-item" href="/games/cat-sandbox.html"><span>Sandbox</span><span class="lb-n">31</span></a>
+    <a class="lb-item" href="/games/cat-shooter.html" aria-current="true"><span>Shooter</span><span class="lb-n">70</span></a>
+    <a class="lb-item" href="/games/cat-simulation.html"><span>Simulation</span><span class="lb-n">66</span></a>
+    <a class="lb-item" href="/games/cat-sports.html"><span>Sports</span><span class="lb-n">42</span></a>
+    <a class="lb-item" href="/games/cat-strategy.html"><span>Strategy</span><span class="lb-n">90</span></a>
     </div>
-
-    <!-- UBG-AD:top -->
-    <!-- Stage flanked by narrow side ad rails (desktop) -->
-    <div class="stage-rails">
+  </nav>
+  <div class="lb-side-foot">
+    <a class="lb-item" href="https://discord.gg/HAzcYC52Vt" target="_blank" rel="noopener"><svg class="lb-brand lb-discord" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Discord</span></a>
+    <a class="lb-item" href="https://isotunnel.com/" target="_blank" rel="noopener" data-nav="isotunnel"><svg class="lb-brand lb-iso" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3.3" fill="none" stroke="currentColor" stroke-width="2.8"/><rect x="8.8" y="10.2" width="7.6" height="3.6" rx="1.8"/><circle cx="19.6" cy="12" r="4.1"/></svg><span>isotunnel</span><span class="lb-n lb-new">Out now</span></a>
+    <p class="ubg-backup lb-backup" hidden>Blocked at school? Try our backup site: <a href="https://ubghyper.onrender.com/">ubghyper.onrender.com</a></p><script>(function(){var e=document.currentScript.previousElementSibling;if(/(^|\.)onrender\.com$/.test(location.hostname))return;var a=e.querySelector("a");if(a&&/^\/games\//.test(location.pathname))a.href="https://ubghyper.onrender.com"+location.pathname;e.hidden=false})();</script>
+  </div>
+</aside><!-- /UBG-SHELL:side -->
+<div class="lb-main">
+<!-- UBG-SHELL:top --><header class="lb-top" data-shell="top">
+  <button class="lb-ibtn lb-menu" id="navHamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lbSide"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <form class="lb-search" action="/" role="search">
+    <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+    <label class="sr-only" for="q">Search games</label>
+    <input id="q" name="q" type="search" placeholder="Search 720+ games" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lbAc">
+    <kbd class="lb-kbd">/</kbd>
+    <div class="lb-ac" id="lbAc" role="listbox" aria-label="Suggestions" hidden></div>
+  </form>
+  <div class="lb-top-end">
+    <div class="lb-camo">
+      <button class="lb-ibtn" type="button" id="camoBtn" aria-haspopup="true" aria-expanded="false" aria-controls="camoMenu" title="Disguise this tab (`)" aria-label="Disguise this tab"><svg class="i" aria-hidden="true"><use href="#i-mask"/></svg><span class="lb-camo-l">Disguise</span></button>
+      <div class="lb-pop" id="camoMenu" hidden></div>
+    </div>
+    <button class="lb-ibtn" type="button" id="themeToggle" aria-label="Switch light or dark"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <button class="lb-btn" type="button" id="installBtn" hidden><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span>Install app</span></button>
+  </div>
+</header><!-- /UBG-SHELL:top -->
+<!-- UBG-SHELL:notice --><div class="lb-notice" id="isoAlert" data-shell="notice" role="region" aria-label="Announcement"><svg class="lb-brand lb-iso" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3.3" fill="none" stroke="currentColor" stroke-width="2.8"/><rect x="8.8" y="10.2" width="7.6" height="3.6" rx="1.8"/><circle cx="19.6" cy="12" r="4.1"/></svg><p><b>isotunnel is out now.</b> A VPN for Windows and Mac that gets you online from networks that block VPNs. Test your network free before you buy. <a href="https://isotunnel.com/" target="_blank" rel="noopener">Get isotunnel</a></p><button class="lb-ibtn" type="button" aria-label="Close announcement"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><!-- /UBG-SHELL:notice -->
+<main class="lb-content lb-content-game" id="main" tabindex="-1">
+  <div class="lb-game" id="plyLayout">
     <!-- UBG-AD:rail-left --><aside class="ad-rail ad-rail-left"><div class="ad-aads"><span class="ad-aads-label">Advertisement</span><div id="pf-24442-1" data-format="display" style="width:160px;max-width:100%;min-height:600px"><script>var r=document.currentScript&&document.currentScript.closest('.ad-rail,.ad-w728,.ad-billboard');if(!r||getComputedStyle(r).display!=='none'){window.pubfuturetag = window.pubfuturetag || [];window.pubfuturetag.push({unit: "6ac70c5b1d89de003d27669b", id: "pf-24442-1"})}</script></div></div></aside><!-- /UBG-AD:rail-left -->
+    <!-- UBG-AD:rail-right --><aside class="ad-rail ad-rail-right"><div class="ad-aads"><span class="ad-aads-label">Advertisement</span><div id="pf-24438-1" data-format="display" style="width:160px;max-width:100%;min-height:600px"><script>var r=document.currentScript&&document.currentScript.closest('.ad-rail,.ad-w728,.ad-billboard');if(!r||getComputedStyle(r).display!=='none'){window.pubfuturetag = window.pubfuturetag || [];window.pubfuturetag.push({unit: "6ac617731d89de003d24536e", id: "pf-24438-1"})}</script></div></div></aside><!-- /UBG-AD:rail-right -->
+    <div class="lb-stage">
+      <nav class="lb-crumbs" aria-label="Breadcrumb"><a href="/">Games</a><span aria-hidden="true">/</span><a href="/games/cat-shooter.html" id="plyCrumbTag">Shooter</a><span aria-hidden="true" id="plyCrumbSep">/</span><b id="plyCrumbGame">Gun Mayham Redux</b></nav>
 
-    <!-- Stage: frame + control bar -->
-    <div class="ply-stage">
+      <div class="lb-buggy" role="alert" id="plyBuggyBanner" hidden>
+        <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+        <p><b>Known problem.</b> <span id="plyBuggyText">This game may have some bugs or loading issues.</span></p>
+        <button class="lb-ibtn" type="button" id="plyBuggyDismiss" aria-label="Dismiss"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
 
-      <div class="ply-frame-wrap">
-
-        <!-- Loading overlay -->
-        <div class="ply-loading" id="plyLoading" aria-label="Loading game" role="status">
-          <div class="ply-loading-bg" id="plyLoadBg" style="background-image:url(/assets/thumbs/Gun-Mayham-Redux.webp?v=f4fd6472)"></div>
-          <div class="ply-loading-content">
-            <svg class="ply-loading-ring" viewBox="0 0 60 60" aria-hidden="true">
-              <circle class="ply-loading-track" cx="30" cy="30" r="26"/>
-              <circle class="ply-loading-arc"   cx="30" cy="30" r="26"/>
-            </svg>
-            <p class="ply-loading-name" id="plyLoadName">Gun Mayham Redux</p>
-            <div class="ply-loading-bar-wrap">
-              <div class="ply-loading-bar"></div>
-            </div>
-            <p class="ply-loading-hint" id="plyLoadHint" hidden>
-              Taking longer than usual…<br>Try refreshing if it doesn't load.
-            </p>
+      <div class="lb-player" id="plyFrame">
+        <div class="lb-load" id="plyLoading" role="status" aria-label="Loading game">
+          <div class="lb-load-bg" id="plyLoadBg" style="--thumb:url(/assets/thumbs/Gun-Mayham-Redux.webp?v=f4fd6472)"></div>
+          <div class="lb-load-in">
+            <img id="plyLoadImg" src="/assets/thumbs/Gun-Mayham-Redux.webp?v=f4fd6472" alt="" width="96" height="96">
+            <b id="plyLoadName">Gun Mayham Redux</b>
+            <span class="lb-load-bar" aria-hidden="true"><i></i></span>
+            <p id="plyLoadHint" hidden>Taking longer than usual. Try refreshing if it doesn't load.</p>
           </div>
         </div>
-
-        <!-- Game iframe -->
         <iframe
           id="plyIframe"
-          class="ply-iframe"
           title="Gun Mayham Redux — UBGHyper"
           allow="fullscreen; autoplay"
           allowfullscreen
           sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-top-navigation-by-user-activation allow-popups"
         ></iframe>
+      </div>
 
-      </div><!-- /.ply-frame-wrap -->
-
-      <!-- Control bar -->
-      <div class="ply-ctrl-bar" id="plyCtrlBar">
-
-        <span class="ply-ctrl-title" id="plyCtrlTitle">Gun Mayham Redux</span>
-        <span class="ply-ctrl-tag"   id="plyCtrlTag">Shooter</span>
-        <span class="ply-ctrl-sep"   aria-hidden="true"></span>
-
-        <button class="ply-ctrl-btn ply-ctrl-btn-primary" id="plyFullscreen" title="Fullscreen (F)" aria-label="Fullscreen">
-          <svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg> Fullscreen
-        </button>
-        <button class="ply-ctrl-btn" id="plyRestart" title="Restart (R)" aria-label="Restart game">
-          <svg class="icon" aria-hidden="true"><use href="#icon-redo"/></svg> Restart
-        </button>
-        <button class="ply-ctrl-btn ply-ctrl-btn-icon" id="plyFocusBtn" title="Focus mode — hide details panel" aria-label="Toggle focus mode">
-          <svg class="icon" aria-hidden="true"><use href="#icon-theater"/></svg>
-        </button>
-
-        <span class="ply-ctrl-spacer" aria-hidden="true"></span>
-
-        <button class="ply-ctrl-btn" id="plyFavBtn" title="Add to favourites" aria-label="Favourite this game">
-          <svg class="icon" aria-hidden="true"><use href="#icon-heart-outline"/></svg> Favourite
-        </button>
-        <button class="ply-ctrl-btn" id="plyShareBtn" title="Share" aria-label="Share this game">
-          <svg class="icon" aria-hidden="true"><use href="#icon-share"/></svg> Share
-        </button>
-        <button class="ply-ctrl-btn" id="plyPopout" title="Open in new tab" aria-label="Open game in new tab">
-          <svg class="icon" aria-hidden="true"><use href="#icon-popout"/></svg>
-        </button>
-
-        <span class="ply-ctrl-sep" aria-hidden="true"></span>
-
-        <span class="ply-ctrl-timer" aria-label="Session timers">
-          <span id="plyActiveTime">0:00</span>
-          <span class="ply-ctrl-timer-sep" aria-hidden="true">/</span>
-          <span id="plyOpenTime" class="ply-ctrl-timer-dim">0:00</span>
-        </span>
-
-        <div class="ply-shortcut-wrap">
-          <button class="ply-ctrl-btn ply-shortcut-btn" id="plyShortcutBtn" title="Keyboard shortcuts" aria-label="Keyboard shortcuts">?</button>
-          <div class="ply-shortcut-pop" id="plyShortcutPop" hidden>
-            <p class="ply-shortcut-title">Shortcuts</p>
-            <table class="ply-shortcut-table">
-              <tbody>
-                <tr><td><kbd>F</kbd></td><td>Fullscreen</td></tr>
-                <tr><td><kbd>R</kbd></td><td>Restart game</td></tr>
-                <tr><td><kbd>`</kbd></td><td>Tab disguise</td></tr>
-              </tbody>
-            </table>
+      <div class="lb-bar" id="plyCtrlBar" data-fav-surface="player">
+        <div class="lb-bar-game"><img id="plyCtrlImg" src="/assets/thumbs/Gun-Mayham-Redux.webp?v=f4fd6472" alt="" width="34" height="34"><div><b id="plyCtrlTitle">Gun Mayham Redux</b><span id="plyCtrlTag">Shooter</span></div></div>
+        <button class="lb-btn solid" type="button" id="plyFullscreen" title="Fullscreen (F)"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg><span>Fullscreen</span></button>
+        <button class="lb-btn" type="button" id="plyRestart" title="Restart (R)"><svg class="i" aria-hidden="true"><use href="#i-restart"/></svg><span>Restart</span></button>
+        <button class="lb-btn" type="button" id="plyFocusBtn" aria-pressed="false" title="Focus mode: hide the menu and let the game fill the space"><svg class="i" aria-hidden="true"><use href="#i-wide"/></svg><span>Focus</span></button>
+        <span class="lb-sp"></span>
+        <button class="lb-btn lb-fav-btn" type="button" id="plyFavBtn" data-fav="Gun-Mayham-Redux" aria-pressed="false" aria-label="Favorite"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg><span>Favorite</span></button>
+        <button class="lb-ibtn" type="button" id="plyShareBtn" aria-label="Copy link to this game" title="Copy link"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg></button>
+        <button class="lb-ibtn" type="button" id="plyPopout" aria-label="Open the game in a new tab" title="Open in a new tab"><svg class="i" aria-hidden="true"><use href="#i-external"/></svg></button>
+        <span class="lb-time" aria-label="Session timers" title="Time playing / time on this page"><span id="plyActiveTime">00:00</span><span class="lb-time-dim"> / <span id="plyOpenTime">00:00</span></span></span>
+        <div class="lb-help">
+          <button class="lb-ibtn" type="button" id="plyShortcutBtn" aria-haspopup="true" aria-expanded="false" aria-controls="plyShortcutPop" aria-label="Keyboard shortcuts"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg></button>
+          <div class="lb-pop lb-keys" id="plyShortcutPop" hidden>
+            <p class="lb-pop-h">Keyboard shortcuts</p>
+            <dl><div><dt><kbd>F</kbd></dt><dd>Fullscreen</dd></div><div><dt><kbd>R</kbd></dt><dd>Restart game</dd></div><div><dt><kbd>`</kbd></dt><dd>Tab disguise</dd></div></dl>
+            <p class="lb-pop-note">These work when the game isn't focused. Click outside the game first.</p>
           </div>
         </div>
-
-      </div><!-- /.ply-ctrl-bar -->
-
-    </div><!-- /.ply-stage -->
-    <!-- UBG-AD:rail-right --><aside class="ad-rail ad-rail-right"><div class="ad-aads"><span class="ad-aads-label">Advertisement</span><div id="pf-24438-1" data-format="display" style="width:160px;max-width:100%;min-height:600px"><script>var r=document.currentScript&&document.currentScript.closest('.ad-rail,.ad-w728,.ad-billboard');if(!r||getComputedStyle(r).display!=='none'){window.pubfuturetag = window.pubfuturetag || [];window.pubfuturetag.push({unit: "6ac617731d89de003d24536e", id: "pf-24438-1"})}</script></div></div></aside><!-- /UBG-AD:rail-right -->
-    </div>
-    <!-- Mobile/tablet banner (320x50). Fills the slot where the 970x250
-         billboard (min-width 1000px) and the 120x600 rails are hidden by their
-         breakpoints, so narrow viewports are no longer zero-inventory. -->
-    <!-- UBG-AD:mobile -->
-<!-- /.stage-rails -->
-
-    <!-- Ad slot below game (empty = hidden via CSS) -->
-    <div class="ply-ad-below" id="adBelowGame">
-      <!-- UBG-AD:strip --><div class="ad-aads ad-strip"><span class="ad-aads-label">Advertisement</span><div id="pf-24488-1" data-format="display" style="width:100%;max-width:728px;min-height:50px;margin:0 auto"><script>{window.pubfuturetag = window.pubfuturetag || [];window.pubfuturetag.push({unit: "6acb596a423062003d124259", id: "pf-24488-1"})}</script></div></div><!-- /UBG-AD:strip -->
-    </div>
-
-    <!-- Details: about card + sidebar -->
-    <div class="ply-details" id="plyDetails">
-
-      <!-- About card — skeleton shown until JS replaces it -->
-      <div class="ply-about" id="plyAboutCard" aria-live="polite">
-        <p class="ply-about-title" id="plyGameTitle">Gun Mayham Redux</p>
-        <p class="ply-about-author">Developed by J. A. Games</p>
-        <div class="ply-about-tags"><a href="/games/cat-shooter.html" class="ply-about-tag">Shooter</a><a href="/games/cat-action.html" class="ply-about-tag">Action</a><a href="/games/cat-multiplayer.html" class="ply-about-tag">Multiplayer</a></div>
-        <p class="ply-about-desc" id="plyDesc">Enhanced Gun Mayham with improved graphics! Campaign missions and multiplayer with updated mechanics.</p>
       </div>
 
-      <!-- Sidebar: recommendations + ad -->
-      <div class="ply-sidebar">
-        <!-- 300x250 beside the game info: the multi-size unit that used to sit above the player -->
-        <!-- UBG-AD:sidebar-top --><div class="ad-aads"><span class="ad-aads-label">Advertisement</span><div id="pf-24431-1" data-format="audio" style="width:300px;max-width:100%;min-height:250px"><script>{window.pubfuturetag = window.pubfuturetag || [];window.pubfuturetag.push({unit: "6ac5c8351d89de003d23943d", id: "pf-24431-1"})}</script></div></div><!-- /UBG-AD:sidebar-top -->
-        <div class="ply-rec-card" id="plyRecCard">
-          <p class="ply-rec-title">More like this</p>
-          <div class="ply-rec-list" id="plyRecList"><a href="/games/Gun-Mayham-2.html" class="ply-rec-item">
-      <img class="ply-rec-thumb" src="/assets/thumbs/Gun-Mayham-2.webp?v=2951e67b" alt="Gun Mayham 2" width="44" height="44" loading="lazy" decoding="async" onerror="this.style.display='none'">
-      <div class="ply-rec-info"><p class="ply-rec-name">Gun Mayham 2</p><p class="ply-rec-tag">Shooter</p></div>
-    </a><a href="/games/Astro-Survivors.html" class="ply-rec-item">
-      <img class="ply-rec-thumb" src="/assets/thumbs/Astro-Survivors.webp?v=50d9d603" alt="Astro Survivors" width="44" height="44" loading="lazy" decoding="async" onerror="this.style.display='none'">
-      <div class="ply-rec-info"><p class="ply-rec-name">Astro Survivors</p><p class="ply-rec-tag">Action</p></div>
-    </a><a href="/games/Brawl-Stars.html" class="ply-rec-item">
-      <img class="ply-rec-thumb" src="/assets/thumbs/Brawl-Stars.webp?v=1e067027" alt="Brawl Stars" width="44" height="44" loading="lazy" decoding="async" onerror="this.style.display='none'">
-      <div class="ply-rec-info"><p class="ply-rec-name">Brawl Stars</p><p class="ply-rec-tag">Action</p></div>
-    </a><a href="/games/Ragdoll-Archers.html" class="ply-rec-item">
-      <img class="ply-rec-thumb" src="/assets/thumbs/Ragdoll-Archers.webp?v=c253e4f8" alt="Ragdoll Archers" width="44" height="44" loading="lazy" decoding="async" onerror="this.style.display='none'">
-      <div class="ply-rec-info"><p class="ply-rec-name">Ragdoll Archers</p><p class="ply-rec-tag">Action</p></div>
-    </a></div>
+      <div class="lb-strip"><!-- UBG-AD:strip --><div class="ad-aads ad-strip"><span class="ad-aads-label">Advertisement</span><div id="pf-24488-1" data-format="display" style="width:100%;max-width:728px;min-height:50px;margin:0 auto"><script>{window.pubfuturetag = window.pubfuturetag || [];window.pubfuturetag.push({unit: "6acb596a423062003d124259", id: "pf-24488-1"})}</script></div></div><!-- /UBG-AD:strip --></div>
+      <p class="lb-backup-line ubg-backup" hidden>Game not loading? <a href="https://ubghyper.onrender.com/">Try it on the backup site</a></p><script>(function(){var e=document.currentScript.previousElementSibling;if(/(^|\.)onrender\.com$/.test(location.hostname))return;var a=e.querySelector("a");if(a&&/^\/games\//.test(location.pathname))a.href="https://ubghyper.onrender.com"+location.pathname;e.hidden=false})();</script>
+    </div>
+
+    <div class="lb-game-body" id="plyDetails">
+      <article class="lb-info" id="plyAboutCard">
+        <h1 class="lb-gname" id="plyGameTitle">Gun Mayham Redux <span class="lb-gname-suffix">Unblocked</span></h1>
+        <p class="lb-by" id="plyBy">Developed by J. A. Games</p>
+        <p class="lb-lede" id="plyDesc">Enhanced Gun Mayham with improved graphics! Campaign missions and multiplayer with updated mechanics.</p>
+        <div class="lb-tags" id="plyTags"><a href="/games/cat-shooter.html">Shooter</a><a href="/games/cat-action.html">Action</a><a href="/games/cat-multiplayer.html">Multiplayer</a></div>
+        <a class="lb-tips" href="#plySeo" id="plyInfoLink">Tips &amp; FAQ</a>
+        <div class="lb-rate">
+          <div class="lb-stars" role="group" aria-label="Rate this game"><button type="button" data-star="5" aria-pressed="false" aria-label="5 stars"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></button><button type="button" data-star="4" aria-pressed="false" aria-label="4 stars"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></button><button type="button" data-star="3" aria-pressed="false" aria-label="3 stars"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></button><button type="button" data-star="2" aria-pressed="false" aria-label="2 stars"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></button><button type="button" data-star="1" aria-pressed="false" aria-label="1 star"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></button></div>
+          <span id="plyRateAgg" aria-live="polite">Rate this game</span>
         </div>
-        <!-- UBG-AD:sidebar --><div class="ad-aads"><span class="ad-aads-label">Advertisement</span><div id="pf-24432-1" data-format="audio" style="width:300px;max-width:100%;min-height:250px"><script>{window.pubfuturetag = window.pubfuturetag || [];window.pubfuturetag.push({unit: "6ac5c9071d89de003d2397e0", id: "pf-24432-1"})}</script></div></div><!-- /UBG-AD:sidebar -->
-      </div>
-
-    </div><!-- /.ply-details -->
-
-    <!-- SEO content: About / How to play / FAQ -->
-    <div class="gp-seo">
-      <section class="hub-intro">
-        <h1 class="gp-seo-h1">Gun Mayham Redux Unblocked</h1>
-        <h2 class="hub-intro-title">About Gun Mayham Redux</h2>
+        <section class="lb-pt" id="plyChartSection" aria-labelledby="ptH" data-game="Gun-Mayham-Redux"><div class="lb-pt-head"><h2 id="ptH">Your playtime</h2></div><p class="lb-pt-empty">This is your first session. Time starts counting as you play.</p></section>
+        <script>
+        // Before first paint: a returning player's chart is taller than the first-session line, so its box is
+        // reserved now and nothing below moves when play-new.js draws it.
+        (function () {
+          var s = document.getElementById('plyChartSection');
+          var u = s.getAttribute('data-game') || new URLSearchParams(location.search).get('game');
+          try {
+            var d = (JSON.parse(localStorage.getItem('ubg_pt') || '{}') || {})[u];
+            if (d && Object.keys(d).some(function (k) { return +d[k] > 0; })) s.classList.add('has-pt');
+          } catch (e) {}
+        })();
+        </script>
+      </article>
+      <aside class="lb-side-col" aria-label="More games">
+        <div class="lb-up" id="plyRecCard"><h2>More like this</h2><div id="plyRecList"><a class="lb-row" href="/games/Gun-Mayham-2.html"><img src="/assets/thumbs/Gun-Mayham-2.webp?v=2951e67b" alt="" width="44" height="44" loading="lazy" decoding="async" onerror="this.remove()"><div><b>Gun Mayham 2</b><span>Shooter</span></div></a><a class="lb-row" href="/games/Astro-Survivors.html"><img src="/assets/thumbs/Astro-Survivors.webp?v=50d9d603" alt="" width="44" height="44" loading="lazy" decoding="async" onerror="this.remove()"><div><b>Astro Survivors</b><span>Action</span></div></a><a class="lb-row" href="/games/Brawl-Stars.html"><img src="/assets/thumbs/Brawl-Stars.webp?v=1e067027" alt="" width="44" height="44" loading="lazy" decoding="async" onerror="this.remove()"><div><b>Brawl Stars</b><span>Action</span></div></a><a class="lb-row" href="/games/Ragdoll-Archers.html"><img src="/assets/thumbs/Ragdoll-Archers.webp?v=c253e4f8" alt="" width="44" height="44" loading="lazy" decoding="async" onerror="this.remove()"><div><b>Ragdoll Archers</b><span>Action</span></div></a></div></div>
+        <!-- UBG-AD:sidebar-top --><div class="ad-aads lb-ad-a"><span class="ad-aads-label">Advertisement</span><div id="pf-24431-1" data-format="audio" style="width:300px;max-width:100%;min-height:250px"><script>{window.pubfuturetag = window.pubfuturetag || [];window.pubfuturetag.push({unit: "6ac5c8351d89de003d23943d", id: "pf-24431-1"})}</script></div></div><!-- /UBG-AD:sidebar-top -->
+        <!-- UBG-AD:sidebar --><div class="ad-aads lb-ad-b"><span class="ad-aads-label">Advertisement</span><div id="pf-24432-1" data-format="audio" style="width:300px;max-width:100%;min-height:250px"><script>{window.pubfuturetag = window.pubfuturetag || [];window.pubfuturetag.push({unit: "6ac5c9071d89de003d2397e0", id: "pf-24432-1"})}</script></div></div><!-- /UBG-AD:sidebar -->
+        <script>
+        // The 300x250s stick under the top bar only once an ad has filled them: an empty box that follows the
+        // reader is worse than none. Same "filled" test as the collapse script in the ad block.
+        (function () {
+          var col = document.currentScript.parentNode;
+          function filled(w) { return [].some.call(w.querySelectorAll('iframe,img,ins,video'), function (e) { var r = e.getBoundingClientRect(); return r.width > 20 && r.height > 20; }); }
+          [].forEach.call(col.querySelectorAll(':scope > .ad-aads'), function (w) {
+            var check = function () { w.classList.toggle('is-filled', filled(w)); };
+            new MutationObserver(function () { requestAnimationFrame(check); }).observe(w, { childList: true, subtree: true, attributes: true });
+            addEventListener('load', check);
+          });
+        })();
+        </script>
+      </aside>
+      <div class="lb-prose lb-seo" id="plySeo">
+      <section>
+        <h2>About Gun Mayham Redux</h2>
       <p>Enhanced Gun Mayham with improved graphics! Campaign missions and multiplayer with updated mechanics.</p>
       <p>Gun Mayham Redux sits among UBGHyper's most-played shooters thanks to fast rounds and instant restarts.</p>
       <p>If you like Gun Mayham Redux, try <a href="Gun-Mayham-2.html">Gun Mayham 2</a>, <a href="Astro-Survivors.html">Astro Survivors</a> and <a href="Brawl-Stars.html">Brawl Stars</a> — more shooter games to play next.</p>
@@ -251,47 +224,34 @@
         <li><strong>Platform:</strong> Web browser &mdash; Chromebook, Windows, Mac &amp; Linux</li>
         <li><strong>Price:</strong> Free to play, no sign-up</li>
       </ul>
-        <p class="gp-byline">Developed by J. A. Games</p>
       </section>
 
-      <section class="lp-faq" aria-label="Gun Mayham Redux FAQ">
-        <h2 class="hub-intro-title">Frequently asked questions</h2>
-        <details class="lp-faq-item"><summary>Is Gun Mayham Redux unblocked at school?</summary><p>Yes — Gun Mayham Redux loads straight in the browser, which is why it gets through most school filters. If the tab needs disguising, press the backtick key to camouflage it.</p></details><details class="lp-faq-item"><summary>Do I aim with the mouse in Gun Mayham Redux?</summary><p>Gun Mayham Redux typically uses the mouse to aim and shoot, with WASD or the arrow keys to move. It loads ready to play — no configuration required.</p></details><details class="lp-faq-item"><summary>Do I need to download Gun Mayham Redux?</summary><p>No — Gun Mayham Redux loads instantly in your browser tab. There's nothing to install.</p></details><details class="lp-faq-item"><summary>Is Gun Mayham Redux free?</summary><p>Yes, Gun Mayham Redux is 100% free on UBGHyper — no sign-up and no payment.</p></details><details class="lp-faq-item"><summary>Is Gun Mayham Redux safe to play?</summary><p>Gun Mayham Redux runs in a clean iframe at UBGHyper with no pop-up ads, no malware, and no third-party redirects.</p></details>
+      <section aria-label="Gun Mayham Redux FAQ">
+        <h2>Frequently asked questions</h2>
+        <details><summary>Is Gun Mayham Redux unblocked at school?</summary><p>Yes — Gun Mayham Redux loads straight in the browser, which is why it gets through most school filters. If the tab needs disguising, press the backtick key to camouflage it.</p></details><details><summary>Do I aim with the mouse in Gun Mayham Redux?</summary><p>Gun Mayham Redux typically uses the mouse to aim and shoot, with WASD or the arrow keys to move. It loads ready to play — no configuration required.</p></details><details><summary>Do I need to download Gun Mayham Redux?</summary><p>No — Gun Mayham Redux loads instantly in your browser tab. There's nothing to install.</p></details><details><summary>Is Gun Mayham Redux free?</summary><p>Yes, Gun Mayham Redux is 100% free on UBGHyper — no sign-up and no payment.</p></details><details><summary>Is Gun Mayham Redux safe to play?</summary><p>Gun Mayham Redux runs in a clean iframe at UBGHyper with no pop-up ads, no malware, and no third-party redirects.</p></details>
       </section>
-      <section class="hub-intro gp-explore" aria-label="More unblocked games">
-        <h2 class="hub-intro-title">More free unblocked games</h2>
+      <section aria-label="More unblocked games">
+        <h2>More free unblocked games</h2>
         <p>More shooter games to try: <a href="/games/Gunblood.html">Gunblood</a>, <a href="/games/GunBuild.html">GunBuild.io</a>, <a href="/games/gunspin.html">GunSpin</a>, <a href="/games/Half-Life.html">Half Life</a>, <a href="/games/Half-Life-Opposing-Force.html">Half-Life: Opposing Force</a>, <a href="/games/Krunker.html">Krunker</a>.</p>
         <p>Enjoyed Gun Mayham Redux? Browse more <a href="/games/cat-shooter.html">Shooter games</a> or the <a href="/all-games.html">full A–Z game list</a>, and explore our collections: <a href="/cool-ubg-games.html">Cool UBG Games</a>, <a href="/free-online-games.html">free online games</a>, <a href="/unblocked-games-chromebook.html">games for Chromebook</a> and <a href="/minecraft-unblocked.html">Minecraft unblocked</a>.</p>
       </section>
-    </div>
-
-
-  </div><!-- /.container -->
-</main>
-</div><!-- /#plyLayout -->
-
-<footer>
-  <div class="footer-inner">
-    <p>&copy; 2026 UBGHyper</p>
-    <div class="footer-links">
-      <a href="/">Games</a>
-      <a href="/favorites.html">Favorites</a>
-      <a href="/stats.html">Stats</a>
-      <a href="/saves.html">Saves</a>
-      <a href="/about.html">About</a>
-      <a href="/privacy.html">Privacy</a>
-      <a href="/contact.html">Contact</a>
-      <a href="https://github.com/UBGHyper" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </div>
   </div>
-</footer>
-
-<script>window.gameUrl = 'Gun-Mayham-Redux';</script>
-<script src="/assets/js/icons.js"></script>
-<script src="/assets/js/camo.js"></script>
+<!-- UBG-SHELL:foot --><footer class="lb-foot" data-shell="foot">
+  <span>&copy; 2026 UBGHyper</span>
+  <span class="lb-foot-links"><a href="/">Games</a><a href="/favorites.html">Favorites</a><a href="/stats.html">Stats</a><a href="/saves.html">Saves</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a><a href="https://github.com/UBGHyper" target="_blank" rel="noopener">GitHub</a><a href="/all-games.html">All games A–Z</a></span>
+  <div class="lb-foot-seo"><a href="/unblocked-games-66.html">UG 66</a><a href="/unblocked-games-67.html">UG 67</a><a href="/unblocked-games-76.html">UG 76</a><a href="/unblocked-games-77.html">UG 77</a><a href="/unblocked-games-6x.html">UG 6X</a><a href="/unblocked-games-wtf.html">UG WTF</a><a href="/unblocked-games-premium.html">UG Premium</a><a href="/unblocked-games-chromebook.html">Chromebook Games</a><a href="/github-unblocked-games.html">GitHub Unblocked</a><a href="/game-websites.html">Game Websites</a><a href="/cool-ubg-games.html">Cool UBG</a><a href="/free-online-games.html">Free Online Games</a></div>
+</footer><!-- /UBG-SHELL:foot -->
+</main>
+</div>
+</div>
+<script>window.gameUrl = "Gun-Mayham-Redux";</script>
+<script src="/assets/js/search-core.js" defer></script>
+<script src="/assets/js/cards.js" defer></script>
 <script src="/assets/js/utils.js" defer></script>
+<script src="/assets/js/shell.js" defer></script>
 <script src="/assets/js/play-new.js" defer></script>
 <script src="/assets/js/filter-poll.js" defer></script>
-
 </body>
 </html>

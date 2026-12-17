@@ -231,6 +231,66 @@ CHECKS.push({ path: '/', when: 'seeded', run: async page => {
   return bad;
 } });
 
+// Task 12: game pages. The player and its control bar fit the window at scroll 0 on laptops, no ad sits above
+// the player, the side column's 300x250s turn sticky only once filled (never on phones or short windows), and
+// on phones "More like this" comes before the write-up. The banner and the recommendations are in the raw HTML.
+const GAME_PROBE = `(() => {
+  const r = s => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return { top: b.top, bottom: b.bottom, left: b.left, right: b.right }; };
+  const player = r('.lb-player'), bar = r('#plyCtrlBar');
+  const above = player ? [...document.querySelectorAll('.ad-aads')].filter(a => getComputedStyle(a).display !== 'none' && a.getBoundingClientRect().height > 0 && a.getBoundingClientRect().bottom <= player.top + 1)
+    .map(a => a.className) : [];
+  return { W: innerWidth, H: innerHeight, player, bar, above, recs: r('#plyRecCard'), seo: r('#plySeo') };
+})()`;
+const fillSide = `(() => {
+  for (const pf of document.querySelectorAll('.lb-side-col > .ad-aads [id^="pf-"]')) {
+    const f = document.createElement('iframe'); f.width = 300; f.height = 250; f.style.cssText = 'display:block;width:300px;height:250px;border:0'; pf.appendChild(f);
+  }
+})()`;
+const sideState = `[...document.querySelectorAll('.lb-side-col > .ad-aads')].map(a => ({ filled: a.classList.contains('is-filled'), pos: getComputedStyle(a).position }))`;
+const rawOf = p => fs.readFileSync(path.join(ROOT, decodeURIComponent(p)), 'utf8');
+const gameEach = async page => {
+  const r = await page.evaluate(GAME_PROBE);
+  const bad = [];
+  const inside = b => b && b.top >= 0 && b.left >= 0 && b.bottom <= r.H + 0.5 && b.right <= r.W + 0.5;
+  if ((r.W === 1366 && r.H === 768) || (r.W === 1920 && r.H === 1080)) {
+    if (!inside(r.player)) bad.push(`player not fully on screen at scroll 0 (${r.player ? `${Math.round(r.player.top)}..${Math.round(r.player.bottom)}` : 'missing'})`);
+    if (!inside(r.bar)) bad.push(`control bar not fully on screen at scroll 0 (${r.bar ? `${Math.round(r.bar.top)}..${Math.round(r.bar.bottom)}` : 'missing'})`);
+  }
+  if (r.above.length) bad.push(`ad above the player: ${r.above.join(', ')}`);
+  if (r.W < 960) {
+    if (!r.recs || !r.seo || r.recs.top >= r.seo.top) bad.push('"More like this" is not before the write-up on a phone');
+    await page.evaluate(fillSide);
+    await sleep(400);
+    const s = await page.evaluate(sideState);
+    if (s.some(x => x.pos === 'sticky')) bad.push(`a filled side ad is sticky at ${r.W}px (never below 960px)`);
+  }
+  return bad;
+};
+const gameSeeded = entry => async page => {
+  const bad = [];
+  const html = rawOf(entry.path);
+  const list = (html.match(/id="plyRecList"[^>]*>([\s\S]*?)<\/div>\s*<\/div>/) || [])[1] || '';
+  const recLinks = (list.match(/<a [^>]*href="\/games\//g) || []).length;
+  if (recLinks < 3) bad.push(`#plyRecList holds ${recLinks} links in the HTML (want at least 3)`);
+  const slug = entry.path.replace(/^\/games\/|\.html$/g, '');
+  const g = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'games.json'), 'utf8')).find(x => x.url === decodeURIComponent(slug));
+  if (g && g.status === 'buggy') {
+    const tag = (html.match(/<[^>]*id="plyBuggyBanner"[^>]*>/) || [''])[0];
+    const note = String(g.statusnote || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    if (!tag || /\shidden\b/.test(tag)) bad.push('buggy banner is hidden in the HTML');
+    if (note && !html.includes(note)) bad.push('buggy banner lacks the statusnote in the HTML');
+  }
+  const before = await page.evaluate(sideState);
+  if (!before.length) bad.push('no .lb-side-col > .ad-aads');
+  if (before.some(x => x.filled || x.pos === 'sticky')) bad.push('an unfilled side ad is sticky');
+  await page.evaluate(fillSide);
+  await sleep(400);
+  const after = await page.evaluate(sideState);
+  if (after.some(x => !x.filled || x.pos !== 'sticky')) bad.push(`filled side ads: ${JSON.stringify(after)} (want .is-filled and sticky)`);
+  return bad;
+};
+for (const e of gamePages()) CHECKS.push({ path: e.path, when: 'each', run: gameEach }, { path: e.path, when: 'seeded', run: gameSeeded(e) });
+
 const PROBE = `(() => {
   const out = {};
   const W = innerWidth;

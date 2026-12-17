@@ -165,6 +165,9 @@ function render(placement, cfg) {
     placement === 'billboard' && 'ad-billboard',
     placement === 'top' && 'ad-top',
     placement === 'strip' && 'ad-strip',
+    // The game page's side column: each 300x250 sticks once filled, the first at 80px, the second under it.
+    placement === 'sidebar-top' && 'lb-ad-a',
+    placement === 'sidebar' && 'lb-ad-b',
     cfg.net !== 'mondiad' && cfg.w >= 728 && !cfg.allWidths && 'ad-w728'].filter(Boolean).join(' ');
   const inner = `<div class="${cls}"><span class="ad-aads-label">Advertisement</span>${unitHtml(placement, cfg)}</div>`;
   // The side class places a rail in the Library layout (.ad-rail-left shows from 1600px, .ad-rail-right from 1100px).
