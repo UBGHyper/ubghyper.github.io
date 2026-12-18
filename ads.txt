@@ -219,6 +219,7 @@ admixer.net, a4fc102e-449c-483d-bdf8-b2a476a3f3bd, RESELLER
 admixer.net, b5fb4ccc-45ce-4ef8-b4db-cd13f85c2aaa, DIRECT
 admixer.net, eab09ea6-bcf7-4eff-965d-b4f43962c73c, RESELLER
 admixer.net,0cc7386a-d5a3-4b90-aeeb-3e67f8fe,DIRECT
+adplify.ai, 793423, DIRECT
 adpone.com, 1813bfe577448f6ef478, DIRECT
 adpone.com, 61be5eee3dd8b0e54861, DIRECT
 adpone.com, a40cc036446e3a4a6da8, DIRECT
@@ -372,6 +373,7 @@ appnexus.com, 16696, DIRECT, f5ab79cb980f11d1
 appnexus.com, 17019, RESELLER, f5ab79cb980f11d1
 appnexus.com, 1752, RESELLER, f5ab79cb980f11d1
 appnexus.com, 17553, RESELLER, f5ab79cb980f11d1
+appnexus.com, 17564, RESELLER, f5ab79cb980f11d1
 appnexus.com, 1908, RESELLER, f5ab79cb980f11d1
 appnexus.com, 1908, RESELLER, f5ab79cb980f11d1
 appnexus.com, 2741, RESELLER, f5ab79cb980f11d1
@@ -628,6 +630,7 @@ eskimi.com,2020000030,RESELLER
 eskimi.com,2020000186,RESELLER
 firstimpression.io, 5013, RESELLER
 firstimpression.io, 5173, RESELLER
+firstimpression.io, 5174, RESELLER
 flashb.id, 03c8e749-23dd-54bc-956c-1103538f4adf, RESELLER
 flashb.id, 0f58f4fc-0e6a-5ec4-9979-3845cebc7e3f, RESELLER
 flashb.id, 1c826ce8-eb3c-5ed6-b5ed-c3bb495982eb, RESELLER
@@ -877,6 +880,7 @@ harrenmedia.com, har-1043, DIRECT
 hcodemedia.com, 793, RESELLER
 headerbiddr.com,127,DIRECT
 headerbiddr.com,278,DIRECT
+hispanoads.es, 10081, DIRECT
 hyperad.tech, 150, RESELLER
 hyperad.tech, 215, RESELLER
 ignitemediatech.com, pub_61112, RESELLER
@@ -1014,6 +1018,7 @@ kargo.com,8955,DIRECT
 kickads.mobi,49,DIRECT
 kickads.mobi,62,DIRECT
 kodigital.io, KO100037, RESELLER
+kodigital.io, KO100038, RESELLER
 krushmedia.com, AJxF6R192a9M6CaTvK, RESELLER
 krushmedia.com, AJxF6R572a9M6CaTvK, RESELLER
 krushmedia.com, AJxF6R621a9M6CaTvK, RESELLER
@@ -1237,6 +1242,7 @@ ogury.com,534c7459-fba8-48b1-82d1-9a6c008551ea,RESELLER
 ogury.com,59f3cec0-fbc5-4c21-b9a7-e475ec9dcda1,RESELLER
 ogury.com,85414278-222b-4ad7-81e8-0095a1955163,RESELLER
 omgstudios.com, 301020262, RESELLER
+omgstudios.com, 301020263, RESELLER
 omni-dex.io, 100069, DIRECT
 omni-dex.io, 100115, DIRECT
 omni-dex.io, 100119, RESELLER
@@ -1635,6 +1641,7 @@ richaudience.com, HLWr9WfM73, RESELLER
 richaudience.com, IzJp6ykuQS, RESELLER
 richaudience.com, JAHJ4YZq4O, RESELLER
 richaudience.com, NtMZGaQQTT, RESELLER
+richaudience.com, PHBrX9oqyT, RESELLER
 richaudience.com, PJgvK4kTic, RESELLER
 richaudience.com, UkO03TguJm, DIRECT
 richaudience.com, VUWZwLAio1, DIRECT
