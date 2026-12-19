@@ -120,7 +120,9 @@ async function get(path) {
     const r = await get('/sitemap.xml');
     check('sitemap is served', r.status === 200, r.status);
     const locs = [...r.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-    check(`sitemap has the expected URL count (${locs.length})`, locs.length > 600 && locs.length < 700, locs.length);
+    // Compare with the sitemap this checkout pushed: the old fixed 600..700 range went stale as games were added.
+    const local = (require('fs').readFileSync(require('path').join(__dirname, '..', 'sitemap.xml'), 'utf8').match(/<loc>/g) || []).length;
+    check(`sitemap has the expected URL count (${locs.length}, pushed ${local})`, locs.length === local && locs.length > 600, locs.length);
     check('sitemap contains no /index.html', !locs.some(l => l.endsWith('/index.html')), locs.filter(l => l.endsWith('/index.html')));
     // Match the player path, not the substring — "SMB1-Web-Gameplay.html" is a
     // legitimate game slug that ends in "play.html".
