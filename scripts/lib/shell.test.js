@@ -121,6 +121,18 @@ test('apply fills every marker pair, and applying twice gives the same bytes', (
   assert.match(once, /<main id="main">hi<!--/);
 });
 
+test('apply keeps a CRLF page in CRLF, so --check passes on a Windows checkout', () => {
+  const page = (`<html><head>${MARKERS.boot[0]}${MARKERS.boot[1]}</head>\n<body>\n` +
+    ['skip', 'side', 'top', 'notice'].map(k => `${MARKERS[k][0]}old${MARKERS[k][1]}`).join('\n') +
+    `\n<main>${MARKERS.foot[0]}old${MARKERS.foot[1]}</main>\n</body></html>\n`).replace(/\n/g, '\r\n');
+  const parts = shell({ current: 'about' });
+  const once = applyShell(page, parts);
+  assert.doesNotMatch(once, /[^\r]\n/, 'a bare LF crept into a CRLF page');
+  assert.equal(applyShell(once, parts), once);
+  // and an LF page stays LF
+  assert.doesNotMatch(applyShell(page.replace(/\r\n/g, '\n'), parts), /\r/);
+});
+
 test('apply refuses a page with a missing or doubled marker', () => {
   assert.throws(() => applyShell('<html><body>no markers</body></html>', shell()), /UBG-SHELL:boot/);
   const doubled = Object.values(MARKERS).map(([a, b]) => a + b).join('') + MARKERS.side[0] + MARKERS.side[1];

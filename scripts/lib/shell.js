@@ -126,6 +126,10 @@ function renderShell({ current = '', currentKind = 'page', games, now = new Date
 }
 
 function applyShell(html, parts) {
+  // Keep the page's own line endings: a Windows checkout is CRLF, the rendered parts are LF, and a mixed file
+  // made --check report every page as stale on launch day.
+  const crlf = /\r\n/.test(html);
+  const eol = s => (crlf ? s.replace(/\r?\n/g, '\r\n') : s.replace(/\r\n/g, '\n'));
   let out = html;
   for (const [k, [open, close]] of Object.entries(MARKERS)) {
     const a = out.split(open).length - 1;
@@ -133,7 +137,7 @@ function applyShell(html, parts) {
     const i = out.indexOf(open);
     const j = out.indexOf(close);
     if (a !== 1 || b !== 1 || j < i) throw new Error(`UBG-SHELL:${k} marker missing or doubled (${a} open, ${b} close)`);
-    out = out.slice(0, i + open.length) + parts[k] + out.slice(j);
+    out = out.slice(0, i + open.length) + eol(parts[k]) + out.slice(j);
   }
   return out;
 }
