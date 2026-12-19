@@ -297,11 +297,17 @@ for (const e of gamePages()) CHECKS.push({ path: e.path, when: 'each', run: game
 // no blank row in a grid (final review, Important 3). Runs last for its page, since it removes the ads.
 const mirrorCheck = async page => (await page.evaluate(`(() => {
   document.querySelectorAll('.ad-rail, .ad-aads').forEach(e => e.remove());
+  scrollTo(0, 0);
   const out = [];
   const g = document.querySelector('.lb-game');
   if (g) {
     const cols = getComputedStyle(g).gridTemplateColumns.split(/\\s+/).filter(t => /px$/.test(t)).length;
     if (cols !== 1) out.push(cols + ' grid columns on the game page with no rails (want 1)');
+    // Without rails the player is as wide as the height budget allows, so this is where that budget is tested
+    // (launch day: it was 26px short and the control bar hung off the bottom of a 1366x768 screen).
+    const bar = document.getElementById('plyCtrlBar');
+    if (innerWidth > 960 && bar && bar.getBoundingClientRect().bottom > innerHeight + 0.5)
+      out.push('control bar ends at ' + Math.round(bar.getBoundingClientRect().bottom) + 'px, below the ' + innerHeight + 'px screen');
   }
   const f = document.querySelector('.lb-infeed');
   const h = f ? Math.round(f.getBoundingClientRect().height) : 0;

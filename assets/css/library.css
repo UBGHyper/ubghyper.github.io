@@ -222,14 +222,18 @@ button { font: inherit; color: inherit; }
 .lb-crumbs b { color: var(--ink); font-weight: 500; }
 /* Game page: one grid. The middle column holds the player and, below it, the game's
    details, so the two always share a left edge. The player is as large as fits the
-   window without scrolling (16:9 plus ~190px of bar, crumbs and controls), so a big
+   window without scrolling (16:9 plus --stage-chrome: top bar, crumbs, title and controls), so a big
    screen gets a big game. The rails span both rows and stay in view while reading. */
 .lb-game {
-  --stage-max: max(720px, min(1760px, calc((100vh - 190px) * 16 / 9)));
+  /* Measured on launch day: 216px at 1366, 234px at 1280 where the notice bar wraps to two lines. It was
+     190, which left the control bar off the bottom of the screen whenever height, not width, limited the player. */
+  --stage-chrome: 240px;
+  --stage-max: max(720px, min(1760px, calc((100vh - var(--stage-chrome)) * 16 / 9)));
   display: grid; grid-template-columns: [main] minmax(0, var(--stage-max)); justify-content: center;
   column-gap: 24px; margin-top: 16px;
 }
 .lb-game > .lb-stage { grid-column: main; grid-row: 1; }
+.lb-game:has(> .lb-stage > .lb-buggy:not([hidden])) { --stage-chrome: 320px; }  /* + the known-issues bar, room for two lines (77px) */
 .lb-game > .lb-game-body { grid-column: main; grid-row: 2; width: 100%; max-width: 1240px; justify-self: start; }  /* on wide screens the text and "More like this" stay together under the player's left side */
 .lb-game > .ad-rail { display: none; grid-row: 1 / span 2; align-self: start; }
 @media (min-width: 1340px) {
