@@ -243,6 +243,7 @@ advertising.com, 82616, RESELLER
 advertising.com, 82786, RESELLER, ae6c32151e71f19d
 advertising.com,7574,DIRECT
 advertising.com,82616,RESELLER
+adwmg.com, 100522, RESELLER, c9688a22012618e7
 adwmg.com, 100765, RESELLER, c9688a22012618e7
 adwmg.com, 159538, RESELLER, c9688a22012618e7
 adyoulike.com, 0fbdac222a23692c19a21e4298e468d9, DIRECT
@@ -476,6 +477,7 @@ bidmatic.io, b-bd2e5, RESELLER
 bidmatic.io, b-bf91c, RESELLER
 bidmatic.io, b-bf9f0, DIRECT
 bidmatic.io, b-c1187, DIRECT
+bidmatic.io, b-c20dc, RESELLER
 bidmatic.io,b-b54fe,DIRECT
 bidster.net, 1ec0e1db-3bcf-4a2b-ac6f-659eec590a8e, DIRECT
 blabwire.com, b-bb8db, DIRECT
@@ -555,6 +557,7 @@ conversantmedia.com,41784,DIRECT,03113cd04947736d
 conversantmedia.com,41784,RESELLER,03113cd04947736d
 copper6.com, 23033711203, RESELLER
 copper6.com, 23033711203, RESLLER
+copper6.com, 758771, RESELLER
 copper6.com, 764117, RESELLER
 copper6.com, 766168, RESELLER
 copper6.com, 766174, RESELLER
@@ -616,6 +619,7 @@ eskimi.com, 2020001195, DIRECT
 eskimi.com, 2020001214, RESELLER
 eskimi.com, 2020001274, RESELLER
 eskimi.com, 2020001283, RESELLER
+eskimi.com, 2020001345, RESELLER
 eskimi.com, 2020001346, RESELLER
 eskimi.com, eas-2020000005, RESELLER
 eskimi.com,2020000030,RESELLER
@@ -912,6 +916,7 @@ improvedigital.com, 2650, RESELLER
 improvedigital.com, 2891, RESELLER
 improvedigital.com, 2918, DIRECT
 improvedigital.com, 3070, RESELLER
+improvedigital.com, 3099, RESELLER
 improvedigital.com,1556,RESELLER
 improvedigital.com,1669,RESELLER
 improvedigital.com,1790,RESELLER
@@ -1150,6 +1155,7 @@ media.net, 8CU25UNKK, RESELLER
 media.net, 8CU322PTV, RESELLER, 818f58666cabc936
 media.net, 8CU507GON, RESELLER
 media.net, 8CU58PCO4, RESELLER
+media.net, 8CU67TH23, RESELLER
 media.net, 8CU6O74SF, RESELLER
 media.net, 8CU6V4DHL, DIRECT
 media.net, 8CUJ8C82U, RESELLER
@@ -1401,6 +1407,7 @@ outbrain.com, 0052a42837b505f8ee68b4559b35c4d4d7, RESELLER
 outbrain.com, 00d4dc316526d9d36c9bfc3873f33a2ae0, RESELLER
 oveeo.com, 914477999, RESELLER
 oxiem.com, 7ca9393691, RESELLER, d1a215d9eb5aee9e
+peopleads.co, 37249, DIRECT
 performist.net,100057,DIRECT
 pgamssp.com, 6425ca042cf1d9a1a10a7955, RESELLER
 pgamssp.com, 65c4dab8199399cda607f238, DIRECT
@@ -1788,6 +1795,7 @@ rubiconproject.com, 26184, RESELLER, 0bfd66d529a55807
 rubiconproject.com, 26250, RESELLER, 0bfd66d529a55807
 rubiconproject.com, 26292, RESELLER, 0bfd66d529a55807
 rubiconproject.com, 26324, RESELLER, 0bfd66d529a55807
+rubiconproject.com, 26360, RESELLER, 0bfd66d529a55807
 rubiconproject.com, 26800, RESELLER, 0bfd66d529a55807
 rubiconproject.com, 26972, RESELLER, 0bfd66d529a55807
 rubiconproject.com, 27026, RESELLER, 0bfd66d529a55807
@@ -1940,6 +1948,7 @@ smaato.com, 1100059375, RESELLER, 07bcf65f187117b4
 smaato.com, 1100059450, RESELLER, 07bcf65f187117b4
 smaato.com, 1100059464, RESELLER, 07bcf65f187117b4
 smaato.com, 1100059540, RESELLER
+smaato.com, 1100059548, RESELLER, 07bcf65f187117b4
 smaato.com, 1100060456, RESELLER, 07bcf65f187117b4
 smaato.com, 1100060574, RESELLER, 07bcf65f187117b4
 smaato.com,1100047589,RESELLER,07bcf65f187117b4
@@ -2256,6 +2265,7 @@ trustedstack.com, TS42L3GWW, DIRECT
 trustedstack.com, TS4Q65V18, DIRECT
 trustedstack.com, TS5UCV3O4, RESELLER
 trustedstack.com, TS9V5HI46, RESELLER
+trustedstack.com, TSAIWBKOW, RESELLER
 trustedstack.com, TSIO6G4I5, RESELLER
 trustedstack.com, TSWRS3H6P, RESELLER
 trustedstack.com,TSL72ADG4,DIRECT
@@ -2380,6 +2390,7 @@ weamcom.com, e46de7e1bcaaced9a54f1e9d0d2f800d39394, DIRECT,
 webtvasia, 6018357107, DIRECT
 wovenaudience.com, 1024, DIRECT
 x.adprime.com, AJxF6R29a9M6CaTvK, RESELLER
+x.adprime.com, AJxF6R59a9M6CaTvK, RESELLER
 x.adprime.com, AJxF6R7a9M6CaTvK, RESELLER
 x.adprime.com, AJxF6R93a9M6CaTvK, RESELLER
 x.adprime.com, AJxF6R94a9M6CaTvK, RESELLER
