@@ -71,6 +71,12 @@ const UNITS = {
   // sidebar column is 320px wide; Pubfuture is asked to serve only 300x250 into it.
   'sidebar-top': { net: 'pubfuture', unit: '6ac5c8351d89de003d23943d', id: 'pf-24431-1', format: 'audio', w: 300, h: 250,
                   box: 'width:300px;max-width:100%;min-height:250px', files: ['play.html'] },
+  // Pubfuture video test (2026-12-29, their suggestion after the Library layout cut the left rail's requests).
+  // Its own reserved 16:9 box in the write-up, under the game's name and rating: never over the game, never above
+  // it. gen-game-pages.js keeps it on half the game pages (VIDEO_TEST) and empties it on the rest, so the two
+  // halves can be compared; play.html always has it.
+  'video':      { net: 'pubfuture', unit: '6ad892dac6f123003cbe00bb', id: 'pf-24750-1', format: 'video', w: 640, h: 360,
+                  box: 'width:100%;max-width:640px;aspect-ratio:16/9', files: ['play.html'] },
 };
 // Per-file replacements of UNITS. The homepage's bottom strip used to sit at the very end of a ~29,000px page, which
 // Pubfuture flagged as very low viewability (2026-10-12), so it stays empty.
@@ -168,6 +174,7 @@ function render(placement, cfg) {
     // The game page's side column: each 300x250 sticks once filled, the first at 80px, the second under it.
     placement === 'sidebar-top' && 'lb-ad-a',
     placement === 'sidebar' && 'lb-ad-b',
+    placement === 'video' && 'lb-ad-video',
     cfg.net !== 'mondiad' && cfg.w >= 728 && !cfg.allWidths && 'ad-w728'].filter(Boolean).join(' ');
   const inner = `<div class="${cls}"><span class="ad-aads-label">Advertisement</span>${unitHtml(placement, cfg)}</div>`;
   // The side class places a rail in the Library layout (.ad-rail-left shows from 1600px, .ad-rail-right from 1100px).

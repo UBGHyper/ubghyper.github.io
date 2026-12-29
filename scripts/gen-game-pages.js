@@ -45,6 +45,13 @@ const NOINDEX_LANDING = require('./noindex-landing'); // rival-named landing pag
 // generated from it via marker-based transforms in buildPage(). If play.html
 // changes structurally, rep() throws and the build fails loudly.
 const PLAY_SRC = fs.readFileSync(path.join(ROOT, 'play.html'), 'utf8');
+// Pubfuture video test (2026-12-29): half the game pages keep the video box from play.html, picked by a stable
+// hash of the slug so a game stays in its half across rebuilds. The list is written to scripts/video-test.json
+// so Pubfuture's video revenue and GA4's engagement can be compared between the halves.
+const VIDEO_TEST = url => (require('crypto').createHash('sha1').update(url).digest()[0] & 1) === 0;
+const videoPages = [];
+const VIDEO_RE = /<!-- UBG-AD:video -->[\s\S]*?<!-- \/UBG-AD:video -->/;
+
 function rep(html, find, replace) {
   if (!html.includes(find)) {
     throw new Error('gen-game-pages: play.html anchor missing → ' + JSON.stringify(find.slice(0, 80)));
@@ -422,6 +429,10 @@ for (const g of games) {
   // player UI. Marker-based transforms; rep() throws if play.html loses an
   // anchor, so the build fails loudly instead of emitting broken pages.
   let html = PLAY_SRC;
+  if (VIDEO_RE.test(html)) {
+    if (VIDEO_TEST(g.url)) videoPages.push(g.url);
+    else html = html.replace(VIDEO_RE, '<!-- UBG-AD:video --><!-- /UBG-AD:video -->');
+  }
 
   // strip play.html's ?game= title/canonical/redirect bootstrap (baked pages don't need it)
   {
@@ -742,4 +753,6 @@ ${allEntries.map(e => {
 
 fs.writeFileSync(SITEMAP, sitemapXml, 'utf8');
 fs.writeFileSync(SIG_FILE, JSON.stringify(newSigs, null, 1));
+fs.writeFileSync(path.join(__dirname, 'video-test.json'), JSON.stringify({ note: 'Game pages carrying the Pubfuture video box (pf-24750-1); every other game page has none.', pages: videoPages.sort() }, null, 1) + '\n');
+console.log(`Video test: ${videoPages.length} of ${activeGames.length} game pages carry the video box`);
 console.log(`Sitemap: rewrote with ${allEntries.length} URLs (${gameEntries.length} games, ${catEntries.length} categories, ${indexableStatic.length} static/landing)`);

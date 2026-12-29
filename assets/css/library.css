@@ -316,6 +316,9 @@ button { font: inherit; color: inherit; }
 .lb-side-col .ad-aads { color: var(--ink-3); margin: 0; }
 /* Reserved heights: 5px gap + 10px label + the creative, so an ad arriving late never moves the page. */
 .lb-side-col > .ad-aads { min-height: 265px; }
+/* Pubfuture video test: its own box in the write-up, space reserved (label + 16:9), never over the game. */
+.lb-info > .lb-ad-video { margin: 18px 0; color: var(--ink-3); min-height: 200px; }  /* the 16:9 box sets the real height; this is the floor on a 340px phone */
+.lb-info > .lb-ad-video > [data-format="video"] { background: var(--hover); border-radius: 10px; overflow: hidden; }
 .lb-strip { display: flex; justify-content: center; margin-top: 14px; color: var(--ink-3); }
 .lb-strip .ad-aads { margin: 0; min-height: 65px; }
 
