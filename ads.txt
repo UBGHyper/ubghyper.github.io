@@ -115,6 +115,7 @@ adform.com, 1762, RESELLER
 adform.com, 1889, RESELLER
 adform.com, 1942, RESELLER
 adform.com, 1985, DIRECT, 9f5210a2f0999e32
+adform.com, 1985, RESELLER, 9f5210a2f0999e32
 adform.com, 2083, RESELLER
 adform.com, 2474, RESELLER, 9f5210a2f0999e32
 adform.com, 2668, RESELLER
@@ -452,6 +453,7 @@ axis-marketplace.com, 21072105, RESELLER
 axonix.com, 57264, RESELLER
 axonix.com, 57264, RESELLER, bc385f2b4a87b721
 axonix.com, 57716, RESELLER
+axonix.com, 59143, RESELLER, bc385f2b4a87b721
 axonix.com, 59237, RESELLER
 axonix.com,57716,RESELLER
 axtionms.com, 13458, DIRECT
@@ -1041,6 +1043,7 @@ lijit.com, 243408, RESELLER, fafdf38b16bf6b2b
 lijit.com, 244287, RESELLER, fafdf38b16bf6b2b
 lijit.com, 245697, RESELLER, fafdf38b16bf6b2b
 lijit.com, 247505, DIRECT, fafdf38b16bf6b2b
+lijit.com, 247505, RESELLER, fafdf38b16bf6b2b
 lijit.com, 247505-eb, DIRECT, fafdf38b16bf6b2b
 lijit.com, 249425, RESELLER
 lijit.com, 252889, RESELLER, fafdf38b16bf6b2b
@@ -1142,6 +1145,7 @@ lunamedia.io, 6381f48c-46a9-43f7-8264-202a651be2a9, DIRECT, 524ecb396915caaf
 lunamedia.io, d5b7a3e0bf7575046765e5c639e98ab0, RESELLER, 524ecb396915caaf
 luponmedia.com, 19952647, DIRECT
 luponmedia.com, 19956462, DIRECT
+luponmedia.com, 30025095, DIRECT
 luponmedia.com,p-19959454,DIRECT
 magicbid.ai,03092010,DIRECT
 magicbid.ai,03092011, RESELLER
@@ -1395,6 +1399,7 @@ openx.com,559911747,RESELLER,6a698e2ec38604c6
 openx.com,559913615,RESELLER,6a698e2ec38604c6
 openx.com,560561911,RESELLER,6a698e2ec38604c6
 openx.com,561852381,RESELLER,6a698e2ec38604c6
+opera.com, pub10014056052800, RESELLER, 55a0c5fd61378de3
 opera.com, pub4444433466368, RESELLER, 55a0c5fd61378de3
 opera.com, pub6871903319744, RESELLER, 55a0c5fd61378de3
 opera.com, pub7275292332480, RESELLER, 55a0c5fd61378de3
@@ -1433,6 +1438,7 @@ ppc.buzz, b7b16ecf8ca53723593894116071700c37276, DIRECT
 prodooh.com , pdh-5345-p1, DIRECT
 prodooh.com, pdh-5345, DIRECT
 programmaticians.com,PGADG544,DIRECT
+programmaticx.ai, 100464, RESELLER
 programmaticx.ai, 656777, DIRECT, b42d42eb28400efa
 projectadv.it, 7000, INTERMEDIARY
 pubeasy.io, 110810, RESELLER
@@ -1684,6 +1690,7 @@ rtbhouse.com, 0JBassv1FjnNsC26dGmc, RESELLER, 4f3b94578e85950c
 rtbhouse.com, 2X8aZUQOEMuV84LPhhz3, RESELLER, 4f3b94578e85950c
 rtbhouse.com, 36401e736811e8034581, DIRECT
 rtbhouse.com, 36401e736811e8034581, RESELLER
+rtbhouse.com, 69KrIOmuhQ7H9pQFpcAZ, DIRECT, 4f3b94578e85950c
 rtbhouse.com, Bl90aHDHpnUdxORfqhhI, DIRECT
 rtbhouse.com, Bl90aHDHpnUdxORfqhhI, RESELLER, a670c6e1d7e3d3c1
 rtbhouse.com, KicWDRpi0GCWX2lQJcYn, DIRECT
@@ -1883,6 +1890,7 @@ sharethrough.com, 4106, RESELLER, 060d053dcf45cbf3
 sharethrough.com, 4255, RESELLER, d53b998a7bd4ecd2
 sharethrough.com, 4284, RESELLER, d53b998a7bd4ecd2
 sharethrough.com, 4288, RESELLER, d53b998a7bd4ecd2
+sharethrough.com, 4926, RESELLER, 060d053dcf45cbf3
 sharethrough.com, 4937, RESELLER, d53b998a7bd4ecd2
 sharethrough.com, 4984, RESELLER, d53b998a7bd4ecd2
 sharethrough.com, 5385, RESELLER, d53b998a7bd4ecd2
@@ -2187,6 +2195,7 @@ themediagrid.com, P19GFJ, RESELLER, 35d5010d7789b49d
 themediagrid.com, P19GFJ, RESELLER, 9fac4a4a87c2a44f
 themediagrid.com, QDC97I, DIRECT, 35d5010d7789b49d
 themediagrid.com, QNS2UO, DIRECT, 35d5010d7789b49d
+themediagrid.com, QNS2UO, RESELLER, 9fac4a4a87c2a44f
 themediagrid.com, QUZDR9, RESELLER, 35d5010d7789b49d
 themediagrid.com, RYIDPE, DIRECT, 35d5010d7789b49d
 themediagrid.com, VIY354, RESELLER, 35d5010d7789b49d
